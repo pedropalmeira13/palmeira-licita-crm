@@ -5,6 +5,7 @@ import requests
 from datetime import timedelta
 from flask import Flask, jsonify, render_template, request, redirect, url_for, session, flash, send_file
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.middleware.proxy_fix import ProxyFix
 from config import Config
 from database import init_db, get_db, get_auth_db, criar_tabelas_usuario
 
@@ -19,7 +20,9 @@ SCOPES = [
     'https://www.googleapis.com/auth/drive.file'
 ]
 
-os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1'
+# Libera HTTP apenas em ambiente local de desenvolvimento (nunca em produção HTTPS)
+if not os.environ.get('PRODUCTION') and not os.environ.get('RENDER') and not os.environ.get('PORT'):
+    os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1'
 
 from routes.routes_dashboard import dashboard_bp
 from routes.routes_kanban import kanban_bp
@@ -35,11 +38,36 @@ def create_app(iniciar_workers=True):
     app.config.from_object(Config)
     app.secret_key = app.config.get('SECRET_KEY', 'palmeira-licita-secret-key-2026')
 
+    # Reconhece HTTPS corretamente atrás do proxy reverso do EasyPanel
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
+
     os.makedirs(app.config.get('BASE_DOCUMENTOS', 'uploads'), exist_ok=True)
     os.makedirs(os.path.join(app.root_path, 'uploads'), exist_ok=True)
+    os.makedirs(os.path.join(app.root_path, 'instance'), exist_ok=True)
     os.makedirs(app.config.get('USERS_DB_DIR', os.path.join(app.root_path, 'instance', 'users')), exist_ok=True)
 
     init_db(app)
+
+    # Helpers para manter credentials.json e token_*.json no volume persistente /app/instance
+    def _caminho_credentials_google():
+        em_instance = os.path.join(app.root_path, 'instance', 'credentials.json')
+        if os.path.exists(em_instance):
+            return em_instance
+        return os.path.join(app.root_path, 'credentials.json')
+
+    def _caminho_token_google(usuario_email, para_escrita=False):
+        email_limpo = usuario_email.replace('@', '_at_').replace('.', '_')
+        nome_arquivo = f'token_{email_limpo}.json'
+        pasta_instance = os.path.join(app.root_path, 'instance')
+        em_instance = os.path.join(pasta_instance, nome_arquivo)
+        na_raiz = os.path.join(app.root_path, nome_arquivo)
+
+        if para_escrita:
+            os.makedirs(pasta_instance, exist_ok=True)
+            return em_instance
+        if os.path.exists(em_instance):
+            return em_instance
+        return na_raiz
 
     # Registro dos Blueprints Principais
     app.register_blueprint(dashboard_bp)
@@ -56,7 +84,7 @@ def create_app(iniciar_workers=True):
         app.register_blueprint(site_integracao_bp)
     except Exception as e:
         print(f"Aviso ao registrar ponte do Site Institucional: {e}")
-        
+
     try:
         from routes.routes_radar import radar_bp
         app.register_blueprint(radar_bp)
@@ -134,8 +162,7 @@ def create_app(iniciar_workers=True):
 
         # Restauração Automática do Token, E-mail e Foto a partir do arquivo no disco
         if usuario_email:
-            email_limpo = usuario_email.replace('@', '_at_').replace('.', '_')
-            token_path = os.path.join(app.root_path, f'token_{email_limpo}.json')
+            token_path = _caminho_token_google(usuario_email)
             if os.path.exists(token_path):
                 try:
                     with open(token_path, 'r') as tf:
@@ -228,8 +255,7 @@ def create_app(iniciar_workers=True):
                 session['usuario_nome'] = user['nome']
 
                 # Carrega o token e perfil salvos no arquivo no momento do login
-                email_limpo = user['email'].replace('@', '_at_').replace('.', '_')
-                token_path = os.path.join(app.root_path, f'token_{email_limpo}.json')
+                token_path = _caminho_token_google(user['email'])
                 if os.path.exists(token_path):
                     session['google_drive_conectado'] = True
                     try:
@@ -346,7 +372,7 @@ def create_app(iniciar_workers=True):
     # ROTAS DO GOOGLE OAUTH
     # ========================================================
     def get_google_flow(state=None):
-        client_secrets_file = os.path.join(app.root_path, 'credentials.json')
+        client_secrets_file = _caminho_credentials_google()
         return Flow.from_client_secrets_file(
             client_secrets_file, scopes=SCOPES, state=state,
             redirect_uri=url_for('auth_callback', _external=True)
@@ -379,19 +405,22 @@ def create_app(iniciar_workers=True):
             flow.fetch_token(authorization_response=request.url)
             creds = flow.credentials
 
-            user_info = requests.get('https://www.googleapis.com/oauth2/v2/userinfo', headers={'Authorization': f'Bearer {creds.token}'}).json()
+            user_info = requests.get(
+                'https://www.googleapis.com/oauth2/v2/userinfo',
+                headers={'Authorization': f'Bearer {creds.token}'}
+            ).json()
             email_google = user_info.get('email')
             foto_google = user_info.get('picture')
             nome_google = user_info.get('name')
 
             usuario_local = session.get('usuario_email')
-            email_limpo = usuario_local.replace('@', '_at_').replace('.', '_')
-            token_path = os.path.join(app.root_path, f'token_{email_limpo}.json')
+            token_path_leitura = _caminho_token_google(usuario_local)
+            token_path = _caminho_token_google(usuario_local, para_escrita=True)
 
             refresh_token_final = creds.refresh_token
-            if not refresh_token_final and os.path.exists(token_path):
+            if not refresh_token_final and os.path.exists(token_path_leitura):
                 try:
-                    with open(token_path, 'r') as tf:
+                    with open(token_path_leitura, 'r') as tf:
                         dados_antigos = json.load(tf)
                         refresh_token_final = dados_antigos.get('refresh_token')
                 except Exception:
@@ -428,8 +457,7 @@ def create_app(iniciar_workers=True):
         email_usuario = session.get('usuario_email')
 
         if email_usuario:
-            email_limpo = email_usuario.replace('@', '_at_').replace('.', '_')
-            token_path = os.path.join(app.root_path, f'token_{email_limpo}.json')
+            token_path = _caminho_token_google(email_usuario)
             if os.path.exists(token_path):
                 try:
                     os.remove(token_path)
