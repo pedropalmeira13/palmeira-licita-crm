@@ -27,6 +27,131 @@ _BASE_PROJETO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PASTA_CATALOGO_OFICIAL = os.path.join(_BASE_PROJETO, "instance", "catalogo_oficial")
 
 
+def _schema_edital_padrao(valor_texto="Não localizado no edital"):
+    """Retorna o esqueleto completo das 17 seções esperadas pelo template analise_edital.html."""
+    v = valor_texto
+    return {
+        "identificacao": {
+            "orgao_entidade": v, "unidade_compradora": v, "numero_licitacao": v,
+            "numero_processo": v, "modalidade": v, "tipo_contratacao": v,
+            "modo_disputa": v, "registro_preco": v, "amparo_legal": v,
+            "localidade": v, "data_publicacao": v, "data_sessao": v,
+        },
+        "objeto": {
+            "ramo_e_tipo": v, "resumo_objeto": v, "descricao_detalhada": v,
+            "tipo_fornecimento": v, "servico_continuado": v, "vigencia_contratual": v,
+        },
+        "valores_e_quantidades": {
+            "valor_estimado_global": v, "valor_maximo": v, "quantidade_total": v,
+            "unidades_medida": v, "valores_unitarios": v, "quantidades_por_item": v,
+        },
+        "prazos": {
+            "prazo_entrega": v, "prazo_execucao": v, "prazo_inicio": v,
+            "vigencia": v, "prazo_validade_proposta": v, "outros_prazos_relevantes": v,
+        },
+        "local_execucao": {
+            "municipio": v, "uf": v, "endereco": v, "regiao": v,
+            "exige_presenca_local": v, "exige_estabelecimento_local": v,
+            "distancia_ou_raio": v, "condicoes_deslocamento": v,
+        },
+        "habilitacao_tecnica": {
+            "exige_qualificacao_tecnica": v, "atestados_exigidos": [],
+            "quantitativos_minimos": [], "percentuais_minimos": [],
+            "objetos_dos_atestados": [], "unidades_medida": [],
+            "registro_profissional": v, "conselho_profissional": v,
+            "cat_art_rrt": v, "certificacoes": [], "licencas": [],
+            "responsavel_tecnico": v, "equipe_minima": v, "outras_exigencias": [],
+        },
+        "habilitacao_economico_financeira": {
+            "exige_qualificacao_economica": v, "balanco_patrimonial": v,
+            "balanco_abertura": v, "liquidez_corrente": v, "liquidez_geral": v,
+            "solvencia_geral": v, "patrimonio_liquido": v, "capital_social": v,
+            "capital_circulante": v, "garantia_proposta": v,
+            "garantia_contratual": v, "percentual_garantia": v, "outras_exigencias": [],
+        },
+        "habilitacao_fiscal_social_trabalhista": {
+            "certidao_federal": v, "certidao_estadual": v, "certidao_municipal": v,
+            "fgts": v, "trabalhista": v, "outras_certidoes": [], "outras_exigencias": [],
+        },
+        "compatibilidade_atividade": {
+            "exige_cnae": v, "exige_objeto_social": v,
+            "atividade_economica_exigida": v,
+            "compatibilidade_empresarial_mencionada": v,
+            "outras_restricoes_atividade": [],
+        },
+        "operacao_e_capacidade": {
+            "quantidade_profissionais": v, "equipamentos_exigidos": [],
+            "veiculos_exigidos": [], "estrutura_fisica": v, "capacidade_minima": v,
+            "volume_operacional": v, "frequencia_servicos": v,
+            "jornada_atendimento": v, "plantao": v, "outros_requisitos_operacionais": [],
+        },
+        "amostras_e_demonstracoes": {
+            "exige_amostra": v, "momento_apresentacao": v, "prazo": v,
+            "criterios_aprovacao": v, "prova_conceito": v, "demonstracao": v,
+            "consequencia_reprovacao": v,
+        },
+        "marcas_e_modelos": {
+            "exige_marca": v, "marca_referencia": v, "aceita_similar": v,
+            "criterios_equivalencia": v, "justificativa_marca": v,
+        },
+        "precificacao": {
+            "impacto_precificacao": v, "custos_obrigatorios": [],
+            "custos_operacionais": [], "custos_logisticos": [],
+            "custos_equipamentos": [], "custos_mao_obra": [],
+            "tributos_mencionados": [], "reajuste": v, "repactuacao": v,
+            "indice_reajuste": v, "outros_fatores": [],
+        },
+        "pagamento": {
+            "prazo_pagamento": v, "condicoes_pagamento": v, "medicao": v,
+            "aceite": v, "retencoes": v, "documentacao_pagamento": v,
+            "outras_condicoes": [],
+        },
+        "riscos_e_restricoes": {
+            "clausulas_relevantes": [], "possiveis_restricoes": [],
+            "riscos_operacionais": [], "riscos_financeiros": [],
+            "riscos_documentais": [], "riscos_contratuais": [], "pontos_atencao": [],
+        },
+        "dados_para_matriz_gonogo": {
+            "requisitos_eliminatorios_identificados": [], "requisitos_quantificaveis": [],
+            "requisitos_documentais": [], "requisitos_tecnicos": [],
+            "requisitos_economicos": [], "requisitos_operacionais": [],
+            "requisitos_geograficos": [], "requisitos_cnae": [],
+            "informacoes_necessarias_para_decisao": [],
+        },
+        "observacoes": {
+            "informacoes_nao_localizadas": [], "documentos_analisados": [],
+            "limitacoes_da_analise": [],
+        },
+    }
+
+
+def _normalizar_resultado_edital(dados_brutos):
+    """
+    Garante que o dicionário retornado pela IA contenha todas as 17 seções e campos
+    esperados pelo Jinja2, evitando UndefinedError (HTTP 500).
+    """
+    base = _schema_edital_padrao()
+    if not isinstance(dados_brutos, dict):
+        return base
+
+    for secao, campos_padrao in base.items():
+        recebido = dados_brutos.get(secao)
+        if not isinstance(recebido, dict):
+            continue
+        for chave, valor_padrao in campos_padrao.items():
+            val = recebido.get(chave)
+            if val is None or val == "":
+                continue
+            if isinstance(valor_padrao, list):
+                if isinstance(val, list):
+                    base[secao][chave] = val
+                elif isinstance(val, str) and val.strip():
+                    base[secao][chave] = [val.strip()]
+            else:
+                base[secao][chave] = str(val).strip()
+    return base
+
+
 def _obter_api_key():
     api_key = current_app.config.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key or api_key == "COLE_SUA_CHAVE_AIZA_AQUI":
@@ -89,7 +214,7 @@ def _extrair_json_texto(texto):
     raise ValueError("Não foi possível interpretar JSON válido na resposta da IA.")
 
 
-def _gerar_json_via_groq(prompt_texto, timeout=55):
+def _gerar_json_via_groq(prompt_texto, timeout=30):
     """Fallback rápido e gratuito via Groq."""
     api_key, modelo = _obter_groq_config()
     if not api_key:
@@ -127,7 +252,7 @@ def _gerar_json_via_groq(prompt_texto, timeout=55):
     return _extrair_json_texto(mensagem)
 
 
-def _gerar_json_via_openrouter(prompt_texto, timeout=55):
+def _gerar_json_via_openrouter(prompt_texto, timeout=30):
     """Segundo fallback gratuito via OpenRouter."""
     api_key, modelo = _obter_openrouter_config()
     if not api_key or api_key == "COLE_SUA_CHAVE_OPENROUTER_AQUI":
@@ -201,7 +326,7 @@ def _gerar_conteudo_com_fallback(client, contents, config):
     raise ultimo_erro
 
 
-def _aguardar_arquivo_gemini(client, arquivo_gemini, max_segundos=20):
+def _aguardar_arquivo_gemini(client, arquivo_gemini, max_segundos=15):
     """Aguarda o PDF sair do estado PROCESSING no Gemini (geralmente 2-4s)."""
     inicio = time.time()
     atual = arquivo_gemini
@@ -220,10 +345,10 @@ def _aguardar_arquivo_gemini(client, arquivo_gemini, max_segundos=20):
     return atual
 
 
-def _extrair_texto_pdf_local(caminho_pdf_local, max_chars=75000):
+def _extrair_texto_pdf_local(caminho_pdf_local, max_chars=38000):
     """
-    Extrai texto de um PDF localmente (se pypdf/PyPDF2/fitz/pdfplumber estiver instalado)
-    para permitir fallback via Groq/OpenRouter caso todas as cotas do Gemini estejam esgotadas.
+    Extrai texto de um PDF localmente (pypdf/PyPDF2/fitz/pdfplumber)
+    para permitir fallback rápido via Groq/OpenRouter caso o Gemini falhe.
     """
     partes = []
 
@@ -674,13 +799,13 @@ REGRAS OBRIGATÓRIAS (SIGA RIGOROSAMENTE):
 
     if dados_ia is None:
         try:
-            dados_ia = _gerar_json_via_groq(prompt)
+            dados_ia = _gerar_json_via_groq(prompt, timeout=30)
         except Exception as exc_groq:
             erros.append(f"Groq: {exc_groq}")
 
     if dados_ia is None:
         try:
-            dados_ia = _gerar_json_via_openrouter(prompt)
+            dados_ia = _gerar_json_via_openrouter(prompt, timeout=30)
         except Exception as exc_or:
             erros.append(f"OpenRouter: {exc_or}")
             raise RuntimeError("Falha em todos os provedores de IA: " + " | ".join(erros)) from exc_or
@@ -749,7 +874,7 @@ REGRAS:
 1. Não invente informações. Utilize exclusivamente o documento.
 2. Retorne "Não localizado no edital" quando não achar a informação.
 3. Preserve valores, quantitativos e prazos originais.
-4. Retorne EXATAMENTE UM JSON PURO, sem markdown (```json).
+4. Retorne EXATAMENTE UM JSON PURO, sem markdown (```json), contendo TODAS as chaves da estrutura abaixo.
 
 ESTRUTURA JSON:
 {{
@@ -796,7 +921,7 @@ ESTRUTURA JSON:
             config=config,
         )
 
-        return _extrair_json_texto(response.text)
+        return _normalizar_resultado_edital(_extrair_json_texto(response.text))
     except Exception as exc_gem:
         erros.append(f"Gemini: {exc_gem}")
     finally:
@@ -807,7 +932,7 @@ ESTRUTURA JSON:
                 pass
 
     # 2) Fallback via texto extraído do PDF -> Groq -> OpenRouter
-    texto_pdf = _extrair_texto_pdf_local(caminho_pdf_local)
+    texto_pdf = _extrair_texto_pdf_local(caminho_pdf_local, max_chars=38000)
     if texto_pdf:
         prompt_com_texto = (
             f"{prompt}\n\n"
@@ -815,34 +940,21 @@ ESTRUTURA JSON:
             f"\"\"\"\n{texto_pdf}\n\"\"\""
         )
         try:
-            return _gerar_json_via_groq(prompt_com_texto, timeout=60)
+            return _normalizar_resultado_edital(_gerar_json_via_groq(prompt_com_texto, timeout=30))
         except Exception as exc_groq:
             erros.append(f"Groq: {exc_groq}")
 
         try:
-            return _gerar_json_via_openrouter(prompt_com_texto, timeout=60)
+            return _normalizar_resultado_edital(_gerar_json_via_openrouter(prompt_com_texto, timeout=30))
         except Exception as exc_or:
             erros.append(f"OpenRouter: {exc_or}")
     else:
-        erros.append("Fallback textual indisponível (instale pypdf no requirements.txt para extrair texto do PDF fora do Gemini).")
+        erros.append("Fallback textual indisponível (instale pypdf no requirements.txt).")
 
     erro_final = " | ".join(erros)
-    return {
-        "identificacao": {"orgao_entidade": "Erro ao ler edital", "unidade_compradora": "-", "numero_licitacao": "-", "numero_processo": "-", "modalidade": "-", "tipo_contratacao": "-", "modo_disputa": "-", "registro_preco": "-", "amparo_legal": "-", "localidade": "-", "data_publicacao": "-", "data_sessao": "-"},
-        "objeto": {"ramo_e_tipo": "-", "resumo_objeto": f"Falha técnica: {erro_final}", "descricao_detalhada": "-", "tipo_fornecimento": "-", "servico_continuado": "-", "vigencia_contratual": "-"},
-        "valores_e_quantidades": {"valor_estimado_global": "-", "valor_maximo": "-", "quantidade_total": "-", "unidades_medida": "-", "valores_unitarios": "-", "quantidades_por_item": "-"},
-        "prazos": {"prazo_entrega": "-", "prazo_execucao": "-", "prazo_inicio": "-", "vigencia": "-", "prazo_validade_proposta": "-", "outros_prazos_relevantes": "-"},
-        "local_execucao": {"municipio": "-", "uf": "-", "endereco": "-", "regiao": "-", "exige_presenca_local": "-", "exige_estabelecimento_local": "-", "distancia_ou_raio": "-", "condicoes_deslocamento": "-"},
-        "habilitacao_tecnica": {"exige_qualificacao_tecnica": "-", "atestados_exigidos": [], "quantitativos_minimos": [], "percentuais_minimos": [], "objetos_dos_atestados": [], "unidades_medida": [], "registro_profissional": "-", "conselho_profissional": "-", "cat_art_rrt": "-", "certificacoes": [], "licencas": [], "responsavel_tecnico": "-", "equipe_minima": "-", "outras_exigencias": []},
-        "habilitacao_economico_financeira": {"exige_qualificacao_economica": "-", "balanco_patrimonial": "-", "balanco_abertura": "-", "liquidez_corrente": "-", "liquidez_geral": "-", "solvencia_geral": "-", "patrimonio_liquido": "-", "capital_social": "-", "capital_circulante": "-", "garantia_proposta": "-", "garantia_contratual": "-", "percentual_garantia": "-", "outras_exigencias": []},
-        "habilitacao_fiscal_social_trabalhista": {"certidao_federal": "-", "certidao_estadual": "-", "certidao_municipal": "-", "fgts": "-", "trabalhista": "-", "outras_certidoes": [], "outras_exigencias": []},
-        "compatibilidade_atividade": {"exige_cnae": "-", "exige_objeto_social": "-", "atividade_economica_exigida": "-", "compatibilidade_empresarial_mencionada": "-", "outras_restricoes_atividade": []},
-        "operacao_e_capacidade": {"quantidade_profissionais": "-", "equipamentos_exigidos": [], "veiculos_exigidos": [], "estrutura_fisica": "-", "capacidade_minima": "-", "volume_operacional": "-", "frequencia_servicos": "-", "jornada_atendimento": "-", "plantao": "-", "outros_requisitos_operacionais": []},
-        "amostras_e_demonstracoes": {"exige_amostra": "-", "momento_apresentacao": "-", "prazo": "-", "criterios_aprovacao": "-", "prova_conceito": "-", "demonstracao": "-", "consequencia_reprovacao": "-"},
-        "marcas_e_modelos": {"exige_marca": "-", "marca_referencia": "-", "aceita_similar": "-", "criterios_equivalencia": "-", "justificativa_marca": "-"},
-        "precificacao": {"impacto_precificacao": "-", "custos_obrigatorios": [], "custos_operacionais": [], "custos_logisticos": [], "custos_equipamentos": [], "custos_mao_obra": [], "tributos_mencionados": [], "reajuste": "-", "repactuacao": "-", "indice_reajuste": "-", "outros_fatores": []},
-        "pagamento": {"prazo_pagamento": "-", "condicoes_pagamento": "-", "medicao": "-", "aceite": "-", "retencoes": "-", "documentacao_pagamento": "-", "outras_condicoes": []},
-        "riscos_e_restricoes": {"clausulas_relevantes": ["Erro ao processar arquivo."], "possiveis_restricoes": [], "riscos_operacionais": [], "riscos_financeiros": [], "riscos_documentais": [], "riscos_contratuais": [], "pontos_atencao": []},
-        "dados_para_matriz_gonogo": {"requisitos_eliminatorios_identificados": [], "requisitos_quantificaveis": [], "requisitos_documentais": [], "requisitos_tecnicos": [], "requisitos_economicos": [], "requisitos_operacionais": [], "requisitos_geograficos": [], "requisitos_cnae": [], "informacoes_necessarias_para_decisao": []},
-        "observacoes": {"informacoes_nao_localizadas": [], "documentos_analisados": [], "limitacoes_da_analise": [f"Erro técnico: {erro_final}"]},
-    }
+    fallback_erro = _schema_edital_padrao(valor_texto="-")
+    fallback_erro["identificacao"]["orgao_entidade"] = "Erro ao ler edital"
+    fallback_erro["objeto"]["resumo_objeto"] = f"Falha técnica: {erro_final}"
+    fallback_erro["riscos_e_restricoes"]["clausulas_relevantes"] = ["Erro ao processar arquivo."]
+    fallback_erro["observacoes"]["limitacoes_da_analise"] = [f"Erro técnico: {erro_final}"]
+    return fallback_erro
