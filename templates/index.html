@@ -19,6 +19,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--marfim); color: var(--azul-noite); line-height: 1.6; }
 
         /* HEADER / NAVBAR */
@@ -32,7 +33,7 @@
             box-shadow: 0 2px 10px rgba(11, 43, 34, 0.03);
         }
         .logo-container img { height: 42px; width: auto; display: block; }
-        
+
         .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
         .nav-links a { text-decoration: none; color: var(--verde-imperial); font-weight: 500; font-size: 0.9rem; transition: color 0.2s; }
         .nav-links a:hover { color: var(--bronze-ouro); }
@@ -60,62 +61,77 @@
             text-align: center;
             border-bottom: 1px solid var(--borda-cinza);
         }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(194, 162, 99, 0.16);
+            color: var(--verde-imperial);
+            border: 1px solid rgba(194, 162, 99, 0.45);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
         .hero h1 {
             font-family: 'Cinzel', serif; font-size: 3rem; color: var(--verde-imperial);
-            margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.2;
+            margin-bottom: 20px; max-width: 920px; margin-left: auto; margin-right: auto; line-height: 1.2;
         }
         .hero p {
-            font-size: 1.15rem; color: var(--cinza-texto); max-width: 750px; margin: 0 auto 36px auto;
+            font-size: 1.12rem; color: var(--cinza-texto); max-width: 780px; margin: 0 auto 36px auto;
         }
         .hero-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
 
         .hero-badges {
-            display: inline-flex; gap: 24px; background: var(--branco); padding: 12px 28px;
+            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 22px; background: var(--branco); padding: 14px 28px;
             border-radius: 30px; border: 1px solid var(--borda-cinza); box-shadow: 0 4px 6px rgba(0,0,0,0.02);
             font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial); align-items: center;
         }
-        .hero-badges i { color: var(--bronze-ouro); }
+        .hero-badges i { color: var(--bronze-ouro); margin-right: 6px; }
 
         /* SEÇÃO DE RECURSOS / BENEFÍCIOS */
-        .features { max-width: 1200px; margin: 100px auto; padding: 0 20px; }
-        .section-header { text-align: center; margin-bottom: 60px; }
+        .features { max-width: 1200px; margin: 90px auto; padding: 0 20px; }
+        .section-header { text-align: center; margin-bottom: 56px; }
         .section-header span { color: var(--bronze-ouro); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1.5px; display: block; margin-bottom: 8px; }
         .section-header h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--verde-imperial); }
+        .section-header p { color: var(--cinza-texto); max-width: 680px; margin: 12px auto 0 auto; font-size: 0.96rem; }
 
         .features-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;
         }
         .feature-card {
-            background: var(--branco); padding: 40px 32px; border-radius: 12px;
+            background: var(--branco); padding: 36px 30px; border-radius: 12px;
             border: 1px solid var(--borda-cinza); box-shadow: 0 4px 12px rgba(10, 19, 28, 0.03);
             transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; flex-direction: column;
         }
         .feature-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(10, 19, 28, 0.06); }
         .feature-icon {
-            width: 56px; height: 56px; background: rgba(194, 162, 99, 0.12); border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--bronze-ouro); margin-bottom: 24px;
+            width: 54px; height: 54px; background: rgba(194, 162, 99, 0.14); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: var(--bronze-ouro); margin-bottom: 20px;
         }
-        .feature-card h3 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--verde-imperial); margin-bottom: 12px; }
-        .feature-card p { font-size: 0.92rem; color: var(--cinza-texto); }
+        .feature-card h3 { font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--verde-imperial); margin-bottom: 10px; }
+        .feature-card p { font-size: 0.91rem; color: var(--cinza-texto); }
 
         /* COMO FUNCIONA */
-        .workflow { background: var(--branco); padding: 100px 20px; border-top: 1px solid var(--borda-cinza); border-bottom: 1px solid var(--borda-cinza); }
-        .workflow-steps { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
-        .step-item h4 { font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px; }
-        .step-item p { font-size: 0.85rem; color: var(--cinza-texto); }
+        .workflow { background: var(--branco); padding: 90px 20px; border-top: 1px solid var(--borda-cinza); border-bottom: 1px solid var(--borda-cinza); }
+        .workflow-steps { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; text-align: center; }
+        .step-item h4 { font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.08rem; margin-bottom: 8px; }
+        .step-item p { font-size: 0.87rem; color: var(--cinza-texto); }
         .step-number {
-            width: 40px; height: 40px; background: var(--verde-imperial); color: var(--bronze-ouro); font-family: 'Cinzel', serif;
+            width: 42px; height: 42px; background: var(--verde-imperial); color: var(--bronze-ouro); font-family: 'Cinzel', serif;
             font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;
         }
 
         /* CTA FINAL */
         .cta-banner {
-            max-width: 1200px; margin: 100px auto; padding: 60px 40px; background: var(--verde-imperial);
+            max-width: 1200px; margin: 90px auto; padding: 60px 40px; background: var(--verde-imperial);
             border-radius: 16px; text-align: center; color: var(--branco); position: relative; overflow: hidden;
             box-shadow: 0 20px 40px rgba(11, 43, 34, 0.2);
         }
-        .cta-banner h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--bronze-ouro); margin-bottom: 16px; }
-        .cta-banner p { font-size: 1.05rem; opacity: 0.9; max-width: 600px; margin: 0 auto 32px auto; }
+        .cta-banner h2 { font-family: 'Cinzel', serif; font-size: 2.1rem; color: var(--bronze-ouro); margin-bottom: 16px; }
+        .cta-banner p { font-size: 1.02rem; opacity: 0.9; max-width: 660px; margin: 0 auto 32px auto; }
 
         /* FOOTER */
         footer {
@@ -137,9 +153,24 @@
 
         @media (max-width: 768px) {
             header { padding: 16px 20px; }
-            .nav-links { display: none; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background: var(--branco);
+                padding: 20px;
+                gap: 16px;
+                border-bottom: 1px solid var(--borda-cinza);
+                box-shadow: 0 8px 20px rgba(10, 19, 28, 0.08);
+            }
+            .nav-links.ativo { display: flex; }
+            .nav-actions { display: none; }
             .menu-toggle { display: block; }
-            .hero h1 { font-size: 2.2rem; }
+            .hero { padding: 130px 20px 80px 20px; }
+            .hero h1 { font-size: 2.1rem; }
             .hero-badges { flex-direction: column; gap: 12px; border-radius: 12px; padding: 16px; width: 100%; }
             .footer-content { flex-direction: column; }
         }
@@ -152,117 +183,148 @@
         <div class="logo-container">
             <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita CRM">
         </div>
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
             <li><a href="/">Início</a></li>
-            <li><a href="#recursos">Recursos</a></li>
-            <li><a href="#como-funciona">Como Funciona</a></li>
+            <li><a href="#recursos">Módulos</a></li>
+            <li><a href="#como-funciona">Fluxo Operacional</a></li>
             <li><a href="/politica-privacidade">Privacidade</a></li>
             <li><a href="/termos-de-servico">Termos</a></li>
         </ul>
         <div class="nav-actions">
-            <a href="/auth/login" class="btn-outline">Login</a>
-            <a href="/auth/login" class="btn-solid">Criar Conta</a>
+            <a href="/auth/login" class="btn-outline">Entrar</a>
+            <a href="/auth/login" class="btn-solid">Acessar CRM</a>
         </div>
-        <button class="menu-toggle" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </header>
 
     <!-- HERO SECTION -->
     <section class="hero">
-        <h1>Estratégia Soberana e Inteligência em Licitações Públicas</h1>
-        <p>Transforme a complexidade do mercado público em crescimento previsível, mitigação rigorosa de riscos e máxima taxa de êxito para a sua empresa.</p>
-        
+        <div class="hero-tag">Lei 14.133/2021 · Dados Oficiais PNCP &amp; PCA</div>
+        <h1>Inteligência de Mercado e Governança em Licitações Públicas</h1>
+        <p>Plataforma operacional da Palmeira Licita que reúne inteligência de mercado homologada, radar multi-termo no PNCP, monitoramento automático com alertas, prospecção B2G qualificada e gestão completa da esteira licitatória.</p>
+
         <div class="hero-cta">
-            <a href="/auth/login" class="btn-solid" style="padding: 14px 32px; font-size: 1rem;"><i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i> Criar Minha Conta</a>
-            <a href="/auth/login" class="btn-outline" style="padding: 14px 32px; font-size: 1rem;"><i class="fa-solid fa-right-to-bracket" style="margin-right: 8px;"></i> Entrar na Plataforma</a>
+            <a href="/auth/login" class="btn-solid" style="padding: 14px 32px; font-size: 1rem;">
+                <i class="fa-solid fa-right-to-bracket" style="margin-right: 8px;"></i> Entrar na Plataforma
+            </a>
+            <a href="#recursos" class="btn-outline" style="padding: 14px 32px; font-size: 1rem;">
+                <i class="fa-solid fa-layer-group" style="margin-right: 8px;"></i> Conhecer os Módulos
+            </a>
         </div>
 
         <div class="hero-badges">
-            <div><i class="fa-solid fa-shield-halved"></i> Governança B2B</div>
+            <div><i class="fa-solid fa-database"></i> Base Oficial PNCP &amp; PCA</div>
+            <div><i class="fa-solid fa-radar"></i> Radar &amp; Monitoramento Contínuo</div>
+            <div><i class="fa-solid fa-wand-magic-sparkles"></i> Segmentação com IA</div>
             <div><i class="fa-solid fa-cloud"></i> Google Drive Integrado</div>
-            <div><i class="fa-solid fa-chart-line"></i> Esteira Kanban Analítica</div>
         </div>
     </section>
 
-    <!-- RECURSOS / BENEFÍCIOS -->
+    <!-- RECURSOS / MÓDULOS REAIS DO CRM -->
     <section class="features" id="recursos">
         <div class="section-header">
-            <span>Tecnologia & Governança</span>
-            <h2>Arquitetura Operacional do CRM</h2>
+            <span>Arquitetura Completa</span>
+            <h2>Módulos Operacionais do Palmeira Licita CRM</h2>
+            <p>Do diagnóstico de mercado à gestão contratual, cada etapa trabalha com dados oficiais auditáveis e processos padronizados.</p>
         </div>
 
         <div class="features-grid">
             <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
-                <h3>Gestão de Clientes & Leads</h3>
-                <p>Mapeamento de CNPJs, portes, regimes tributários e seleção cirúrgica de regiões de atuação municipal e estadual com pastas estruturadas no Google Drive.</p>
+                <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <h3>Inteligência de Mercado &amp; Dossiê PDF</h3>
+                <p>Análise de volume real homologado na base oficial do PNCP, cruzamento com o Plano de Contratações Anual (PCA 2026/2027), mapeamento de órgãos compradores, exportação em Excel e geração de Dossiê Executivo em PDF.</p>
             </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                <h3>Radar de Oportunidades PNCP</h3>
+                <p>Busca multi-termo paralela em tempo real no PNCP por segmento do cliente ou busca livre, com filtros geográficos via IBGE (Brasil, regiões, estados e municípios), opção de string exata, alertas de urgência e importação direta.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bell"></i></div>
+                <h3>Monitoramento Automático &amp; Alertas</h3>
+                <p>Varredura periódica por segmento de cada cliente para identificar novas licitações sem duplicidade, com painel de novidades no CRM e envio automático de alertas por E-mail (com controle de cópia CC) e Telegram.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-building-user"></i></div>
+                <h3>Clientes, Segmentos IA &amp; Google Drive</h3>
+                <p>Enriquecimento cadastral via CNPJ (BrasilAPI), mapeamento de CNAEs, geração de segmentos e palavras-chave com IA, controle por planos, Matriz Go/No-Go (TPO) e pastas documentais sincronizadas no Google Drive.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                <h3>Prospecção B2G &amp; Qualificação de Leads</h3>
+                <p>Qualificação de CNPJs pela atuação real no PNCP (separando empresas fora do mercado público de fornecedores recorrentes), módulo Empresas ES (ciclo de 15 dias), prospecção assistida por IA e recepção direta de leads do Site Institucional.</p>
+            </div>
+
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
-                <h3>Esteira Kanban por Fases</h3>
-                <p>Controle visual rigoroso de cada licitação e contrato, desde a fase preparatória e prospecção até a disputa e assinatura definitiva.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                <h3>Prazos Fatais e Agenda</h3>
-                <p>Monitoramento automatizado de prazos legais, impugnações e compromissos operacionais para garantir zero perda de oportunidades.</p>
+                <h3>Esteira Kanban, Editais, Preços &amp; Agenda</h3>
+                <p>Controle visual por fases da licitação ao contrato assinado, apoio à análise de editais, calculadora de precificação, manuais operacionais interativos (POPs) e agenda automatizada de prazos fatais e impugnações.</p>
             </div>
         </div>
     </section>
 
-    <!-- COMO FUNCIONA -->
+    <!-- FLUXO OPERACIONAL -->
     <section class="workflow" id="como-funciona">
         <div class="section-header">
-            <span>Metodologia</span>
-            <h2>Como o Sistema Funciona</h2>
+            <span>Metodologia Integrada</span>
+            <h2>Fluxo de Trabalho no CRM</h2>
         </div>
         <div class="workflow-steps">
             <div class="step-item">
                 <div class="step-number">1</div>
-                <h4>Crie sua Conta</h4>
-                <p>Acesse com segurança e configure seu ambiente isolado de consultoria.</p>
+                <h4>Cadastro &amp; Segmentação</h4>
+                <p>Consulte o CNPJ, gere os segmentos ideais com IA, defina a área de atuação (IBGE) e organize a documentação no Drive.</p>
             </div>
             <div class="step-item">
                 <div class="step-number">2</div>
-                <h4>Cadastre Clientes</h4>
-                <p>Insira dados empresariais e organize pastas e documentações no Drive.</p>
+                <h4>Raio-X de Mercado &amp; PCA</h4>
+                <p>Audite o histórico homologado do PNCP e o planejamento PCA 2026/2027 para gerar o Dossiê Executivo do cliente.</p>
             </div>
             <div class="step-item">
                 <div class="step-number">3</div>
-                <h4>Gerencie a Esteira</h4>
-                <p>Acompanhe editais e pregões através do Kanban de alta performance.</p>
+                <h4>Radar &amp; Monitoramento</h4>
+                <p>Receba alertas automáticos de editais inéditos no segmento e importe as melhores oportunidades direto para a esteira.</p>
             </div>
             <div class="step-item">
                 <div class="step-number">4</div>
-                <h4>Conquiste Contratos</h4>
-                <p>Garanta previsibilidade, compliance e alta taxa de êxito nas licitações.</p>
+                <h4>Go/No-Go, Disputa &amp; Gestão</h4>
+                <p>Valide editais, calcule margens, acompanhe prazos fatais na Agenda e conduza cada processo no Kanban até o contrato.</p>
             </div>
         </div>
     </section>
 
     <!-- CTA BANNER -->
     <div class="cta-banner">
-        <h2>Pronto para Elevar o Nível das Suas Licitações?</h2>
-        <p>Tenha acesso imediato a uma plataforma desenvolvida sob medida para consultores e empresas que exigem rigor analítico e segurança.</p>
-        <a href="/auth/login" class="btn-solid" style="background: var(--bronze-ouro); color: var(--azul-noite); padding: 14px 32px; font-weight: 700;">Criar Minha Conta Agora</a>
+        <h2>Ambiente Corporativo Palmeira Licita</h2>
+        <p>Plataforma de acesso controlado para consultores e equipes estratégicas de compras públicas, operando com dados oficiais auditáveis e governança ponta a ponta.</p>
+        <a href="/auth/login" class="btn-solid" style="background: var(--bronze-ouro); color: var(--azul-noite); padding: 14px 32px; font-weight: 700;">
+            Acessar o CRM Agora
+        </a>
     </div>
 
     <!-- FOOTER -->
     <footer>
         <div class="footer-content">
-            <div class="footer-col" style="max-width: 320px;">
+            <div class="footer-col" style="max-width: 340px;">
                 <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita" style="height: 38px; margin-bottom: 16px;">
-                <p style="color: #94a3b8; font-size: 0.85rem;">Consultoria de inteligência estratégica e governança em compras públicas B2G.</p>
+                <p style="color: #94a3b8; font-size: 0.85rem;">Consultoria de inteligência estratégica, tecnologia e governança em compras públicas sob a Lei 14.133/2021.</p>
             </div>
             <div class="footer-col">
                 <h5>Navegação</h5>
                 <ul>
                     <li><a href="/">Início</a></li>
-                    <li><a href="/auth/login">Login</a></li>
-                    <li><a href="/auth/login">Criar Conta</a></li>
+                    <li><a href="#recursos">Módulos do CRM</a></li>
+                    <li><a href="/auth/login">Acessar Plataforma</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h5>Legal & Governança</h5>
+                <h5>Legal &amp; Governança</h5>
                 <ul>
                     <li><a href="/politica-privacidade">Política de Privacidade</a></li>
                     <li><a href="/termos-de-servico">Termos de Serviço</a></li>
@@ -277,9 +339,8 @@
 
     <script>
         function toggleMobileMenu() {
-            // Suporte a expansão de menu responsivo caso necessário
-            const nav = document.querySelector('.nav-links');
-            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('ativo');
         }
     </script>
 </body>
