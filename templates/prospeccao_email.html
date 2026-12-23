@@ -1,0 +1,895 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .pe-wrap {
+    padding: 18px 22px 36px 22px;
+    max-width: 1460px;
+    margin: 0 auto;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .pe-hero {
+    background: linear-gradient(135deg, #0B2B22 0%, #123D31 100%);
+    color: #fff;
+    border-radius: 10px;
+    padding: 18px 22px;
+    border-bottom: 3px solid #C2A263;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .pe-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    margin: 0 0 4px 0;
+    color: #fff;
+    letter-spacing: 0.4px;
+  }
+  .pe-hero-sub {
+    font-size: 0.82rem;
+    color: #E5CFA0;
+    margin: 0;
+  }
+  .pe-hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pe-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(229, 207, 160, 0.35);
+    color: #fff;
+  }
+  .pe-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .pe-dot-on { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .pe-dot-off { background: #f59e0b; }
+
+  .pe-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pe-kpi {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #0B2B22;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .pe-kpi.ouro { border-top-color: #C2A263; }
+  .pe-kpi.verde { border-top-color: #16a34a; }
+  .pe-kpi.alerta { border-top-color: #d97706; }
+  .pe-kpi-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .pe-kpi-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0B2B22;
+    margin-top: 3px;
+  }
+  .pe-kpi-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .pe-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+  }
+  .pe-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    transition: all 0.15s ease;
+  }
+  .pe-tab:hover {
+    border-color: #0B2B22;
+    color: #0B2B22;
+  }
+  .pe-tab.ativo {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #0B2B22;
+  }
+  .pe-badge-tab {
+    background: #C2A263;
+    color: #0B2B22;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .pe-badge-red {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .pe-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .pe-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0B2B22;
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pe-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  .pe-field label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .pe-field input[type="text"],
+  .pe-field input[type="email"],
+  .pe-field input[type="password"],
+  .pe-field input[type="number"],
+  .pe-field select,
+  .pe-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-family: inherit;
+    background: #fff;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+  .pe-field textarea {
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .pe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .pe-btn-pri { background: #0B2B22; color: #E5CFA0; border-color: #0B2B22; }
+  .pe-btn-pri:hover { background: #144335; color: #fff; }
+  .pe-btn-ouro { background: #C2A263; color: #0B2B22; border-color: #C2A263; }
+  .pe-btn-ouro:hover { background: #b1904f; }
+  .pe-btn-sec { background: #f8fafc; color: #0B2B22; border-color: #cbd5e1; }
+  .pe-btn-sec:hover { background: #e2e8f0; }
+  .pe-btn-ok { background: #15803d; color: #fff; border-color: #15803d; }
+  .pe-btn-ok:hover { background: #166534; }
+  .pe-btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .pe-btn-danger:hover { background: #fee2e2; }
+  .pe-btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+
+  .pe-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .pe-tag-alta { background: #dcfce7; color: #166534; }
+  .pe-tag-media { background: #fef3c7; color: #92400e; }
+  .pe-tag-baixa { background: #fee2e2; color: #991b1b; }
+  .pe-tag-corp { background: #e0f2fe; color: #075985; }
+  .pe-tag-gen { background: #f1f5f9; color: #475569; }
+  .pe-tag-pncp { background: #F8F6F0; color: #0B2B22; border: 1px solid #C2A263; }
+  .pe-tag-aprovado { background: #dbeafe; color: #1e40af; }
+  .pe-tag-aguardando { background: #fef9c3; color: #854d0e; }
+
+  .pe-rascunho {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0B2B22;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .pe-rascunho.aprovado {
+    border-left-color: #2563eb;
+    background: #f8fbff;
+  }
+  .pe-rascunho-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .pe-rascunho-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 960px) {
+    .pe-rascunho-grid { grid-template-columns: 1fr; }
+  }
+
+  .pe-meta-box {
+    background: #F8F6F0;
+    border: 1px solid #e5dcc5;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+  .pe-meta-box strong { color: #0B2B22; }
+
+  .pe-thread-msg {
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    line-height: 1.45;
+  }
+  .pe-thread-env {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0B2B22;
+  }
+  .pe-thread-rec {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 3px solid #C2A263;
+  }
+
+  .pe-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .pe-table th {
+    background: #0B2B22;
+    color: #E5CFA0;
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .pe-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .pe-table tr:hover td { background: #f8fafc; }
+
+  .pe-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #1e293b;
+    margin-top: 6px;
+  }
+</style>
+
+<div class="pe-wrap">
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <div class="pe-hero">
+    <div>
+      <h1><i class="fa-solid fa-paper-plane" style="color:#C2A263; margin-right:8px;"></i>Prospecção por E-mail Inteligente (Sniper B2B)</h1>
+      <p class="pe-hero-sub">
+        Triagem de PMEs do ES sem licitação · Filtro anti-contabilidade + MX · Leitura de site + PNCP real · Cadência humana em texto puro
+      </p>
+    </div>
+
+    <div class="pe-hero-acoes">
+      <span class="pe-status-pill" title="{{ status_worker.ultimo_evento }} ({{ status_worker.atualizado_em }})">
+        <span class="pe-dot {{ 'pe-dot-on' if cfg_email.ativo else 'pe-dot-off' }}"></span>
+        Worker: {{ 'ATIVO' if cfg_email.ativo else 'PAUSADO' }}
+      </span>
+      <span class="pe-status-pill">
+        <i class="fa-regular fa-clock"></i>
+        {{ 'Horário comercial' if horario_ok else horario_motivo }}
+      </span>
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_alternar_worker') }}" style="margin:0;">
+        <button type="submit" class="pe-btn {{ 'pe-btn-danger' if cfg_email.ativo else 'pe-btn-ouro' }}">
+          <i class="fa-solid {{ 'fa-pause' if cfg_email.ativo else 'fa-play' }}"></i>
+          {{ 'Pausar Disparos' if cfg_email.ativo else 'Iniciar Disparos' }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAINEL DE MÉTRICAS -->
+  <div class="pe-kpis">
+    <div class="pe-kpi">
+      <div class="pe-kpi-label">Enviados Hoje / Teto</div>
+      <div class="pe-kpi-val">{{ metricas.enviados_hoje }} / {{ metricas.teto_diario }}</div>
+      <div class="pe-kpi-sub">Intervalo: {{ cfg_email.intervalo_min_minutos }}–{{ cfg_email.intervalo_max_minutos }} min</div>
+    </div>
+    <div class="pe-kpi ouro">
+      <div class="pe-kpi-label">Fila de Aprovação</div>
+      <div class="pe-kpi-val">{{ metricas.aguardando_aprovacao }}</div>
+      <div class="pe-kpi-sub">{{ metricas.aprovados }} aprovado(s) aguardando envio</div>
+    </div>
+    <div class="pe-kpi">
+      <div class="pe-kpi-label">Em Cadência (T1–T3)</div>
+      <div class="pe-kpi-val">{{ metricas.em_cadencia }}</div>
+      <div class="pe-kpi-sub">{{ metricas.total_disparadas }} empresa(s) abordada(s)</div>
+    </div>
+    <div class="pe-kpi verde">
+      <div class="pe-kpi-label">Respostas Positivas</div>
+      <div class="pe-kpi-val">{{ metricas.positivas }} ({{ metricas.taxa_positiva }}%)</div>
+      <div class="pe-kpi-sub">{{ metricas.nao_lidas_inbox }} não lida(s) na Inbox</div>
+    </div>
+    <div class="pe-kpi alerta">
+      <div class="pe-kpi-label">Higiene da Base</div>
+      <div class="pe-kpi-val">{{ metricas.taxa_bounce }}% bounce</div>
+      <div class="pe-kpi-sub">{{ metricas.contab_barradas }} contab. · {{ metricas.mx_invalidos }} MX inv. · {{ metricas.opt_outs }} opt-out</div>
+    </div>
+  </div>
+
+  <!-- ABAS -->
+  <div class="pe-tabs">
+    <a href="{{ url_for('prospeccao_email.painel_prospeccao_email', aba='fila') }}"
+       class="pe-tab {{ 'ativo' if aba == 'fila' else '' }}">
+      <i class="fa-solid fa-list-check"></i> Fila de Aprovação
+      <span class="pe-badge-tab">{{ metricas.aguardando_aprovacao + metricas.aprovados }}</span>
+    </a>
+    <a href="{{ url_for('prospeccao_email.painel_prospeccao_email', aba='inbox') }}"
+       class="pe-tab {{ 'ativo' if aba == 'inbox' else '' }}">
+      <i class="fa-solid fa-inbox"></i> Caixa de Respostas (Inbox)
+      {% if metricas.nao_lidas_inbox > 0 %}
+      <span class="pe-badge-tab pe-badge-red">{{ metricas.nao_lidas_inbox }}</span>
+      {% else %}
+      <span class="pe-badge-tab">{{ metricas.respondidos }}</span>
+      {% endif %}
+    </a>
+    <a href="{{ url_for('prospeccao_email.painel_prospeccao_email', aba='enviados') }}"
+       class="pe-tab {{ 'ativo' if aba == 'enviados' else '' }}">
+      <i class="fa-solid fa-clock-rotate-left"></i> Histórico &amp; Cadência
+    </a>
+    <a href="{{ url_for('prospeccao_email.painel_prospeccao_email', aba='config') }}"
+       class="pe-tab {{ 'ativo' if aba == 'config' else '' }}">
+      <i class="fa-solid fa-sliders"></i> Configurações &amp; IMAP
+    </a>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ABA 1: FILA DE APROVAÇÃO E TRIAGEM                                      -->
+  <!-- ======================================================================= -->
+  {% if aba == 'fila' %}
+  <div class="pe-card">
+    <div class="pe-card-title">
+      <span><i class="fa-solid fa-filter" style="color:#C2A263; margin-right:6px;"></i>Gerar Novo Lote de Rascunhos (Triagem PME Ouro)</span>
+      <span style="font-size:0.75rem; font-weight:500; color:#64748b;">
+        Seleciona apenas empresas ativas, validadas e sem licitação no PNCP · barra contabilidades e valida MX antes da IA
+      </span>
+    </div>
+
+    <form method="POST" action="{{ url_for('prospeccao_email.acao_triar_lote') }}">
+      <div class="pe-form-grid">
+        <div class="pe-field">
+          <label for="limite">Qtd. de empresas no lote (1 a 25)</label>
+          <input type="number" id="limite" name="limite" value="10" min="1" max="25">
+        </div>
+        <div class="pe-field">
+          <label for="municipio">Município no ES (opcional)</label>
+          <select id="municipio" name="municipio">
+            <option value="">Todos os municípios do ES</option>
+            {% for mun in municipios_opcoes %}
+            <option value="{{ mun }}">{{ mun }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="pe-field">
+          <label for="termo_atividade">Segmento / Palavra no CNAE (opcional)</label>
+          <input type="text" id="termo_atividade" name="termo_atividade" placeholder="Ex.: hospitalar, limpeza, papelaria, informática...">
+        </div>
+        <div class="pe-field">
+          <label class="pe-check-row" style="margin-top:0;">
+            <input type="checkbox" name="apenas_corporativo" value="1" checked>
+            Apenas e-mail corporativo próprio (Ouro)
+          </label>
+          <label class="pe-check-row">
+            <input type="checkbox" name="apenas_me_epp" value="1">
+            Restringir a ME / EPP
+          </label>
+        </div>
+        <div class="pe-field">
+          <button type="submit" class="pe-btn pe-btn-pri" style="width:100%;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Triar Lote com IA + PNCP
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  {% if fila_itens %}
+  <div class="pe-card" style="padding: 12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+    <div style="font-size:0.84rem; color:#334155;">
+      <strong>{{ fila_itens | length }}</strong> campanha(s) na fila ({{ metricas.aguardando_aprovacao }} aguardando aprovação · {{ metricas.aprovados }} aprovada(s) para o worker).
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_aprovar_todas') }}" style="margin:0;">
+        <input type="hidden" name="apenas_confianca_alta" value="1">
+        <button type="submit" class="pe-btn pe-btn-ok pe-btn-sm">
+          <i class="fa-solid fa-check-double"></i> Aprovar todas com Confiança Alta
+        </button>
+      </form>
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_aprovar_todas') }}" style="margin:0;">
+        <input type="hidden" name="apenas_confianca_alta" value="0">
+        <button type="submit" class="pe-btn pe-btn-sec pe-btn-sm">
+          <i class="fa-solid fa-check"></i> Aprovar todas da fila
+        </button>
+      </form>
+    </div>
+  </div>
+
+  {% for item in fila_itens %}
+  {% set conf = (item.confianca_segmento or 'Baixa') %}
+  {% set conf_cls = 'pe-tag-alta' if conf == 'Alta' else ('pe-tag-media' if conf == 'Media' else 'pe-tag-baixa') %}
+  <div class="pe-rascunho {{ 'aprovado' if item.status == 'aprovado' else '' }}">
+    <div class="pe-rascunho-head">
+      <div>
+        <div style="font-size:0.95rem; font-weight:700; color:#0B2B22;">
+          {{ item.nome_fantasia or item.razao_social }}
+          <span style="font-size:0.78rem; font-weight:500; color:#64748b;">({{ item.municipio or 'ES' }}/ES · CNPJ {{ item.cnpj }})</span>
+        </div>
+        <div style="font-size:0.76rem; color:#475569; margin-top:2px;">
+          Razão Social: {{ item.razao_social }} · CNAE: {{ item.atividade_principal or '—' }}
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <span class="pe-tag {{ 'pe-tag-aprovado' if item.status == 'aprovado' else 'pe-tag-aguardando' }}">
+          {{ 'Aprovado (na fila do worker)' if item.status == 'aprovado' else 'Aguardando aprovação' }}
+        </span>
+        <span class="pe-tag {{ conf_cls }}">Confiança IA: {{ conf }}</span>
+        <span class="pe-tag {{ 'pe-tag-corp' if item.tipo_email == 'corporativo' else 'pe-tag-gen' }}">
+          {{ 'E-mail Corporativo' if item.tipo_email == 'corporativo' else 'E-mail Genérico' }}
+        </span>
+        {% if item.dados_pncp and item.dados_pncp.get('tem_dados_reais') %}
+        <span class="pe-tag pe-tag-pncp">
+          PNCP ES Real: {{ item.dados_pncp.get('total_valor_fmt') }} ({{ item.dados_pncp.get('total_licitacoes') }} licit.)
+        </span>
+        {% else %}
+        <span class="pe-tag pe-tag-gen">Sem recorte PNCP (sem números inventados)</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pe-meta-box">
+      <strong>Produto/serviço real identificado:</strong> {{ item.segmento_real or '—' }}
+      {% if item.nome_socio %} &middot; <strong>Sócio:</strong> {{ item.nome_socio }}{% endif %}
+      {% if item.site_url %}
+        &middot; <strong>Site:</strong>
+        <a href="{{ item.site_url }}" target="_blank" rel="noopener" style="color:#0B2B22;">{{ item.site_url }}</a>
+      {% endif %}
+      {% if item.site_resumo %}
+        <div style="margin-top:4px; color:#475569;"><strong>Resumo do site:</strong> {{ item.site_resumo }}</div>
+      {% endif %}
+      {% if item.ultimo_erro %}
+        <div style="margin-top:4px; color:#b91c1c;"><strong>Último erro de envio:</strong> {{ item.ultimo_erro }}</div>
+      {% endif %}
+    </div>
+
+    <form method="POST" action="{{ url_for('prospeccao_email.acao_campanha', campanha_id=item.id) }}">
+      <div class="pe-rascunho-grid">
+        <div>
+          <div class="pe-form-grid" style="grid-template-columns: 1fr 1.4fr; margin-bottom:10px;">
+            <div class="pe-field">
+              <label>E-mail de destino</label>
+              <input type="email" name="email_destino" value="{{ item.email_destino }}" required>
+            </div>
+            <div class="pe-field">
+              <label>Assunto (Toque 1)</label>
+              <input type="text" name="assunto_t1" value="{{ item.assunto_t1 }}" required>
+            </div>
+          </div>
+          <div class="pe-field">
+            <label>Corpo do Toque 1 (texto puro)</label>
+            <textarea name="corpo_t1" rows="8" required>{{ item.corpo_t1 }}</textarea>
+          </div>
+        </div>
+
+        <div>
+          <div class="pe-field" style="margin-bottom:10px;">
+            <label>Toque 2 (Follow-up automático +{{ cfg_email.dias_follow_t2 }} dias úteis na mesma thread)</label>
+            <textarea name="corpo_t2" rows="4">{{ item.corpo_t2 }}</textarea>
+          </div>
+          <div class="pe-field">
+            <label>Toque 3 (Encerramento automático +{{ cfg_email.dias_follow_t3 }} dias úteis)</label>
+            <textarea name="corpo_t3" rows="4">{{ item.corpo_t3 }}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="submit" name="acao" value="aprovar" class="pe-btn pe-btn-ok pe-btn-sm">
+            <i class="fa-solid fa-check"></i> Aprovar para Fila
+          </button>
+          <button type="submit" name="acao" value="salvar" class="pe-btn pe-btn-sec pe-btn-sm">
+            <i class="fa-regular fa-floppy-disk"></i> Salvar Edição
+          </button>
+          <button type="submit" name="acao" value="enviar_agora" class="pe-btn pe-btn-pri pe-btn-sm"
+                  onclick="return confirm('Enviar este Toque 1 imediatamente para ' + this.form.email_destino.value + '?');">
+            <i class="fa-solid fa-paper-plane"></i> Enviar Agora (1x)
+          </button>
+        </div>
+
+        <button type="submit" name="acao" value="descartar" class="pe-btn pe-btn-danger pe-btn-sm"
+                onclick="return confirm('Descartar este rascunho da fila?');">
+          <i class="fa-solid fa-trash-can"></i> Descartar
+        </button>
+      </div>
+    </form>
+  </div>
+  {% endfor %}
+
+  {% else %}
+  <div class="pe-card" style="text-align:center; padding:32px; color:#64748b;">
+    <i class="fa-regular fa-envelope-open" style="font-size:2rem; color:#C2A263; margin-bottom:8px;"></i>
+    <div style="font-size:0.95rem; font-weight:600; color:#0B2B22;">Nenhum rascunho pendente na fila</div>
+    <p style="font-size:0.82rem; margin:6px 0 0 0;">
+      Clique em <strong>Triar Lote com IA + PNCP</strong> acima para selecionar as melhores PMEs do ES e gerar os rascunhos.
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- ======================================================================= -->
+  <!-- ABA 2: CAIXA DE RESPOSTAS (INBOX IMAP)                                  -->
+  <!-- ======================================================================= -->
+  {% elif aba == 'inbox' %}
+  <div class="pe-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+    <div>
+      <div style="font-size:0.92rem; font-weight:700; color:#0B2B22;">
+        Caixa de Respostas (Leitura IMAP)
+      </div>
+      <div style="font-size:0.78rem; color:#64748b;">
+        Conta monitorada: <strong>{{ creds_imap.imap_user or 'Não configurada' }}</strong>
+        &middot; Última checagem: {{ cfg_email.ultima_checagem_imap or 'Ainda não executada' }}
+      </div>
+    </div>
+    <form method="POST" action="{{ url_for('prospeccao_email.acao_checar_imap_agora') }}" style="margin:0;">
+      <button type="submit" class="pe-btn pe-btn-pri">
+        <i class="fa-solid fa-rotate"></i> Checar Respostas Agora (IMAP)
+      </button>
+    </form>
+  </div>
+
+  {% if inbox_itens %}
+    {% for msg in inbox_itens %}
+    {% set cat = msg.classificacao_ia or 'Outros' %}
+    {% set cat_cls = 'pe-tag-alta' if cat == 'Interesse' else ('pe-tag-aprovado' if cat in ('Duvida', 'Indicacao') else ('pe-tag-baixa' if cat in ('OptOut', 'Bounce') else 'pe-tag-gen')) %}
+    <div class="pe-card" style="border-left: 4px solid {{ '#16a34a' if cat == 'Interesse' else ('#C2A263' if cat in ('Duvida', 'Indicacao') else '#94a3b8') }};">
+      <div class="pe-rascunho-head">
+        <div>
+          <div style="font-size:0.95rem; font-weight:700; color:#0B2B22;">
+            {{ msg.nome_fantasia or msg.razao_social }}
+            <span style="font-size:0.76rem; color:#64748b; font-weight:500;">({{ msg.municipio or 'ES' }}/ES · CNPJ {{ msg.cnpj }})</span>
+          </div>
+          <div style="font-size:0.76rem; color:#475569; margin-top:2px;">
+            De: <strong>{{ msg.remetente }}</strong> &middot; Recebido em: {{ msg.data_hora }}
+            {% if msg.telefone_complementar or msg.telefone_receita %}
+              &middot; Tel: <strong>{{ msg.telefone_complementar or msg.telefone_receita }}</strong>
+            {% endif %}
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="pe-tag {{ cat_cls }}">{{ cat }}</span>
+          <span class="pe-tag pe-tag-pncp">Card: {{ msg.temperatura or 'Em contato' }}</span>
+          {% if msg.lida == 0 %}
+          <form method="POST" action="{{ url_for('prospeccao_email.acao_marcar_lida_inbox', mensagem_id=msg.id) }}" style="margin:0;">
+            <button type="submit" class="pe-btn pe-btn-sec pe-btn-sm">Marcar como lida</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if msg.justificativa_ia %}
+      <div class="pe-meta-box">
+        <strong>Análise da IA:</strong> {{ msg.justificativa_ia }}
+        {% if msg.novo_contato_extraido %}
+          &middot; <strong>Novo contato extraído:</strong> {{ msg.novo_contato_extraido }}
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div style="margin-bottom:12px;">
+        <div style="font-size:0.76rem; font-weight:700; color:#475569; margin-bottom:6px;">Histórico da conversa:</div>
+        {% for t in msg.thread %}
+        <div class="pe-thread-msg {{ 'pe-thread-rec' if t.direcao == 'recebido' else 'pe-thread-env' }}">
+          <div style="font-size:0.72rem; font-weight:700; color:#475569; margin-bottom:4px;">
+            {{ 'RECEBIDO' if t.direcao == 'recebido' else ('ENVIADO — Toque ' ~ t.toque_num if t.toque_num in (1,2,3) else 'RESPOSTA ENVIADA') }}
+            · {{ t.remetente }} → {{ t.destinatario }} · {{ t.data_hora }}
+          </div>{{ t.corpo }}</div>
+        {% endfor %}
+      </div>
+
+      {% if cat not in ('OptOut', 'Bounce') %}
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_responder_inbox', mensagem_id=msg.id) }}">
+        <div class="pe-form-grid" style="grid-template-columns: 1fr 2fr; margin-bottom:8px;">
+          <div class="pe-field">
+            <label>Responder para (editável em caso de indicação)</label>
+            <input type="email" name="destinatario_override" value="{{ msg.novo_contato_extraido or msg.remetente }}">
+          </div>
+          <div class="pe-field" style="align-self:end; font-size:0.75rem; color:#64748b;">
+            {% if msg.respondida_em %}
+              Última resposta enviada em: <strong>{{ msg.respondida_em }}</strong>
+            {% else %}
+              Rascunho sugerido abaixo pronto para revisar e disparar na mesma conversa.
+            {% endif %}
+          </div>
+        </div>
+        <div class="pe-field" style="margin-bottom:10px;">
+          <label>Texto da resposta (texto puro)</label>
+          <textarea name="corpo_resposta" rows="6" placeholder="Digite sua resposta...">{{ msg.rascunho_resposta_ia or '' }}</textarea>
+        </div>
+        <button type="submit" class="pe-btn pe-btn-pri pe-btn-sm">
+          <i class="fa-solid fa-reply"></i> Enviar Resposta na Thread
+        </button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="pe-card" style="text-align:center; padding:32px; color:#64748b;">
+    <i class="fa-solid fa-inbox" style="font-size:2rem; color:#C2A263; margin-bottom:8px;"></i>
+    <div style="font-size:0.95rem; font-weight:600; color:#0B2B22;">Nenhuma resposta recebida ainda</div>
+    <p style="font-size:0.82rem; margin:6px 0 0 0;">
+      Quando os empresários responderem aos seus e-mails, a leitura IMAP trará as mensagens classificadas automaticamente para cá.
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- ======================================================================= -->
+  <!-- ABA 3: HISTÓRICO & CADÊNCIA                                             -->
+  <!-- ======================================================================= -->
+  {% elif aba == 'enviados' %}
+  <div class="pe-card">
+    <div class="pe-card-title">
+      <span>Histórico de Envios e Cadência</span>
+      <form method="GET" action="{{ url_for('prospeccao_email.painel_prospeccao_email') }}" style="display:flex; gap:8px; align-items:center; margin:0;">
+        <input type="hidden" name="aba" value="enviados">
+        <select name="status" onchange="this.form.submit()" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;">
+          <option value="">Todos os status</option>
+          <option value="enviado_t1" {{ 'selected' if filtro_status == 'enviado_t1' else '' }}>Enviado Toque 1</option>
+          <option value="enviado_t2" {{ 'selected' if filtro_status == 'enviado_t2' else '' }}>Enviado Toque 2</option>
+          <option value="enviado_t3" {{ 'selected' if filtro_status == 'enviado_t3' else '' }}>Cadência concluída (T3)</option>
+          <option value="respondido" {{ 'selected' if filtro_status == 'respondido' else '' }}>Respondido</option>
+          <option value="opt_out" {{ 'selected' if filtro_status == 'opt_out' else '' }}>Opt-out</option>
+          <option value="bounce" {{ 'selected' if filtro_status == 'bounce' else '' }}>Bounce</option>
+          <option value="descartado" {{ 'selected' if filtro_status == 'descartado' else '' }}>Descartado</option>
+        </select>
+      </form>
+    </div>
+
+    {% if enviados_itens %}
+    <div style="overflow-x:auto;">
+      <table class="pe-table">
+        <thead>
+          <tr>
+            <th>Empresa / Município</th>
+            <th>E-mail Destino</th>
+            <th>Segmento Real</th>
+            <th>Status / Toque</th>
+            <th>Datas (T1 / Próximo)</th>
+            <th>Card CRM</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in enviados_itens %}
+          <tr>
+            <td>
+              <strong>{{ row.nome_fantasia or row.razao_social }}</strong><br>
+              <span style="font-size:0.74rem; color:#64748b;">{{ row.municipio or 'ES' }}/ES · {{ row.cnpj }}</span>
+            </td>
+            <td>{{ row.email_destino }}</td>
+            <td>{{ row.segmento_real or '—' }}</td>
+            <td>
+              <span class="pe-tag {{ 'pe-tag-alta' if row.status == 'respondido' else ('pe-tag-baixa' if row.status in ('opt_out', 'bounce') else 'pe-tag-aprovado') }}">
+                {{ row.status }}
+              </span>
+              {% if row.ultimo_erro %}
+                <div style="font-size:0.72rem; color:#b91c1c; margin-top:3px;">{{ row.ultimo_erro }}</div>
+              {% endif %}
+            </td>
+            <td style="font-size:0.76rem;">
+              T1: {{ row.enviado_t1_em or '—' }}<br>
+              {% if row.proximo_envio_em %}
+                Próx.: <strong>{{ row.proximo_envio_em }}</strong>
+              {% endif %}
+            </td>
+            <td>
+              <span class="pe-tag pe-tag-pncp">{{ row.temperatura or '—' }}</span>
+              {% if row.ultimo_contato_em %}
+                <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">Contato: {{ row.ultimo_contato_em }}</div>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p style="font-size:0.84rem; color:#64748b; text-align:center; padding:18px 0;">
+      Nenhum registro encontrado para este filtro.
+    </p>
+    {% endif %}
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ABA 4: CONFIGURAÇÕES DO WORKER E IMAP                                   -->
+  <!-- ======================================================================= -->
+  {% elif aba == 'config' %}
+  <div class="pe-rascunho-grid">
+    <div class="pe-card">
+      <div class="pe-card-title">Regras de Envio, Horário Comercial e Automação</div>
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_salvar_config') }}">
+        <div class="pe-form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:12px;">
+          <div class="pe-field">
+            <label>Nome do Remetente</label>
+            <input type="text" name="nome_remetente" value="{{ cfg_email.nome_remetente or 'Palmeira Licita' }}">
+          </div>
+          <div class="pe-field">
+            <label>Teto Diário de Envios (aquecimento: 15–30)</label>
+            <input type="number" name="teto_diario" value="{{ cfg_email.teto_diario or 15 }}" min="1" max="200">
+          </div>
+          <div class="pe-field">
+            <label>Horário Início (Seg–Sex)</label>
+            <input type="text" name="horario_inicio" value="{{ cfg_email.horario_inicio or '08:30' }}" placeholder="08:30">
+          </div>
+          <div class="pe-field">
+            <label>Horário Fim (Seg–Sex)</label>
+            <input type="text" name="horario_fim" value="{{ cfg_email.horario_fim or '17:30' }}" placeholder="17:30">
+          </div>
+          <div class="pe-field">
+            <label>Intervalo Mínimo entre Envios (min)</label>
+            <input type="number" name="intervalo_min_minutos" value="{{ cfg_email.intervalo_min_minutos or 4 }}" min="1" max="60">
+          </div>
+          <div class="pe-field">
+            <label>Intervalo Máximo entre Envios (min)</label>
+            <input type="number" name="intervalo_max_minutos" value="{{ cfg_email.intervalo_max_minutos or 8 }}" min="1" max="120">
+          </div>
+          <div class="pe-field">
+            <label>Toque 2 após (dias úteis)</label>
+            <input type="number" name="dias_follow_t2" value="{{ cfg_email.dias_follow_t2 or 4 }}" min="1" max="30">
+          </div>
+          <div class="pe-field">
+            <label>Toque 3 após (dias úteis totais)</label>
+            <input type="number" name="dias_follow_t3" value="{{ cfg_email.dias_follow_t3 or 9 }}" min="2" max="60">
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #e2e8f0; padding-top:10px; margin-bottom:12px;">
+          <div style="font-size:0.8rem; font-weight:700; color:#0B2B22; margin-bottom:6px;">
+            Leitura IMAP (deixe em branco para herdar automaticamente de Monitoramento → Canais)
+          </div>
+          <div class="pe-form-grid" style="grid-template-columns: 1.5fr 0.7fr; margin-bottom:8px;">
+            <div class="pe-field">
+              <label>Servidor IMAP (herdado: {{ creds_imap.imap_host }})</label>
+              <input type="text" name="imap_host" value="{{ cfg_email.imap_host or '' }}" placeholder="imap.gmail.com">
+            </div>
+            <div class="pe-field">
+              <label>Porta IMAP</label>
+              <input type="number" name="imap_port" value="{{ cfg_email.imap_port or 993 }}">
+            </div>
+          </div>
+          <div class="pe-form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="pe-field">
+              <label>E-mail IMAP (herdado: {{ creds_imap.imap_user or '—' }})</label>
+              <input type="email" name="imap_user" value="{{ cfg_email.imap_user or '' }}" placeholder="Opcional (usa o mesmo SMTP)">
+            </div>
+            <div class="pe-field">
+              <label>Senha IMAP (deixe vazio para manter/herdar)</label>
+              <input type="password" name="imap_password" value="" placeholder="••••••••">
+            </div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #e2e8f0; padding-top:10px; margin-bottom:14px;">
+          <label class="pe-check-row">
+            <input type="checkbox" name="ativo" value="1" {{ 'checked' if cfg_email.ativo else '' }}>
+            <strong>Worker de disparo automático em gotejamento ATIVO</strong>
+          </label>
+          <label class="pe-check-row">
+            <input type="checkbox" name="imap_ativo" value="1" {{ 'checked' if cfg_email.imap_ativo else '' }}>
+            <strong>Leitura automática de respostas IMAP (a cada 5 min) ATIVA</strong>
+          </label>
+          <label class="pe-check-row">
+            <input type="checkbox" name="auto_enviar_resumo_interesse" value="1" {{ 'checked' if cfg_email.auto_enviar_resumo_interesse else '' }}>
+            Enviar automaticamente o Resumo Real de 1 Página do PNCP quando a IA classificar resposta como <em>Interesse</em>
+          </label>
+          <label class="pe-check-row">
+            <input type="checkbox" name="auto_responder_duvidas" value="1" {{ 'checked' if cfg_email.auto_responder_duvidas else '' }}>
+            Responder automaticamente perguntas simples (<em>Dúvida</em>) — recomendado deixar desmarcado no início
+          </label>
+        </div>
+
+        <button type="submit" class="pe-btn pe-btn-pri">
+          <i class="fa-regular fa-floppy-disk"></i> Salvar Configurações
+        </button>
+      </form>
+    </div>
+
+    <div class="pe-card">
+      <div class="pe-card-title">Diagnóstico de Conexão SMTP / IMAP</div>
+      <div class="pe-meta-box">
+        <div><strong>SMTP (herdado de Monitoramento):</strong> {{ cfg_notif.smtp_user or 'Não configurado' }} ({{ cfg_notif.smtp_host or '—' }}:{{ cfg_notif.smtp_port or '—' }})</div>
+        <div style="margin-top:4px;"><strong>IMAP efetivo:</strong> {{ creds_imap.imap_user or 'Não configurado' }} ({{ creds_imap.imap_host }}:{{ creds_imap.imap_port }})</div>
+        <div style="margin-top:4px;"><strong>Telegram (alerta de lead quente):</strong> {{ 'ATIVO' if cfg_notif.telegram_ativo else 'Desativado em Monitoramento -> Canais' }}</div>
+        <div style="margin-top:4px;"><strong>Último evento do worker:</strong> {{ status_worker.ultimo_evento }} {% if status_worker.atualizado_em %}({{ status_worker.atualizado_em }}){% endif %}</div>
+      </div>
+
+      <form method="POST" action="{{ url_for('prospeccao_email.acao_testar_imap') }}" style="margin-top:12px;">
+        <button type="submit" class="pe-btn pe-btn-ouro">
+          <i class="fa-solid fa-plug-circle-check"></i> Testar Conexão IMAP Agora
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

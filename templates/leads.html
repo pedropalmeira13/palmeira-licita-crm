@@ -1,0 +1,515 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="leads-container" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.5rem;">Gestão de Clientes & Leads</h2>
+            <p style="color: var(--cinza-texto); font-size: 0.9rem; margin-top: 4px;">Cadastre novos clientes, gerencie dados de atuação e acesse as pastas físicas no Desktop.</p>
+        </div>
+        
+        <!-- Grupo de Ações: Busca + Exportação / Importação de Clientes -->
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <!-- Botões de Sincronização / Backup -->
+            <div style="display: flex; gap: 6px;">
+                <a href="{{ url_for('clientes.exportar_clientes') }}" class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px;" title="Exportar base de clientes para backup ou outra conta">
+                    <i class="fa-solid fa-file-arrow-down" style="color: var(--bronze-ouro);"></i> Exportar Base
+                </a>
+                <button type="button" class="btn btn-secondary" onclick="toggleModalImportacao(true)" style="padding: 8px 12px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px;" title="Importar base de clientes de outra conta">
+                    <i class="fa-solid fa-file-arrow-up" style="color: var(--bronze-ouro);"></i> Importar Base
+                </button>
+            </div>
+
+            <!-- Formulário de Busca Ampliado -->
+            <form action="{{ url_for('clientes.listar_clientes') }}" method="GET" style="display: flex; gap: 8px;">
+                <input type="text" name="busca" value="{{ busca }}" placeholder="Buscar por nome, empresa, CNPJ ou telefone..." class="form-control" style="width: 280px; padding: 8px 12px; font-size: 0.85rem;">
+                <button type="submit" class="btn btn-primary" style="padding: 8px 14px;"><i class="fa-solid fa-search"></i></button>
+                {% if busca %}
+                <a href="{{ url_for('clientes.listar_clientes') }}" class="btn btn-secondary" style="padding: 8px 12px;" title="Limpar Busca"><i class="fa-solid fa-rotate-left"></i></a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Oculto para Importação de Base (JSON) -->
+    <div id="modal-importacao" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: var(--branco); padding: 24px; border-radius: 8px; width: 100%; max-width: 450px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin: 0;">
+                    <i class="fa-solid fa-file-arrow-up" style="color: var(--bronze-ouro); margin-right: 6px;"></i> Importar Base de Clientes
+                </h3>
+                <button type="button" onclick="toggleModalImportacao(false)" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--cinza-texto);">&times;</button>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--cinza-texto); margin-bottom: 16px;">
+                Selecione o arquivo de backup (`.json`) gerado anteriormente. O sistema mapeará os registros e integrará com o Google Drive atual.
+            </p>
+            <form action="{{ url_for('clientes.importar_clientes') }}" method="POST" enctype="multipart/form-data">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <input type="file" name="arquivo_json" accept=".json" class="form-control" required style="padding: 6px; font-size: 0.85rem;">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" class="btn btn-secondary" onclick="toggleModalImportacao(false)" style="padding: 6px 12px; font-size: 0.82rem;">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="padding: 6px 16px; font-size: 0.82rem;">Processar Importação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grid: Form e Tabela Ajustados -->
+    <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px;">
+        <!-- Formulário de Cadastro -->
+        <div class="panel-section" style="height: fit-content; background: var(--branco); padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-user-plus" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Cadastrar Novo Cliente
+            </h3>
+            <form action="{{ url_for('clientes.criar_cliente') }}" method="POST">
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600;">Nome da Empresa / Cliente *</label>
+                    <input type="text" name="nome" class="form-control" placeholder="Ex: Comercial Med Ltda" required>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600;">Empresa</label>
+                    <input type="text" name="empresa" class="form-control" placeholder="Ex: Nome Fantasia / Razão Social">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem; font-weight: 600;">CNPJ *</label>
+                        <input type="text" name="cnpj" class="form-control" placeholder="00.000.000/0001-00">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem; font-weight: 600;">Porte *</label>
+                        <select name="porte" class="form-control">
+                            <option value="ME" selected>ME</option>
+                            <option value="EPP">EPP</option>
+                            <option value="Demais">Demais</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600;">Regime Tributário</label>
+                    <input type="text" name="regime_tributario" class="form-control" value="Simples Nacional" placeholder="Ex: Simples Nacional">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem; font-weight: 600;">E-mail</label>
+                        <input type="email" name="email" class="form-control" placeholder="contato@empresa.com">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem; font-weight: 600;">Telefone / WhatsApp</label>
+                        <input type="text" name="telefone" class="form-control" placeholder="(27) 99999-9999">
+                    </div>
+                </div>
+
+                <!-- MENU REESTRUTURADO DE REGIÕES (OCULTO POR PADRÃO) -->
+                <div class="form-group">
+                    <div onclick="toggleRegioesBox()" style="cursor: pointer; background: var(--cinza-fundo); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--borda-cinza); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; color: var(--verde-imperial); font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+                            📍 Regiões de Atuação <small id="resumo-regiao-badge" style="font-weight: normal; color: var(--cinza-texto); font-size: 0.75rem;">(Nenhuma selecionada)</small>
+                        </span>
+                        <i class="fa-solid fa-chevron-down" id="icone-toggle-regiao" style="font-size: 0.8rem; color: var(--cinza-texto);"></i>
+                    </div>
+                    
+                    <input type="hidden" id="regioes_atuacao" name="regioes_atuacao" value="">
+                    
+                    <!-- Container dos Filtros Oculto por Padrão -->
+                    <div id="box-regioes-config" style="display: none; background: var(--cinza-fundo); padding: 12px; border-radius: 0 0 6px 6px; border: 1px solid var(--borda-cinza); border-top: none; margin-top: -2px;">
+                        <!-- Nível 1: Brasil -->
+                        <div style="margin-bottom: 10px; border-bottom: 1px solid var(--borda-cinza); padding-bottom: 8px;">
+                            <label style="font-weight: bold; color: var(--verde-imperial); cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+                                <input type="checkbox" id="check-brasil" onchange="selecionarBrasil(this.checked)">
+                                🌍 BRASIL (Participa no País Todo)
+                            </label>
+                        </div>
+
+                        <!-- Nível 2: Estados -->
+                        <div style="margin-bottom: 12px;">
+                            <label style="font-size: 0.8rem; font-weight: bold; color: var(--verde-imperial); display: block; margin-bottom: 6px;">
+                                🏛️ Estados (UF):
+                            </label>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; max-height: 120px; overflow-y: auto; font-size: 0.75rem;">
+                                {% for uf in ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'] %}
+                                <label style="display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                                    <input type="checkbox" class="check-uf" value="{{ uf }}" onchange="aoMudarEstado('{{ uf }}')"> {{ uf }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Nível 3: Municípios por Estado -->
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label style="font-size: 0.8rem; font-weight: bold; color: var(--verde-imperial);">
+                                    🎯 Municípios do Estado Selecionado:
+                                </label>
+                                <small id="status-ibge" style="font-size: 0.7rem; color: var(--cinza-texto); font-style: italic;">Nenhum estado selecionado</small>
+                            </div>
+
+                            <div id="container-cidades-ibge" style="background: white; border: 1px solid var(--borda-cinza); border-radius: 4px; padding: 6px; max-height: 120px; overflow-y: auto; display: none; margin-bottom: 6px;">
+                                <!-- Checkboxes gerados via API IBGE -->
+                            </div>
+
+                            <!-- Botões de Seleção e Inclusão -->
+                            <div id="painel-acoes-cidades" style="display: none; gap: 8px; margin-bottom: 8px;">
+                                <button type="button" class="btn btn-secondary" onclick="marcarTodasCidadesExibidas(true)" style="flex: 1; font-size: 0.72rem; padding: 4px;">
+                                    <i class="fa-solid fa-check-double"></i> Marcar Todas
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="adicionarCidadesMarcadas()" style="flex: 1; font-size: 0.72rem; padding: 4px;">
+                                    <i class="fa-solid fa-plus"></i> Adicionar Cidades
+                                </button>
+                            </div>
+
+                            <!-- Resumo Agrupado por Estado -->
+                            <div style="margin-top: 6px;">
+                                <label style="font-size: 0.75rem; font-weight: bold; color: var(--cinza-texto);">Cidades Selecionadas por Estado:</label>
+                                <div id="lista-cidades-acumuladas" style="display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; padding: 6px; background: #fff; border: 1px dashed var(--borda-cinza); border-radius: 4px; font-size: 0.75rem;">
+                                    <span style="color: var(--cinza-texto); font-style: italic;">Nenhuma cidade específica selecionada.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    <i class="fa-solid fa-folder-plus"></i> Cadastrar e Criar Pasta no Google Drive
+                </button>
+            </form>
+        </div>
+
+        <!-- Listagem de Clientes Compacta (Sem Rolagem) -->
+        <div class="panel-section" style="background: var(--branco); padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-users" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Clientes Cadastrados
+            </h3>
+            <div class="table-container" style="overflow-x: auto;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px;">Cliente / Empresa</th>
+                            <th style="padding: 8px;">CNPJ / Porte</th>
+                            <th style="padding: 8px; width: 280px;">Regiões de Atuação</th>
+                            <th style="padding: 8px; text-align: center;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cliente in clientes %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza);">
+                            <td style="padding: 8px;">
+                                <strong>{{ cliente.nome }}</strong>
+                                {% if cliente.empresa %}<br><small style="color: var(--cinza-texto);">{{ cliente.empresa }}</small>{% endif %}
+                            </td>
+                            <td style="padding: 8px;">
+                                <small><strong>CNPJ:</strong> {{ cliente.cnpj or '00.000.000/0001-00' }}</small><br>
+                                <span class="badge badge-azul" style="font-size: 0.7rem; padding: 2px 6px;">{{ cliente.porte or 'ME' }}</span>
+                            </td>
+                            <!-- Exibição Compacta Otimizada (Sem Barra de Rolagem) -->
+                            <td style="padding: 8px;">
+                                <div style="padding: 6px; background: #fff; border: 1px dashed var(--borda-cinza); border-radius: 4px; font-size: 0.75rem;">
+                                    {% set valor_regiao = cliente.status_kanban or cliente.regioes_atuacao or 'Todo o Brasil' %}
+                                    {% if 'Todo o Brasil' in valor_regiao %}
+                                        <span class="badge badge-verde" style="display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; font-size: 0.7rem;">
+                                            🌍 Todo o Brasil
+                                        </span>
+                                    {% elif ' | ' in valor_regiao %}
+                                        {% set blocos = valor_regiao.split(' | ') %}
+                                        {% for bloco in blocos[:2] %}
+                                            {% set partes = bloco.split(':') %}
+                                            <div style="margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                <strong style="color: black;">{{ partes[0].strip() }}:</strong> 
+                                                {% set detalhe = partes[1] if partes|length > 1 else partes[0] %}
+                                                {% if 'Todo o' in detalhe %}
+                                                    <span class="badge badge-verde" style="padding: 1px 4px; font-size: 0.65rem;">{{ detalhe.strip() }}</span>
+                                                {% else %}
+                                                    {% set cidades = detalhe.split(',') %}
+                                                    {% for cid in cidades[:2] %}
+                                                        <span class="badge badge-azul" style="padding: 1px 3px; font-size: 0.65rem; background-color: #e0f2fe; color: #0369a1; border-radius: 3px;">{{ cid.strip() }}</span>
+                                                    {% endfor %}
+                                                    {% if cidades|length > 2 %}
+                                                        <span style="color: var(--cinza-texto); font-size: 0.65rem; font-style: italic;">+{{ cidades|length - 2 }} mais</span>
+                                                    {% endif %}
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                        {% if blocos|length > 2 %}
+                                            <div style="color: var(--cinza-texto); font-size: 0.65rem; font-style: italic; margin-top: 2px;">
+                                                +{{ blocos|length - 2 }} outros estados...
+                                            </div>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge badge-verde" style="font-size: 0.7rem;">🏛️ {{ valor_regiao }}</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td style="padding: 8px; text-align: center;">
+                                <div style="display: flex; gap: 6px; justify-content: center;">
+                                    <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=cliente.id) }}" class="btn btn-primary" style="padding: 4px 8px; font-size: 0.75rem;" title="Abrir Pasta">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                    </a>
+                                    <form action="{{ url_for('clientes.deletar_cliente', cliente_id=cliente.id) }}" method="POST" onsubmit="return confirm('Tem certeza absoluta que deseja excluir o cliente {{ cliente.nome }} e todos os seus registros?');" style="display: inline;">
+                                        <button type="submit" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem; background-color: #e74c3c; color: white; border: none;" title="Excluir Cliente">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--cinza-texto); font-style: italic; padding: 24px;">Nenhum cliente cadastrado no sistema.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let cidadesAcumuladas = new Set();
+let totalCidadesPorUf = {};
+let ufAtualExibida = '';
+
+function toggleModalImportacao(mostrar) {
+    const modal = document.getElementById('modal-importacao');
+    modal.style.display = mostrar ? 'flex' : 'none';
+}
+
+function toggleRegioesBox() {
+    const box = document.getElementById('box-regioes-config');
+    const icone = document.getElementById('icone-toggle-regiao');
+    if (box.style.display === 'none') {
+        box.style.display = 'block';
+        icone.classList.remove('fa-chevron-down');
+        icone.classList.add('fa-chevron-up');
+    } else {
+        box.style.display = 'none';
+        icone.classList.remove('fa-chevron-up');
+        icone.classList.add('fa-chevron-down');
+    }
+}
+
+function selecionarBrasil(marcado) {
+    const checkboxesUf = document.querySelectorAll('.check-uf');
+    const containerCidades = document.getElementById('container-cidades-ibge');
+    const painelAcoes = document.getElementById('painel-acoes-cidades');
+    const statusIbge = document.getElementById('status-ibge');
+
+    checkboxesUf.forEach(cb => cb.checked = marcado);
+    cidadesAcumuladas.clear();
+    renderizarCidadesAcumuladas();
+
+    if (marcado) {
+        containerCidades.style.display = 'none';
+        painelAcoes.style.display = 'none';
+        statusIbge.innerText = "Brasil selecionado (Todos os municípios)";
+        document.getElementById('regioes_atuacao').value = "Todo o Brasil";
+    } else {
+        statusIbge.innerText = "Nenhum estado marcado";
+        aoMudarEstado();
+    }
+    atualizarRegiaoFinal();
+}
+
+async function aoMudarEstado(ufClicada) {
+    const checkBrasil = document.getElementById('check-brasil');
+    const checkboxesUf = document.querySelectorAll('.check-uf:checked');
+    const containerCidades = document.getElementById('container-cidades-ibge');
+    const painelAcoes = document.getElementById('painel-acoes-cidades');
+    const statusIbge = document.getElementById('status-ibge');
+    const totalUfs = document.querySelectorAll('.check-uf').length;
+
+    if (checkboxesUf.length === totalUfs) {
+        checkBrasil.checked = true;
+        containerCidades.style.display = 'none';
+        painelAcoes.style.display = 'none';
+        cidadesAcumuladas.clear();
+        renderizarCidadesAcumuladas();
+        statusIbge.innerText = "Brasil selecionado (Todos os municípios)";
+        document.getElementById('regioes_atuacao').value = "Todo o Brasil";
+        atualizarRegiaoFinal();
+        return;
+    } else {
+        checkBrasil.checked = false;
+    }
+
+    if (checkboxesUf.length === 0) {
+        containerCidades.style.display = 'none';
+        painelAcoes.style.display = 'none';
+        statusIbge.innerText = "Selecione ao menos uma UF";
+        atualizarRegiaoFinal();
+        return;
+    }
+
+    const ufs = Array.from(checkboxesUf).map(cb => cb.value);
+    ufAtualExibida = ufClicada && ufs.includes(ufClicada) ? ufClicada : ufs[ufs.length - 1];
+
+    statusIbge.innerText = `Carregando cidades de ${ufAtualExibida} via IBGE...`;
+    containerCidades.innerHTML = '';
+    containerCidades.style.display = 'block';
+    painelAcoes.style.display = 'flex';
+
+    try {
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${ufAtualExibida}/municipios`);
+        const cidades = await res.json();
+
+        totalCidadesPorUf[ufAtualExibida] = cidades.length;
+        cidades.sort((a, b) => a.nome.localeCompare(b.nome));
+
+        let html = `<div style="font-weight: bold; font-size: 0.75rem; margin-bottom: 4px; color: var(--verde-imperial);">Cidades de ${ufAtualExibida}:</div>`;
+        html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.75rem;">';
+        
+        cidades.forEach(m => {
+            const itemVal = `${m.nome}-${ufAtualExibida}`;
+            const jaMarcado = cidadesAcumuladas.has(itemVal) ? 'checked' : '';
+            html += `
+                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                    <input type="checkbox" class="check-cidade-item" value="${itemVal}" ${jaMarcado}>
+                    ${m.nome}
+                </label>
+            `;
+        });
+        html += '</div>';
+
+        containerCidades.innerHTML = html;
+        statusIbge.innerText = `${cidades.length} cidades de ${ufAtualExibida}`;
+    } catch (e) {
+        statusIbge.innerText = "Erro ao carregar cidades";
+    }
+
+    atualizarRegiaoFinal();
+}
+
+function marcarTodasCidadesExibidas(marcar) {
+    const cbs = document.querySelectorAll('.check-cidade-item');
+    cbs.forEach(cb => cb.checked = marcar);
+}
+
+function adicionarCidadesMarcadas() {
+    const marcadas = document.querySelectorAll('.check-cidade-item:checked');
+    marcadas.forEach(cb => cidadesAcumuladas.add(cb.value));
+    renderizarCidadesAcumuladas();
+    atualizarRegiaoFinal();
+}
+
+function removerCidade(cidade) {
+    cidadesAcumuladas.delete(cidade);
+    const cb = document.querySelector(`.check-cidade-item[value="${cidade}"]`);
+    if (cb) cb.checked = false;
+    renderizarCidadesAcumuladas();
+    atualizarRegiaoFinal();
+}
+
+function removerTodoEstado(uf) {
+    Array.from(cidadesAcumuladas).forEach(c => {
+        if (c.endsWith(`-${uf}`)) {
+            cidadesAcumuladas.delete(c);
+        }
+    });
+    renderizarCidadesAcumuladas();
+    atualizarRegiaoFinal();
+}
+
+function renderizarCidadesAcumuladas() {
+    const container = document.getElementById('lista-cidades-acumuladas');
+    if (cidadesAcumuladas.size === 0) {
+        container.innerHTML = '<span style="color: var(--cinza-texto); font-style: italic;">Nenhuma cidade específica selecionada.</span>';
+        return;
+    }
+
+    let porUf = {};
+    cidadesAcumuladas.forEach(c => {
+        const partes = c.split('-');
+        const nome = partes[0];
+        const uf = partes[1];
+        if (!porUf[uf]) porUf[uf] = [];
+        porUf[uf].push(nome);
+    });
+
+    let html = '';
+    for (let uf in porUf) {
+        const qtdSelecionada = porUf[uf].length;
+        const totalEstado = totalCidadesPorUf[uf] || 0;
+
+        html += `<div style="margin-bottom: 4px;"><strong>${uf}:</strong> `;
+
+        if (totalEstado > 0 && qtdSelecionada >= totalEstado) {
+            html += `
+                <span class="badge badge-verde" style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; font-size: 0.72rem;">
+                    🏛️ Todo o ${uf} (${qtdSelecionada} cidades)
+                    <i class="fa-solid fa-xmark" style="cursor: pointer; color: #e74c3c;" onclick="removerTodoEstado('${uf}')"></i>
+                </span>
+            `;
+        } else {
+            porUf[uf].forEach(nomeCidade => {
+                const fullVal = `${nomeCidade}-${uf}`;
+                html += `
+                    <span class="badge badge-azul" style="display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; font-size: 0.68rem; margin: 1px;">
+                        ${nomeCidade}
+                        <i class="fa-solid fa-xmark" style="cursor: pointer; color: #e74c3c;" onclick="removerCidade('${fullVal}')"></i>
+                    </span>
+                `;
+            });
+        }
+        html += `</div>`;
+    }
+
+    container.innerHTML = html;
+}
+
+function atualizarRegiaoFinal() {
+    const checkBrasil = document.getElementById('check-brasil');
+    const badgeResumo = document.getElementById('resumo-regiao-badge');
+
+    if (checkBrasil.checked) {
+        document.getElementById('regioes_atuacao').value = "Todo o Brasil";
+        badgeResumo.innerText = "(Todo o Brasil)";
+        return;
+    }
+
+    const checkboxesUf = document.querySelectorAll('.check-uf:checked');
+    const ufs = Array.from(checkboxesUf).map(cb => cb.value);
+
+    if (ufs.length === 0 && cidadesAcumuladas.size === 0) {
+        document.getElementById('regioes_atuacao').value = "";
+        badgeResumo.innerText = "(Nenhuma selecionada)";
+        return;
+    }
+
+    let porUf = {};
+    cidadesAcumuladas.forEach(c => {
+        const partes = c.split('-');
+        const nome = partes[0];
+        const uf = partes[1];
+        if (!porUf[uf]) porUf[uf] = [];
+        porUf[uf].push(nome);
+    });
+
+    let blocosFinais = [];
+
+    ufs.forEach(uf => {
+        if (porUf[uf] && porUf[uf].length > 0) {
+            const qtd = porUf[uf].length;
+            const total = totalCidadesPorUf[uf] || 0;
+            if (total > 0 && qtd >= total) {
+                blocosFinais.push(`${uf}: Todo o ${uf} (${qtd} cidades)`);
+            } else {
+                blocosFinais.push(`${uf}: ${porUf[uf].join(', ')}`);
+            }
+        } else {
+            blocosFinais.push(`${uf}: Todo o ${uf}`);
+        }
+    });
+
+    const resultado = blocosFinais.join(' | ');
+    document.getElementById('regioes_atuacao').value = resultado;
+    badgeResumo.innerText = `(${ufs.length} UF(s) selecionada(s))`;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('regioes_atuacao').value = "";
+});
+</script>
+{% endblock %}

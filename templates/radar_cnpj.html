@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+{% block content %}
+{% set ef = estado_filtros or {} %}
+{% set mb = meta_busca or {} %}
+<div class="container-fluid" style="padding: 20px; background: #F8F6F0; min-height: 100%;">
+  <h2 style="margin-bottom: 6px; color: #0B2B22; font-family: 'Cinzel', Georgia, serif;">
+    <i class="fa-solid fa-satellite-dish" style="color: #C2A263;"></i>
+    Radar de Oportunidades (PNCP)
+  </h2>
+  <p style="color: #475569; font-size: 0.88rem; margin-bottom: 18px;">
+    Selecione um cliente e o segmento (ou use o modo busca livre) e ajuste o recorte geográfico para triar oportunidades abertas no PNCP.
+  </p>
+
+  <div style="background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(11,43,34,0.05);">
+    <form method="POST" id="formRadar" action="{{ url_for('radar.radar_por_cnpj') }}">
+      <input type="hidden" name="municipios_json" id="municipios_json" value="{{ ef.get('municipios_json') or '[]' }}">
+      <input type="hidden" name="acao_pag" id="acao_pag" value="nova">
+      <input type="hidden" name="pagina_alvo" id="pagina_alvo" value="1">
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
+        <div>
+          <label for="radar_cliente_id" style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 5px; color: #0B2B22;">
+            1. Cliente (opcional na busca livre)
+          </label>
+          <select name="cliente_id" id="radar_cliente_id" class="form-control" style="width: 100%; padding: 9px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; background: #fff;">
+            <option value="">-- Busca livre (sem cliente) --</option>
+            {% for c in clientes %}
+            <option value="{{ c.id }}" {% if cliente_selecionado_id == c.id %}selected{% endif %}>
+              {{ c.nome }}{% if c.empresa %} ({{ c.empresa }}){% endif %}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="radar_segmento_id" style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 5px; color: #0B2B22;">
+            2. Segmento do Cliente
+          </label>
+          <select name="segmento_id" id="radar_segmento_id" class="form-control" style="width: 100%; padding: 9px; border-radius: 4px; border: 1px solid #cbd5e1; background: #fff;">
+            <option value="todos_ativos" {% if ef.get('segmento_id', 'todos_ativos') == 'todos_ativos' %}selected{% endif %}>
+              Todos os segmentos ativos
+            </option>
+            {% for s in segmentos_cliente %}
+            <option value="{{ s.id }}" {% if ef.get('segmento_id')|string == s.id|string %}selected{% endif %}>
+              {{ s.nome }} {% if not s.ativo %}(Inativo){% endif %}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="radar_termo_pesquisa" style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 5px; color: #0B2B22;">
+            3. Palavras / Termos (vazio = todos do segmento)
+          </label>
+          <input type="text" name="termo_pesquisa" id="radar_termo_pesquisa" value="{{ ef.get('termo_pesquisa') or '' }}"
+                 placeholder="Deixe vazio p/ todos do segmento ou digite termos separados por vírgula..."
+                 style="width: 100%; padding: 9px; border-radius: 4px; border: 1px solid #cbd5e1;">
+        </div>
+      </div>
+
+      <div id="radar_resumo_segmento" style="font-size: 0.78rem; color: #475569; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"></div>
+
+      <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; margin-bottom: 14px;">
+        <label style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 8px; color: #0B2B22;">
+          4. Abrangência Geográfica
+        </label>
+        {% set escopo = ef.get('escopo_geo') or 'brasil' %}
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; font-size: 0.84rem;">
+          <label style="cursor: pointer;"><input type="radio" name="escopo_geo" value="brasil" {% if escopo == 'brasil' %}checked{% endif %}> Brasil inteiro</label>
+          <label style="cursor: pointer;"><input type="radio" name="escopo_geo" value="regioes" {% if escopo == 'regioes' %}checked{% endif %}> Regiões</label>
+          <label style="cursor: pointer;"><input type="radio" name="escopo_geo" value="ufs" {% if escopo == 'ufs' %}checked{% endif %}> Estados (UFs)</label>
+          <label style="cursor: pointer;"><input type="radio" name="escopo_geo" value="municipios" {% if escopo == 'municipios' %}checked{% endif %}> Municípios</label>
+        </div>
+
+        <div id="box_geo_regioes" style="display: {% if escopo == 'regioes' %}flex{% else %}none{% endif %}; flex-wrap: wrap; gap: 12px; padding: 10px; background: #F8F6F0; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; font-size: 0.82rem;">
+          {% for reg in regioes_disponiveis %}
+          <label style="cursor: pointer;">
+            <input type="checkbox" name="regioes" value="{{ reg }}" {% if reg in (ef.get('regioes') or []) %}checked{% endif %}> {{ reg }}
+          </label>
+          {% endfor %}
+        </div>
+
+        <div id="box_geo_ufs" style="display: {% if escopo == 'ufs' %}flex{% else %}none{% endif %}; flex-wrap: wrap; gap: 8px; padding: 10px; background: #F8F6F0; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; font-size: 0.8rem;">
+          {% for uf in todos_estados %}
+          <label style="cursor: pointer; min-width: 48px;">
+            <input type="checkbox" name="ufs" value="{{ uf }}" {% if uf in (ef.get('ufs') or []) %}checked{% endif %}> {{ uf }}
+          </label>
+          {% endfor %}
+        </div>
+
+        <div id="box_geo_municipios" style="display: {% if escopo == 'municipios' %}block{% else %}none{% endif %}; padding: 10px; background: #F8F6F0; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px;">
+          <input type="text" id="busca_municipio_radar" placeholder="Digite o nome do município (IBGE)..."
+                 style="width: 100%; max-width: 420px; padding: 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.84rem; background: #fff;">
+          <div id="sugestoes_municipio_radar" style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+          <div id="selecionados_municipio_radar" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 0.83rem;">
+          <label style="cursor: pointer; font-weight: 600; color: #0B2B22;">
+            <input type="checkbox" name="string_exata" value="1" {% if ef.get('string_exata') %}checked{% endif %}>
+            String exata (sem ampliação)
+          </label>
+          <label style="cursor: pointer; color: #475569;">
+            <input type="checkbox" name="ignorar_valor" value="1" {% if ef.get('ignorar_valor') %}checked{% endif %}>
+            Ignorar faixa de valor (mín./máx.) do cliente
+          </label>
+        </div>
+
+        <button type="submit" id="btnConsultarRadar" style="background: #0B2B22; color: #C2A263; border: 1px solid #C2A263; padding: 10px 24px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+          <i class="fa-solid fa-bolt"></i> Consultar PNCP
+        </button>
+      </div>
+    </form>
+  </div>
+
+  {% if mb and mb.get('segmento_nome') %}
+  <div style="font-size: 0.8rem; color: #475569; margin-bottom: 12px; background: #fff; padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+    <strong>Modo:</strong> {{ 'Busca Livre' if mb.get('modo_livre') else 'Cliente' }}
+    | <strong>Segmento:</strong> {{ mb.get('segmento_nome') }}
+    {% if mb.get('termos_usados') %}
+      | <strong>Termos ({{ mb.get('termos_usados')|length }}):</strong> {{ mb.get('termos_usados') | join(', ') }}
+    {% endif %}
+    | <strong>Modo termo:</strong> {{ 'String exata' if mb.get('string_exata') else 'Ampliado (padrão)' }}
+    | <strong>Página:</strong> {{ mb.get('pagina_exibida', 1) }}
+    | <strong>Neste lote:</strong> {{ mb.get('total_filtrado', 0) }}
+  </div>
+  {% endif %}
+
+  <div style="background: #fff; border-radius: 8px; padding: 0; box-shadow: 0 2px 4px rgba(11,43,34,0.05); overflow: hidden; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; min-width: 920px;">
+      <thead>
+        <tr style="background: #0B2B22; color: #fff; text-align: left; font-size: 0.85rem;">
+          <th style="padding: 12px 15px; width: 17%;">Prazos &amp; Urgência</th>
+          <th style="padding: 12px 15px; width: 24%;">Órgão / Localidade</th>
+          <th style="padding: 12px 15px; width: 34%;">Objeto (Resumo)</th>
+          <th style="padding: 12px 15px; width: 11%;">Valor Est.</th>
+          <th style="padding: 12px 15px; width: 14%; text-align: center;">Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if licitacoes %}
+          {% for lic in licitacoes %}
+          {% set dias = lic.get('dias_restantes') %}
+          {% set urg = lic.get('urgencia') %}
+          <tr style="border-bottom: 1px solid #f1f5f9; font-size: 0.8rem; background: #fff;">
+            <td style="padding: 14px; color: #475569; vertical-align: top;">
+              <strong style="color: #0B2B22;">Abertura:</strong><br>
+              {{ lic.dataAberturaProposta[:10] if lic.dataAberturaProposta else 'A definir' }}<br>
+              <strong style="color: #b91c1c;">Encerramento:</strong><br>
+              {{ lic.dataEncerramentoProposta[:10] if lic.dataEncerramentoProposta else 'A definir' }}
+              {% if dias is not none %}
+                <div style="margin-top: 6px;">
+                  {% if urg == 'critica' or dias <= 2 %}
+                    <span style="display: inline-block; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; padding: 2px 7px; border-radius: 4px; font-size: 0.69rem; font-weight: 700;">
+                      {% if dias == 0 %}Encerra hoje{% elif dias == 1 %}Falta 1 dia{% else %}Faltam {{ dias }} dias{% endif %}
+                    </span>
+                  {% elif urg == 'atencao' or dias <= 5 %}
+                    <span style="display: inline-block; background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; padding: 2px 7px; border-radius: 4px; font-size: 0.69rem; font-weight: 700;">
+                      Faltam {{ dias }} dias
+                    </span>
+                  {% else %}
+                    <span style="display: inline-block; background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 2px 7px; border-radius: 4px; font-size: 0.69rem; font-weight: 600;">
+                      Faltam {{ dias }} dias
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </td>
+            <td style="padding: 14px; color: #0f172a; font-weight: 500; vertical-align: top;">
+              {{ lic.orgaoEntidade.razaoSocial if lic.orgaoEntidade else 'Órgão não informado' }}<br>
+              <span style="font-size: 0.72rem; color: #64748b;">
+                {{ lic.unidadeOrgao.municipioNome or '' }}{% if lic.unidadeOrgao.municipioNome and lic.unidadeOrgao.ufSigla %} / {% endif %}{{ lic.unidadeOrgao.ufSigla or '--' }}
+                | {{ lic.modalidadeNome }}
+              </span>
+            </td>
+            <td style="padding: 14px; color: #334155; line-height: 1.4; vertical-align: top;">
+              <strong style="color: #0B2B22;">Compra:</strong> {{ lic.numeroCompra }}{% if lic.anoCompra %}/{{ lic.anoCompra }}{% endif %}<br>
+              {{ (lic.objetoCompra or '')[:240] }}{% if (lic.objetoCompra or '')|length > 240 %}...{% endif %}
+
+              {% if lic.termos_match %}
+                <div style="margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;">
+                  <span style="font-size: 0.69rem; color: #64748b; font-weight: 600;">Match:</span>
+                  {% for tm in lic.termos_match %}
+                    <span style="background: #F8F6F0; color: #0B2B22; border: 1px solid #C2A263; padding: 1px 7px; border-radius: 10px; font-size: 0.69rem; font-weight: 600;">
+                      {{ tm }}
+                    </span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              {% if lic.ja_no_monitoramento or lic.ja_importada %}
+                <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px;">
+                  {% if lic.ja_no_monitoramento %}
+                    <span style="background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; padding: 2px 7px; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">
+                      Já apareceu no Monitoramento
+                    </span>
+                  {% endif %}
+                  {% if lic.ja_importada %}
+                    <span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 2px 7px; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">
+                      Já importada para este cliente
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </td>
+            <td style="padding: 14px; font-weight: bold; color: #0B2B22; font-size: 0.84rem; vertical-align: top;">
+              R$ {{ "{:,.2f}".format(lic.valorTotalEstimado or 0) }}
+            </td>
+            <td style="padding: 14px; text-align: center; vertical-align: top;">
+              <div style="display: flex; gap: 6px; justify-content: center; flex-direction: column;">
+                <a href="{{ lic.url_pncp or ('https://pncp.gov.br/app/editais/' ~ (lic.orgaoEntidade.cnpj or '') ~ '/' ~ (lic.anoCompra or '') ~ '/' ~ (lic.sequencialCompra or lic.numeroCompra or '')) }}"
+                   target="_blank" rel="noopener"
+                   style="background: #F8F6F0; color: #0B2B22; padding: 6px 10px; border-radius: 4px; text-decoration: none; font-size: 0.75rem; font-weight: 600; border: 1px solid #cbd5e1;">
+                  <i class="fa-solid fa-external-link-alt"></i> Portal
+                </a>
+                <form method="POST" action="{{ url_for('radar.importar_oportunidade') }}" class="form-importar-radar" style="display:inline;">
+                  <input type="hidden" name="cliente_id" class="input-importar-cliente-id" value="{{ cliente_selecionado_id }}">
+                  <input type="hidden" name="dados_licitacao" value="{{ lic | tojson | forceescape }}">
+                  <button type="submit" style="background: #0B2B22; color: #C2A263; border: 1px solid #C2A263; padding: 6px 10px; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; font-size: 0.75rem;">
+                    <i class="fa-solid fa-download"></i> Importar
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" style="padding: 30px; text-align: center; color: #64748b;">
+              <i class="fa-solid fa-satellite-dish" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 10px;"></i><br>
+              {% if mb and mb.get('segmento_nome') %}
+                Nenhuma oportunidade encontrada para os filtros selecionados neste lote.
+              {% else %}
+                Configure os filtros acima e clique em <strong>Consultar PNCP</strong> (com ou sem cliente selecionado).
+              {% endif %}
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    {% if mb and mb.get('segmento_nome') %}
+    {% set pag_atual = mb.get('pagina_exibida', 1) %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #F8F6F0; border-top: 1px solid #e2e8f0; gap: 10px;">
+      <span style="font-size: 0.8rem; color: #475569;">
+        Página <strong>{{ pag_atual }}</strong>
+      </span>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" id="btnPagAnterior"
+                {% if not mb.get('tem_anterior') %}disabled{% endif %}
+                style="padding: 7px 14px; border-radius: 4px; border: 1px solid #cbd5e1; background: #fff; color: #0B2B22; font-weight: 600; font-size: 0.78rem; cursor: pointer;">
+          ← Página anterior
+        </button>
+        <button type="button" id="btnPagProxima"
+                {% if not mb.get('tem_proxima') %}disabled{% endif %}
+                style="padding: 7px 14px; border-radius: 4px; border: 1px solid #C2A263; background: #0B2B22; color: #C2A263; font-weight: 600; font-size: 0.78rem; cursor: pointer;">
+          Próxima página →
+        </button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+(function () {
+  var formRadar = document.getElementById('formRadar');
+  var acaoPagInput = document.getElementById('acao_pag');
+  var paginaAlvoInput = document.getElementById('pagina_alvo');
+  var selCliente = document.getElementById('radar_cliente_id');
+  var selSegmento = document.getElementById('radar_segmento_id');
+  var inpTermo = document.getElementById('radar_termo_pesquisa');
+  var resumoSeg = document.getElementById('radar_resumo_segmento');
+  var municipiosJsonInput = document.getElementById('municipios_json');
+  var inpMun = document.getElementById('busca_municipio_radar');
+  var boxSug = document.getElementById('sugestoes_municipio_radar');
+  var boxSel = document.getElementById('selecionados_municipio_radar');
+  var btnAnt = document.getElementById('btnPagAnterior');
+  var btnProx = document.getElementById('btnPagProxima');
+
+  var segmentosCache = [];
+  var municipiosSelecionados = [];
+
+  try {
+    municipiosSelecionados = JSON.parse(municipiosJsonInput.value || '[]') || [];
+  } catch (e) {
+    municipiosSelecionados = [];
+  }
+
+  function normalizarChaveTermo(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+  }
+
+  function lerTermosDoInput() {
+    var raw = String(inpTermo.value || '');
+    var partes = raw.split(/[,;\n]+/);
+    var lista = [];
+    var vistos = {};
+    partes.forEach(function (p) {
+      var limpo = p.trim().replace(/^["']+|["']+$/g, '').trim();
+      var chave = normalizarChaveTermo(limpo);
+      if (limpo && chave && !vistos[chave]) {
+        vistos[chave] = true;
+        lista.push(limpo);
+      }
+    });
+    return lista;
+  }
+
+  function sincronizarInputsClienteImportacao() {
+    var cid = selCliente ? selCliente.value : '';
+    document.querySelectorAll('.input-importar-cliente-id').forEach(function (el) {
+      el.value = cid;
+    });
+  }
+
+  document.querySelectorAll('.form-importar-radar').forEach(function (frm) {
+    frm.addEventListener('submit', function (ev) {
+      var cidInput = frm.querySelector('.input-importar-cliente-id');
+      var cidAtual = (selCliente && selCliente.value) || (cidInput && cidInput.value) || '';
+      if (!cidAtual) {
+        ev.preventDefault();
+        alert('Selecione um Cliente no campo "1. Cliente" antes de importar a oportunidade.');
+        if (selCliente) selCliente.focus();
+        return false;
+      }
+      if (cidInput) cidInput.value = cidAtual;
+    });
+  });
+
+  function irParaPagina(novaPag) {
+    if (!formRadar || novaPag < 1) return;
+    acaoPagInput.value = 'paginar';
+    paginaAlvoInput.value = String(novaPag);
+    formRadar.submit();
+  }
+
+  if (btnAnt) {
+    btnAnt.addEventListener('click', function () {
+      var atual = parseInt('{{ mb.get("pagina_exibida", 1) }}', 10) || 1;
+      if (atual > 1) irParaPagina(atual - 1);
+    });
+  }
+
+  if (btnProx) {
+    btnProx.addEventListener('click', function () {
+      var atual = parseInt('{{ mb.get("pagina_exibida", 1) }}', 10) || 1;
+      irParaPagina(atual + 1);
+    });
+  }
+
+  if (formRadar) {
+    formRadar.addEventListener('submit', function () {
+      if (acaoPagInput.value !== 'paginar') {
+        acaoPagInput.value = 'nova';
+        paginaAlvoInput.value = '1';
+      }
+    });
+  }
+
+  function atualizarEscopoGeo() {
+    var marcado = document.querySelector('input[name="escopo_geo"]:checked');
+    var val = marcado ? marcado.value : 'brasil';
+    document.getElementById('box_geo_regioes').style.display = (val === 'regioes') ? 'flex' : 'none';
+    document.getElementById('box_geo_ufs').style.display = (val === 'ufs') ? 'flex' : 'none';
+    document.getElementById('box_geo_municipios').style.display = (val === 'municipios') ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('input[name="escopo_geo"]').forEach(function (radio) {
+    radio.addEventListener('change', atualizarEscopoGeo);
+  });
+
+  function toggleTermoNoCampo(termo) {
+    var atuais = lerTermosDoInput();
+    var alvoChave = normalizarChaveTermo(termo);
+    var existe = atuais.some(function (item) {
+      return normalizarChaveTermo(item) === alvoChave;
+    });
+
+    if (existe) {
+      atuais = atuais.filter(function (item) {
+        return normalizarChaveTermo(item) !== alvoChave;
+      });
+    } else {
+      atuais.push(termo);
+    }
+    inpTermo.value = atuais.join(', ');
+    renderChipsTermos(ultimoTermosSegmento);
+  }
+
+  var ultimoTermosSegmento = [];
+
+  function renderChipsTermos(termos) {
+    ultimoTermosSegmento = Array.isArray(termos) ? termos.slice() : [];
+    resumoSeg.innerHTML = '';
+    if (!ultimoTermosSegmento.length) return;
+
+    var lbl = document.createElement('span');
+    lbl.textContent = 'Termos do segmento (clique p/ adicionar/remover; vazio = todos):';
+    resumoSeg.appendChild(lbl);
+
+    var ativosSet = {};
+    lerTermosDoInput().forEach(function (t) {
+      ativosSet[normalizarChaveTermo(t)] = true;
+    });
+
+    ultimoTermosSegmento.slice(0, 20).forEach(function (t) {
+      var selecionado = !!ativosSet[normalizarChaveTermo(t)];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = selecionado ? ('✓ ' + t) : t;
+      btn.style.cssText = selecionado
+        ? 'background:#0B2B22;color:#C2A263;border:1px solid #0B2B22;border-radius:12px;padding:2px 9px;font-size:0.74rem;font-weight:600;cursor:pointer;'
+        : 'background:#f1f5f9;color:#0B2B22;border:1px solid #cbd5e1;border-radius:12px;padding:2px 9px;font-size:0.74rem;cursor:pointer;';
+      btn.addEventListener('click', function () {
+        toggleTermoNoCampo(t);
+      });
+      resumoSeg.appendChild(btn);
+    });
+  }
+
+  if (inpTermo) {
+    inpTermo.addEventListener('input', function () {
+      if (ultimoTermosSegmento.length) {
+        renderChipsTermos(ultimoTermosSegmento);
+      }
+    });
+  }
+
+  function aplicarSegmentoSelecionado(limparCampo) {
+    if (limparCampo) {
+      inpTermo.value = '';
+    }
+    var val = selSegmento.value;
+    if (val === 'todos_ativos') {
+      var todos = [];
+      segmentosCache.forEach(function (s) {
+        if (s.ativo && Array.isArray(s.todos_termos)) {
+          s.todos_termos.forEach(function (t) {
+            if (todos.indexOf(t) === -1) todos.push(t);
+          });
+        }
+      });
+      renderChipsTermos(todos);
+      return;
+    }
+    var seg = segmentosCache.find(function (s) { return String(s.id) === String(val); });
+    if (seg) {
+      renderChipsTermos(seg.todos_termos || []);
+    } else {
+      renderChipsTermos([]);
+    }
+  }
+
+  function carregarSegmentos(clienteId, limparCampo) {
+    sincronizarInputsClienteImportacao();
+    if (!clienteId) {
+      segmentosCache = [];
+      selSegmento.innerHTML = '<option value="todos_ativos">Todos os segmentos ativos</option>';
+      if (limparCampo) inpTermo.value = '';
+      renderChipsTermos([]);
+      return;
+    }
+    fetch('/radar/api/cliente/' + encodeURIComponent(clienteId) + '/segmentos')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        segmentosCache = data.segmentos || [];
+        var atual = selSegmento.value || 'todos_ativos';
+        selSegmento.innerHTML = '<option value="todos_ativos">Todos os segmentos ativos</option>';
+        segmentosCache.forEach(function (s) {
+          var opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = s.nome + (s.ativo ? '' : ' (Inativo)');
+          if (String(s.id) === String(atual)) opt.selected = true;
+          selSegmento.appendChild(opt);
+        });
+        aplicarSegmentoSelecionado(limparCampo);
+      })
+      .catch(function () {});
+  }
+
+  if (selCliente) {
+    selCliente.addEventListener('change', function () {
+      carregarSegmentos(selCliente.value, true);
+    });
+    if (selCliente.value) {
+      carregarSegmentos(selCliente.value, false);
+    } else {
+      sincronizarInputsClienteImportacao();
+    }
+  }
+
+  if (selSegmento) {
+    selSegmento.addEventListener('change', function () {
+      aplicarSegmentoSelecionado(true);
+    });
+  }
+
+  function renderMunicipiosSelecionados() {
+    municipiosJsonInput.value = JSON.stringify(municipiosSelecionados);
+    boxSel.innerHTML = '';
+    municipiosSelecionados.forEach(function (m, idx) {
+      var tag = document.createElement('span');
+      tag.style.cssText = 'background:#0B2B22;color:#fff;padding:3px 8px;border-radius:4px;font-size:0.75rem;display:inline-flex;align-items:center;gap:6px;';
+      tag.textContent = (m.nome || '') + (m.uf ? ' / ' + m.uf : '');
+      var rem = document.createElement('button');
+      rem.type = 'button';
+      rem.textContent = '×';
+      rem.style.cssText = 'background:none;border:none;color:#C2A263;cursor:pointer;font-weight:bold;padding:0;';
+      rem.addEventListener('click', function () {
+        municipiosSelecionados.splice(idx, 1);
+        renderMunicipiosSelecionados();
+      });
+      tag.appendChild(rem);
+      boxSel.appendChild(tag);
+    });
+  }
+
+  var timerMun = null;
+  if (inpMun) {
+    inpMun.addEventListener('input', function () {
+      clearTimeout(timerMun);
+      var q = (inpMun.value || '').trim();
+      if (q.length < 2) {
+        boxSug.innerHTML = '';
+        return;
+      }
+      timerMun = setTimeout(function () {
+        fetch('/radar/api/municipios?q=' + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            boxSug.innerHTML = '';
+            (data.municipios || []).slice(0, 10).forEach(function (m) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = m.rotulo || (m.nome + ' / ' + m.uf);
+              btn.style.cssText = 'background:#e2e8f0;color:#0f172a;border:none;border-radius:4px;padding:4px 8px;font-size:0.75rem;cursor:pointer;';
+              btn.addEventListener('click', function () {
+                var cod = String(m.codigo_ibge || m.id || '');
+                var jaExiste = municipiosSelecionados.some(function (x) {
+                  return (cod && String(x.codigo_ibge) === cod) || (x.nome === m.nome && x.uf === m.uf);
+                });
+                if (!jaExiste) {
+                  municipiosSelecionados.push({
+                    codigo_ibge: cod,
+                    nome: m.nome,
+                    uf: m.uf
+                  });
+                  renderMunicipiosSelecionados();
+                }
+                boxSug.innerHTML = '';
+                inpMun.value = '';
+              });
+              boxSug.appendChild(btn);
+            });
+          })
+          .catch(function () {});
+      }, 300);
+    });
+  }
+
+  renderMunicipiosSelecionados();
+  atualizarEscopoGeo();
+})();
+</script>
+{% endblock %}

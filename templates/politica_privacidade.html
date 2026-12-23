@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade — Palmeira Licita CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-imperial: #0B2B22;
+            --verde-hover: #123d30;
+            --bronze-ouro: #C2A263;
+            --azul-noite: #0A131C;
+            --marfim: #F8F6F0;
+            --branco: #FFFFFF;
+            --cinza-texto: #52606D;
+            --borda-cinza: #E2E8F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--marfim); color: var(--azul-noite); line-height: 1.7; }
+
+        /* HEADER / NAVBAR */
+        header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda-cinza);
+            position: fixed; top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 48px;
+            box-shadow: 0 2px 10px rgba(11, 43, 34, 0.03);
+        }
+        .logo-container img { height: 40px; width: auto; display: block; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .btn-outline {
+            background: transparent; border: 1px solid var(--verde-imperial); color: var(--verde-imperial);
+            padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: all 0.2s;
+        }
+        .btn-outline:hover { background: var(--verde-imperial); color: var(--branco); }
+
+        /* CONTEÚDO DA POLÍTICA */
+        .policy-container {
+            max-width: 900px; margin: 140px auto 80px auto; background: var(--branco);
+            padding: 60px; border-radius: 12px; border: 1px solid var(--borda-cinza);
+            box-shadow: 0 10px 30px rgba(10, 19, 28, 0.04);
+        }
+        .policy-header { margin-bottom: 40px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 20px; }
+        .policy-header h1 { font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--verde-imperial); margin-bottom: 8px; }
+        .policy-header p { font-size: 0.88rem; color: var(--cinza-texto); }
+
+        .policy-body h2 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--verde-imperial); margin-top: 32px; margin-bottom: 12px; }
+        .policy-body p { font-size: 0.95rem; color: var(--cinza-texto); margin-bottom: 16px; text-align: justify; }
+        .policy-body ul { margin-bottom: 16px; padding-left: 24px; color: var(--cinza-texto); font-size: 0.95rem; }
+        .policy-body ul li { margin-bottom: 8px; }
+
+        /* FOOTER */
+        footer {
+            background: var(--azul-noite); color: var(--branco); padding: 50px 48px 24px 48px; font-size: 0.88rem;
+        }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+            color: #94a3b8; font-size: 0.82rem; flex-wrap: wrap; gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 16px 20px; }
+            .policy-container { padding: 30px 20px; margin-top: 100px; }
+            .policy-header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <a href="/"><img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita CRM"></a>
+        </div>
+        <div class="nav-actions">
+            <a href="/" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Voltar ao Início</a>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="policy-container">
+        <div class="policy-header">
+            <h1>Política de Privacidade</h1>
+            <p>Última atualização: Setembro de 2026</p>
+        </div>
+
+        <div class="policy-body">
+            <p>A <strong>Palmeira Licita CRM</strong> valoriza a segurança, a governança e a privacidade de seus usuários e clientes corporativos. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos as suas informações ao utilizar nossa plataforma de inteligência e gestão em licitações públicas.</p>
+
+            <h2>1. Informações que Coletamos</h2>
+            <p>Para fornecer um ambiente seguro e de alta performance, coletamos apenas os dados essenciais para a operação do sistema:</p>
+            <ul>
+                <li><strong>Dados de Cadastro:</strong> Nome completo, e-mail corporativo e credenciais de acesso criptografadas.</li>
+                <li><strong>Dados Operacionais Inseridos pelo Usuário:</strong> Informações sobre clientes, leads, CNPJs, portes empresariais, contratos e esteiras licitatórias gerenciadas na plataforma.</li>
+                <li><strong>Metadados de Integração (Google OAuth):</strong> Tokens de autenticação necessários exclusivamente para permitir a integração opcional com o Google Drive para criação e gerenciamento de pastas documentais dos clientes.</li>
+            </ul>
+
+            <h2>2. Finalidade do Tratamento de Dados</h2>
+            <p>Os dados processados pela plataforma têm como objetivos exclusivos:</p>
+            <ul>
+                <li>Garantir o isolamento e a segurança estrita dos dados por usuário (bancos de dados individuais criptografados).</li>
+                <li>Operar o fluxo de tarefas, prazos fatais, esteiras Kanban e relatórios gerenciais do CRM.</li>
+                <li>Automatizar o provisionamento de pastas e arquivos no Google Drive vinculado pelo próprio usuário.</li>
+            </ul>
+
+            <h2>3. Uso de Dados de APIs do Google</h2>
+            <p>A utilização e a transferência de informações recebidas das APIs do Google pela Palmeira Licita CRM para qualquer outro aplicativo obedecerão à <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" style="color: var(--verde-imperial); font-weight: 600;">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
+
+            <h2>4. Armazenamento e Segurança da Informação</h2>
+            <p>Adotamos rigorosos padrões de segurança cibernética, incluindo criptografia de senhas (via Werkzeug Hash), isolamento de instâncias SQLite por usuário e protocolos HTTPS obrigatórios. Nenhuma credencial sensível é exposta ou compartilhada com terceiros.</p>
+
+            <h2>5. Seus Direitos</h2>
+            <p>Como titular dos dados, você tem o direito de solicitar a exportação da sua base de dados a qualquer momento (recurso nativo de backup em JSON na plataforma), bem como a exclusão definitiva de sua conta e registros associados.</p>
+
+            <h2>6. Contato</h2>
+            <p>Em caso de dúvidas sobre esta Política de Privacidade ou sobre as práticas de governança de dados da plataforma, entre em contato através do e-mail de suporte institucional: <strong>contato@palmeiralicita.com.br</strong>.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Palmeira Licita CRM. Todos os direitos reservados.</p>
+            <p>Governança e Inteligência em Compras Públicas.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

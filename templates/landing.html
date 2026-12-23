@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palmeira Licita CRM — Gestão de Licitações e Contratos Públicos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-imperial: #195129;
+            --verde-escuro: #11381c;
+            --bronze-ouro: #d4af37;
+            --branco: #ffffff;
+            --cinza-fundo: #f8fafc;
+            --cinza-texto: #64748b;
+            --borda-cinza: #e2e8f0;
+            --texto-principal: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--cinza-fundo); color: var(--texto-principal); line-height: 1.6; }
+
+        /* Navbar */
+        header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda-cinza);
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 48px;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-area h1 { font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+        /* Botões */
+        .btn-google {
+            background-color: var(--verde-imperial);
+            color: var(--branco);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(25, 81, 41, 0.2);
+        }
+        .btn-google:hover { background-color: var(--verde-escuro); transform: translateY(-1px); }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 20px 100px 20px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+            text-align: center;
+            border-bottom: 1px solid var(--borda-cinza);
+        }
+        .hero h2 { font-family: 'Cinzel', serif; font-size: 2.8rem; color: var(--verde-imperial); margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: 1.15rem; color: var(--cinza-texto); max-width: 700px; margin: 0 auto 36px auto; }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px; margin: 80px auto; padding: 0 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+        }
+        .feature-card {
+            background: var(--branco); padding: 32px; border-radius: 12px;
+            border: 1px solid var(--borda-cinza); box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); }
+        .feature-card i { font-size: 2rem; color: var(--bronze-ouro); margin-bottom: 16px; }
+        .feature-card h3 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 8px; }
+        .feature-card p { font-size: 0.9rem; color: var(--cinza-texto); }
+
+        /* Termos e Contratos Section */
+        .terms-section {
+            max-width: 900px; margin: 80px auto; padding: 40px;
+            background: var(--branco); border-radius: 12px; border: 1px solid var(--borda-cinza);
+        }
+        .terms-section h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px; }
+        .terms-section p { font-size: 0.880rem; color: var(--cinza-texto); margin-bottom: 12px; text-align: justify; }
+
+        /* Rodapé */
+        footer {
+            background: var(--verde-escuro); color: var(--branco); text-align: center;
+            padding: 30px; font-size: 0.85rem; margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar Publica -->
+    <header>
+        <div class="logo-area">
+            <i class="fa-solid fa-scale-balanced" style="color: var(--bronze-ouro); font-size: 1.5rem;"></i>
+            <h1>Palmeira Licita CRM</h1>
+        </div>
+        <div class="nav-actions">
+            <a href="{{ url_for('auth_conectar') }}" class="btn-google">
+                <i class="fa-brands fa-google"></i> Acessar Sistema / Entrar
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>A Inteligência Jurídica e Estratégica em Licitações Públicas</h2>
+        <p>Sistema completo de gestão de clientes, esteira de processos (Kanban), controle rigoroso de prazos fatais e integração total com o Google Drive.</p>
+        <a href="{{ url_for('auth_conectar') }}" class="btn-google" style="padding: 14px 28px; font-size: 1rem;">
+            <i class="fa-brands fa-google"></i> Conectar com Conta Google
+        </a>
+    </section>
+
+    <!-- Funcionalidades / Features -->
+    <section class="features">
+        <div class="feature-card">
+            <i class="fa-solid fa-users-gear"></i>
+            <h3>Gestão de Leads & Clientes</h3>
+            <p>Mapeamento completo de CNPJs, portes, regimes tributários e regiões de atuação com geração automatizada de pastas no Google Drive.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-diagram-project"></i>
+            <h3>Esteira Kanban Dinâmica</h3>
+            <p>Acompanhamento rigoroso de cada fase licitatória, desde a prospecção até a assinatura e execução contratual.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Prazos Fatais e Agenda</h3>
+            <p>Alertas inteligentes e painel de controle executivo para que nenhum edital ou prazo legal seja perdido.</p>
+        </div>
+    </section>
+
+    <!-- Seção de Termos, Contratos e Privacidade -->
+    <section class="terms-section">
+        <h3><i class="fa-solid fa-file-contract" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Termos de Uso e Contrato de Prestação</h3>
+        <p><strong>1. Objeto e Utilização:</strong> O Palmeira Licita CRM é uma ferramenta corporativa de suporte à consultoria em licitações e contratos administrativos, desenvolvida para automação de fluxos e organização de documentos.</p>
+        <p><strong>2. Segurança e Privacidade de Dados:</strong> O sistema opera com isolamento estrito de dados por usuário. O login via Google OAuth é utilizado exclusivamente para autenticação segura e provisionamento de pastas na estrutura do Google Drive do próprio usuário, em conformidade com as diretrizes de privacidade.</p>
+        <p><strong>3. Termos de Serviço:</strong> O acesso é concedido de forma pessoal e intransferível ao contratante, sendo vedada a engenharia reversa ou o compartilhamento de credenciais fora do escopo profissional estabelecido.</p>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Palmeira Licita CRM. Todos os direitos reservados. Desenvolvido para Alta performance em Consultoria Licitatória.</p>
+    </footer>
+
+</body>
+</html>

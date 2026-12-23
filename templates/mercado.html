@@ -1,0 +1,509 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mercado.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+  /* Barra de Abas Executivas */
+  .mk-tabs-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 18px 0 16px;
+    box-shadow: 0 2px 8px rgba(11, 43, 34, 0.05);
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+  .mk-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    background: #F8F6F0;
+    color: #0B2B22;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.16s ease;
+    font-family: inherit;
+  }
+  .mk-tab-btn:hover {
+    border-color: #C2A263;
+    background: #fff;
+  }
+  .mk-tab-btn.ativo {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+    box-shadow: 0 3px 10px rgba(11, 43, 34, 0.18);
+  }
+  .mk-tab-badge {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: rgba(194, 162, 99, 0.22);
+    color: inherit;
+  }
+  .mk-anos-subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .mk-ano-tab {
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: #0B2B22;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .mk-ano-tab:hover {
+    border-color: #C2A263;
+  }
+  .mk-ano-tab.ativo {
+    background: #C2A263;
+    color: #0B2B22;
+    border-color: #0B2B22;
+  }
+  .mk-tab-panel[hidden] {
+    display: none !important;
+  }
+</style>
+
+<div class="mk-wrap" id="modulo-mercado">
+
+    <!-- ============================ CABEÇALHO ============================ -->
+    <header class="mk-hero">
+        <div class="mk-hero-texto">
+            <h2><i class="fa-solid fa-chart-line"></i> Mercado Público</h2>
+            <p>
+                Inteligência de compras públicas com dados oficiais do Compras.gov.br e do PNCP.
+                Pesquise um produto ou serviço e veja quem compra, quanto, onde e quando — mais a
+                previsão de mercado e as oportunidades comerciais.
+            </p>
+        </div>
+        <div class="mk-hero-acoes">
+            <span class="mk-badge-fonte" title="Fontes oficiais consultadas em tempo real">
+                <i class="fa-solid fa-database"></i> Fonte oficial
+            </span>
+            <button type="button" class="mk-btn mk-btn-ghost" id="btn-sincronizar"
+                    {% if catalogo_pronto %}data-pronto="1"{% endif %}>
+                <i class="fa-solid fa-rotate"></i> Sincronizar catálogo
+            </button>
+            <button type="button" class="mk-btn mk-btn-ghost" id="btn-imprimir" title="Imprimir / gerar PDF do relatório">
+                <i class="fa-solid fa-print"></i> Dossiê / PDF
+            </button>
+            <a class="mk-btn mk-btn-ghost" href="{{ docs_api }}" target="_blank" rel="noopener">
+                <i class="fa-solid fa-book"></i> API
+            </a>
+        </div>
+    </header>
+
+    {% if not catalogo_pronto %}
+    <div class="mk-alerta mk-alerta-info" id="alerta-catalogo">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+            <strong>Primeira utilização:</strong> o espelho local do catálogo oficial
+            (Padrões Descritivos de Material e Serviços) ainda não foi baixado.
+            Clique em <strong>Sincronizar catálogo</strong> — são ~38 requisições à API oficial
+            (cerca de 15 segundos). Isso é feito uma única vez.
+        </div>
+    </div>
+    {% endif %}
+
+    <div id="mk-avisos-topo"></div>
+
+    <div class="mk-cliente-relatorio" id="cliente-relatorio" hidden>
+        <i class="fa-solid fa-user-tie"></i>
+        <span>Relatório de inteligência para <strong id="cliente-relatorio-nome"></strong></span>
+    </div>
+
+    <!-- ============================ PESQUISA ============================ -->
+    <section class="mk-painel mk-painel-busca">
+        <form id="form-mercado" autocomplete="off">
+            <div class="mk-busca-linha">
+                <div class="mk-campo mk-campo-termo">
+          <label for="termo">O que você quer vender ao governo?</label>
+          <div class="mk-input-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="termo" name="termo"
+                   placeholder="Ex.: compressor de ar, disjuntor, óleo lubrificante..."
+                   maxlength="400">
+          </div>
+          <div id="sugestoes-segmento-padrao" hidden style="margin-top:6px;">
+            <span style="font-size:0.74rem; color:#64748b; display:block; margin-bottom:4px;">
+              Segmento compatível (clique para buscar a linha inteira no PCA):
+            </span>
+            <div class="mk-chips" id="chips-sugestoes-segmento"></div>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="segmento-padrao" style="font-size:0.78rem; display:block; margin-bottom:4px;">
+              Ou escolha um Segmento de Mercado (busca completa no PCA + Mercado)
+            </label>
+            <select id="segmento-padrao" style="width:100%; max-width:480px;">
+                <option value="">— busca livre (usar palavra digitada) —</option>
+                <optgroup label="PRODUTOS / MATERIAIS (Fornecimento)">
+                  {% for seg in segmentos_padrao if seg.tipo == 'material' %}
+                  <option value="{{ seg.id }}">[Material] {{ seg.nome }}</option>
+                  {% endfor %}
+                </optgroup>
+                <optgroup label="SERVIÇOS / OBRAS / MANUTENÇÃO">
+                  {% for seg in segmentos_padrao if seg.tipo == 'servico' %}
+                  <option value="{{ seg.id }}">[Serviço] {{ seg.nome }}</option>
+                  {% endfor %}
+                </optgroup>
+              </select>
+          </div>
+          <div class="mk-dica" id="dica-termo">
+            Pesquise <strong>1 termo por vez</strong> ou escolha um <strong>segmento pronto</strong> para cobrir toda a linha de produtos no PCA.
+          </div>
+        </div>
+                <div class="mk-campo mk-campo-cliente">
+                    <label for="cliente-prefill">Cliente (puxa os segmentos e palavras-chave)</label>
+                    <select id="cliente-prefill">
+                        <option value="">— opcional —</option>
+                        {% for c in clientes %}
+                        <option value="{{ c.id }}" data-nome="{{ c.nome }}" data-palavras="{{ c.palavras_chave or '' }}">
+                            {{ c.nome }}{% if c.empresa %} · {{ c.empresa }}{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <div id="box-segmento-cliente" hidden style="margin-top:8px;">
+                        <label for="cliente-segmento" style="font-size:0.78rem; display:block; margin-bottom:4px;">Segmento do Cliente</label>
+                        <select id="cliente-segmento" style="width:100%;">
+                            <option value="">— selecione um segmento —</option>
+                        </select>
+                        <div id="box-termos-segmento" hidden style="margin-top:8px;">
+                            <span style="font-size:0.74rem; color:#64748b; display:block; margin-bottom:4px;">
+                                Clique em <strong>1 termo</strong> para pesquisar com mais precisão:
+                            </span>
+                            <div class="mk-chips" id="chips-termos-segmento"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="mk-btn mk-btn-principal" id="btn-pesquisar">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> PESQUISAR MERCADO
+                </button>
+            </div>
+
+            <div class="mk-filtros">
+                <div class="mk-filtro-grupo">
+                    <span class="mk-filtro-titulo">Abrangência geográfica</span>
+                    <div class="mk-chips" id="chips-regiao">
+                        <button type="button" class="mk-chip ativo" data-regiao="Brasil">Brasil inteiro</button>
+                        {% for regiao in regioes.keys() %}
+                        <button type="button" class="mk-chip" data-regiao="{{ regiao }}">{{ regiao }}</button>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mk-ufs-visivel">
+                        <div class="mk-ufs-cabecalho">
+                            <span class="mk-mini">Estados — clique para selecionar um ou vários
+                                <b id="ufs-resumo">(todos)</b></span>
+                            <button type="button" class="mk-link-botao" id="btn-limpar-ufs">limpar</button>
+                        </div>
+                        <div class="mk-ufs" id="ufs-grid">
+                            {% for regiao, lista in regioes.items() %}
+                            <div class="mk-ufs-grupo">
+                                <span>{{ regiao }}</span>
+                                {% for uf in lista %}
+                                <label class="mk-uf"><input type="checkbox" value="{{ uf }}" name="uf"> {{ uf }}</label>
+                                {% endfor %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mk-municipio">
+                        <span class="mk-filtro-titulo">Municípios (opcional)</span>
+                        <div class="mk-autocomplete">
+                            <input type="text" id="municipio-busca" autocomplete="off"
+                                   placeholder="Digite o nome do município (ex.: Serra)">
+                            <div class="mk-sugestoes" id="municipio-sugestoes" hidden></div>
+                        </div>
+                        <div class="mk-chips mk-chips-municipio" id="municipios-selecionados"></div>
+                        <div class="mk-mini" id="municipio-dica">
+                            Sem estado selecionado, a busca considera todos os municípios do Brasil.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mk-filtro-grupo">
+                    <span class="mk-filtro-titulo">Modalidades</span>
+                    <div class="mk-chips mk-chips-modal" id="chips-modalidade">
+                        <button type="button" class="mk-chip ativo" data-modalidade="__todas__">Todas</button>
+                        {% for chave, dados in filtros_modalidade.items() %}
+                        <button type="button" class="mk-chip" data-modalidade="{{ chave }}"
+                                title="{{ dados.observacao or '' }}">{{ dados.rotulo }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mk-filtro-grupo mk-filtro-extra">
+                    <span class="mk-filtro-titulo">Refinamento</span>
+                    <input type="text" id="termo-adicional" placeholder="Refinar por palavra (opcional)">
+                </div>
+            </div>
+        </form>
+
+        <div class="mk-codigos" id="codigos-preview" hidden>
+            <div class="mk-codigos-topo">
+                <strong>Catálogo oficial usado nesta pesquisa</strong>
+                <span class="mk-mini" id="codigos-contagem"></span>
+            </div>
+            <div class="mk-chips" id="codigos-lista"></div>
+            <div class="mk-mini mk-aviso-lista" id="codigos-avisos"></div>
+        </div>
+    </section>
+
+    {% if consultas_recentes %}
+    <details class="mk-historico" id="historico">
+        <summary><i class="fa-solid fa-clock-rotate-left"></i> Últimas pesquisas
+            <span class="mk-mini">(reabrir sem consultar a API novamente)</span></summary>
+        <div class="mk-historico-lista">
+            {% for item in consultas_recentes %}
+            <button type="button" class="mk-historico-item" data-consulta="{{ item.id }}">
+                <strong>{{ item.termo[:72] }}</strong>
+                <span class="mk-mini">{{ item.status }} · {{ item.criado_em }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </details>
+    {% endif %}
+
+    <!-- ============================ PROGRESSO ============================ -->
+    <section class="mk-progresso" id="progresso" hidden>
+        <div class="mk-progresso-topo">
+            <div>
+                <strong id="progresso-titulo">Consultando os anos e o PCA…</strong>
+                <span class="mk-mini" id="progresso-detalhe"></span>
+            </div>
+            <div class="mk-progresso-acoes">
+                <span class="mk-mini" id="progresso-tempo"></span>
+                <button type="button" class="mk-btn mk-btn-mini mk-btn-perigo" id="btn-cancelar">
+                    <i class="fa-solid fa-stop"></i> Cancelar
+                </button>
+            </div>
+        </div>
+        <div class="mk-barra"><div class="mk-barra-fill" id="barra-geral" style="width:0%"></div></div>
+        <div class="mk-blocos-progresso" id="blocos-progresso"></div>
+    </section>
+
+    <!-- ============================ ABAS EXECUTIVAS ============================ -->
+    <nav class="mk-tabs-bar" id="mk-tabs-nav" hidden aria-label="Seções do relatório">
+        <button type="button" class="mk-tab-btn ativo" data-aba="geral">
+            <i class="fa-solid fa-gauge-high"></i> Visão Geral
+        </button>
+        <button type="button" class="mk-tab-btn" data-aba="anos">
+            <i class="fa-solid fa-calendar-days"></i> Por Ano
+        </button>
+        <button type="button" class="mk-tab-btn" data-aba="previsao">
+            <i class="fa-solid fa-chart-area"></i> Previsão & PCA
+        </button>
+        <button type="button" class="mk-tab-btn" data-aba="oportunidades">
+            <i class="fa-solid fa-bullseye"></i> Oportunidades
+        </button>
+        <button type="button" class="mk-tab-btn" data-aba="rastreabilidade">
+            <i class="fa-solid fa-shield-halved"></i> Auditoria
+        </button>
+    </nav>
+
+    <!-- ============================ ABA 1: PAINEL GERAL ============================ -->
+    <section class="mk-dark mk-tab-panel" id="painel-geral" data-aba-panel="geral" hidden>
+        <div class="mk-dark-topo">
+            <div>
+                <span class="mk-dark-tag">Consolidação de todos os anos</span>
+                <h3>PAINEL GERAL — INTELIGÊNCIA E PREVISÃO DE MERCADO</h3>
+            </div>
+            <div class="mk-dark-acoes">
+                <button type="button" class="mk-btn mk-btn-ouro" id="btn-exportar-consolidado">
+                    <i class="fa-solid fa-file-excel"></i> Exportar consolidado
+                </button>
+            </div>
+        </div>
+        <div class="mk-dark-kpis" id="dark-kpis"></div>
+        <div class="mk-dark-grid">
+            <div class="mk-dark-card mk-dark-card-largo">
+                <h4>Evolução anual do valor contratado</h4>
+                <div class="mk-canvas mk-canvas-dark"><canvas id="grafico-evolucao-valor"></canvas></div>
+            </div>
+            <div class="mk-dark-card">
+                <h4>Evolução anual da quantidade</h4>
+                <div class="mk-canvas mk-canvas-dark"><canvas id="grafico-evolucao-qtd"></canvas></div>
+            </div>
+            <div class="mk-dark-card">
+                <h4>Estados com maior volume</h4>
+                <div class="mk-canvas mk-canvas-dark"><canvas id="grafico-dark-uf"></canvas></div>
+            </div>
+            <div class="mk-dark-card">
+                <h4>Modalidades mais utilizadas</h4>
+                <div class="mk-canvas mk-canvas-dark"><canvas id="grafico-dark-modal"></canvas></div>
+            </div>
+            <div class="mk-dark-card mk-dark-card-largo">
+                <h4>Comparativo entre os anos consultados</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela mk-tabela-dark" id="tabela-comparativo"></table></div>
+            </div>
+        </div>
+        <div class="mk-dark-grid mk-dark-grid-2">
+            <div class="mk-dark-card">
+                <h4>Ranking geral dos órgãos compradores</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela mk-tabela-dark" id="tabela-dark-orgaos"></table></div>
+            </div>
+            <div class="mk-dark-card">
+                <h4>Ranking geral de produtos e serviços</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela mk-tabela-dark" id="tabela-dark-produtos"></table></div>
+            </div>
+        </div>
+        <div class="mk-dark-rodape" id="dark-rodape"></div>
+    </section>
+
+    <!-- ============================ ABA 2: BLOCOS ANUAIS ============================ -->
+    <section class="mk-tab-panel" id="mk-painel-anos" data-aba-panel="anos" hidden>
+        <div class="mk-anos-subtabs" id="mk-anos-tabs"></div>
+        <div id="blocos-anuais"></div>
+    </section>
+
+    <!-- ============================ ABA 3: PREVISÃO & PCA ============================ -->
+    <section class="mk-secao mk-tab-panel" id="previsao" data-aba-panel="previsao" hidden>
+        <div class="mk-secao-cabecalho">
+            <h3><i class="fa-solid fa-chart-area"></i> PREVISÃO DE MERCADO</h3>
+            <span class="mk-mini" id="previsao-atualizado"></span>
+        </div>
+
+        <div class="mk-card mk-card-previsao-vigente">
+            <div class="mk-card-titulo">
+                <h4>Ano vigente — fechamento estimado</h4>
+                <span class="mk-mini" id="previsao-confianca"></span>
+            </div>
+            <div class="mk-kpis mk-kpis-4" id="previsao-kpis"></div>
+            <div class="mk-grid-2">
+                <div class="mk-card-interno">
+                    <h5>Três cenários</h5>
+                    <div class="mk-cenarios" id="previsao-cenarios"></div>
+                </div>
+                <div class="mk-card-interno">
+                    <h5>Previsão mês a mês (parcela ainda não contratada)</h5>
+                    <div class="mk-canvas"><canvas id="grafico-previsao-mensal"></canvas></div>
+                </div>
+            </div>
+            <div class="mk-grid-2">
+                <div class="mk-card-interno">
+                    <h5>Projeção por estado</h5>
+                    <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-previsao-uf"></table></div>
+                </div>
+                <div class="mk-card-interno">
+                    <h5>Projeção por modalidade</h5>
+                    <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-previsao-modal"></table></div>
+                </div>
+            </div>
+            <div class="mk-metodologia" id="previsao-metodologia"></div>
+        </div>
+
+        <div class="mk-card mk-card-pca">
+            <div class="mk-card-titulo">
+                <h4>Próximo ano — planejamento oficial (PCA do PNCP)</h4>
+                <a class="mk-link" id="pca-link" target="_blank" rel="noopener">Ver PCA no PNCP</a>
+            </div>
+            <div id="pca-conteudo"></div>
+        </div>
+    </section>
+
+    <!-- ============================ ABA 4: OPORTUNIDADES ============================ -->
+    <section class="mk-secao mk-tab-panel" id="oportunidades" data-aba-panel="oportunidades" hidden>
+        <div class="mk-secao-cabecalho">
+            <h3><i class="fa-solid fa-bullseye"></i> OPORTUNIDADES COMERCIAIS</h3>
+        </div>
+        <div class="mk-card">
+            <div class="mk-card-titulo">
+                <h4>Ranking de oportunidades</h4>
+                <span class="mk-mini" id="oportunidades-criterios"></span>
+            </div>
+            <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-oportunidades"></table></div>
+        </div>
+        <div class="mk-grid-2">
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-user-slash"></i> Compravam antes e ainda não compraram no ano</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-inativos"></table></div>
+            </div>
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-map"></i> Estados com maior demanda</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-estados"></table></div>
+            </div>
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-trophy"></i> Fornecedores que mais venceram</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-fornecedores"></table></div>
+            </div>
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-arrow-trend-up"></i> Produtos com maior crescimento</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-crescimento"></table></div>
+            </div>
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-calendar-days"></i> Concentração mensal das contratações</h4>
+                <div class="mk-canvas"><canvas id="grafico-meses-concentracao"></canvas></div>
+                <div class="mk-mini" id="meses-destaque" style="margin-top:8px;"></div>
+            </div>
+            <div class="mk-card">
+                <h4><i class="fa-solid fa-money-bill-wave"></i> Faixas de valor contratadas</h4>
+                <div class="mk-tabela-scroll"><table class="mk-tabela" id="tabela-faixas"></table></div>
+            </div>
+        </div>
+        <div class="mk-disclaimer" id="oportunidades-disclaimer"></div>
+    </section>
+
+    <!-- ============================ ABA 5: AUDITORIA / RASTREABILIDADE ============================ -->
+    <section class="mk-rastreabilidade mk-tab-panel" id="rastreabilidade" data-aba-panel="rastreabilidade" hidden>
+        <div class="mk-card">
+            <h4><i class="fa-solid fa-shield-halved"></i> Rastreabilidade da consulta</h4>
+            <div class="mk-grid-3" id="rastreabilidade-conteudo"></div>
+        </div>
+    </section>
+
+    <!-- ============================ ESTADO INICIAL ============================ -->
+    <div class="mk-vazio" id="estado-vazio">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Comece pela palavra-chave</h3>
+        <p>
+            Digite o produto ou serviço (ou escolha um cliente e um termo do segmento) e clique em
+            <strong>Pesquisar Mercado</strong>. O módulo monta o relatório organizado por abas com
+            visão geral, detalhamento por ano, previsão e oportunidades.
+        </p>
+    </div>
+</div>
+
+<div class="mk-modal" id="modal-detalhe" hidden>
+    <div class="mk-modal-caixa">
+        <button type="button" class="mk-modal-fechar" id="modal-fechar" aria-label="Fechar">&times;</button>
+        <div id="modal-conteudo"></div>
+    </div>
+</div>
+
+<script>
+window.MERCADO_CFG = {
+    catalogoPronto: {{ 'true' if catalogo_pronto else 'false' }},
+    anoVigente: {{ ano_vigente }},
+    anosHistoricos: {{ anos_historicos }},
+    regioes: {{ regioes|tojson }},
+    segmentosPadrao: {{ segmentos_padrao|tojson }},
+    docsApi: {{ docs_api|tojson }},
+    docsPncp: {{ docs_pncp|tojson }},
+    rotas: {
+        sincronizar: "{{ url_for('mercado.catalogo_sincronizar') }}",
+        statusCatalogo: "{{ url_for('mercado.catalogo_status') }}",
+        resolver: "{{ url_for('mercado.resolver_termo') }}",
+        pesquisar: "{{ url_for('mercado.pesquisar') }}"
+    }
+};
+</script>
+<script src="{{ url_for('static', filename='js/mercado.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palmeira Licita CRM</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Folha de Estilos Corporativa -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* Ajustes da Sidebar e Logo compactada para evitar rolagem */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE e Edge */
+        }
+        
+        /* Chrome, Safari e Opera: Oculta a barra de rolagem mantendo o scroll funcional */
+        .sidebar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sidebar-brand {
+            padding: 0.9rem 1rem;
+            text-align: center;
+            margin-bottom: 2px;
+            flex-shrink: 0;
+        }
+        .sidebar-logo {
+            max-width: 100%;
+            max-height: 42px;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+        }
+        
+        /* Itens do Menu e Textos Compactos */
+        .sidebar-menu li a {
+            padding: 7px 14px !important;
+            font-size: 0.8rem !important;
+        }
+        .pop-item-content {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            line-height: 1.15;
+        }
+        .pop-subtext {
+            font-size: 0.62rem;
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1px;
+            letter-spacing: 0.2px;
+        }
+        
+        /* Cores dos ícones em Dourado Imperial */
+        .sidebar-menu li a i {
+            color: #d4af37 !important;
+        }
+
+        /* ---------------------------------------------------
+           CARD DE PERFIL VERTICAL DO GOOGLE DRIVE (LOGADO)
+           --------------------------------------------------- */
+        .drive-profile-card {
+            margin: 0 8px 8px 8px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            border-top: 3px solid #d4af37;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .drive-profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 8px 8px 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+            text-align: center;
+        }
+        .drive-profile-header:hover {
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .google-profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d4af37;
+            margin-bottom: 4px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+        .drive-profile-info {
+            width: 100%;
+        }
+        .drive-profile-info .title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: block;
+            color: #fff;
+            margin-bottom: 1px;
+        }
+        .drive-profile-info .email {
+            font-size: 0.62rem;
+            color: #d4af37;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px;
+        }
+        .drive-toggle-icon {
+            font-size: 0.75rem;
+            color: #d4af37;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Menu Oculto de Ações (Sanfona) */
+        .drive-actions-menu {
+            display: none;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: rgba(0, 0, 0, 0.25);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .drive-actions-menu li a {
+            padding: 6px 14px;
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .drive-actions-menu li a:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+        
+        .drive-profile-card.active .drive-actions-menu {
+            display: block;
+        }
+        .drive-profile-card.active .drive-toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .menu-divider {
+            border: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 0 10px 8px 10px;
+            flex-shrink: 0;
+        }
+
+        /* ---------------------------------------------------
+           BOTÃO GERAL DE SAIR DO SISTEMA
+           --------------------------------------------------- */
+        .logout-btn-sys {
+            background: rgba(231, 76, 60, 0.1) !important;
+            border-left: 3px solid #e74c3c !important;
+            color: #e74c3c !important;
+            transition: 0.2s;
+        }
+        .logout-btn-sys i {
+            color: #e74c3c !important;
+        }
+        .logout-btn-sys:hover {
+            background: rgba(231, 76, 60, 0.2) !important;
+            color: #fff !important;
+        }
+
+        /* Organização flexível e limpa da Sidebar sem barras */
+        .sidebar-menu-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: flex-start;
+			gap: 8px;
+            padding-bottom: 10px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .sidebar-menu-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Espaçamento compacto para estado desconectado */
+        .connect-section-wrapper {
+            margin: 0 8px 4px 8px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Lateral Fixo -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita" class="sidebar-logo">
+        </div>
+
+        {% if not drive_conectado or conta_email == 'Não conectado' or not conta_email %}
+            <!-- ESTADO 1: DESCONECTADO (Mostra APENAS o botão limpo com o ícone) -->
+            <div class="connect-section-wrapper">
+                <a href="{{ url_for('auth_conectar') }}" style="display: flex; align-items: center; gap: 10px; background: rgba(212, 175, 55, 0.08); border-left: 3px solid #d4af37; padding: 8px 10px; font-size: 0.8rem; color: #fff; text-decoration: none; border-radius: 4px; transition: 0.2s;">
+                    <i class="fa-brands fa-google-drive" style="color: #d4af37; font-size: 1rem;"></i> Conectar Google Drive
+                </a>
+            </div>
+            <hr class="menu-divider" style="margin: 4px 10px 8px 10px;">
+        {% else %}
+            <!-- ESTADO 2: CONECTADO (Mostra o card retrátil com foto, e-mail e sanfona) -->
+            <div class="drive-profile-card" id="driveCard">
+                <div class="drive-profile-header" onclick="toggleDriveMenu()">
+                    <i class="fa-solid fa-chevron-down drive-toggle-icon"></i>
+                    
+                    {% if conta_foto %}
+                        <img src="{{ conta_foto }}" alt="Perfil" class="google-profile-img" onerror="this.style.display='none';">
+                    {% else %}
+                        <i class="fa-brands fa-google-drive" style="font-size: 2.2rem; margin-bottom: 4px; color: #d4af37;"></i>
+                    {% endif %}
+                    
+                    <div class="drive-profile-info">
+                        <span class="title">Drive Conectado</span>
+                        <span class="email" title="{{ conta_email }}">{{ conta_email }}</span>
+                    </div>
+                </div>
+                
+                <ul class="drive-actions-menu">
+                    <li>
+                        <a href="{{ url_for('auth_conectar') }}">
+                            <i class="fa-solid fa-right-left"></i> Trocar Conta
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('auth_desconectar') }}" onclick="return confirm('Tem certeza absoluta que deseja desconectar o Google Drive? As automações de pastas serão pausadas.');">
+                            <i class="fa-solid fa-power-off" style="color: #e74c3c !important;"></i> Desconectar Drive
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <hr class="menu-divider">
+        {% endif %}
+
+        <div class="sidebar-menu-wrapper">
+            <!-- Lista Principal -->
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard.dashboard') }}"><i class="fa-solid fa-chart-pie"></i> Visão Geral</a></li>
+                <li><a href="{{ url_for('kanban.kanban') }}"><i class="fa-solid fa-columns"></i> Esteira de Processos</a></li>
+                <li><a href="{{ url_for('clientes.listar_clientes') }}"><i class="fa-solid fa-users"></i> Clientes</a></li>
+				<li><a href="/prospeccao"><i class="fa-solid fa-filter-circle-dollar"></i> Prospecção (CNPJ)</a></li>
+				<li><a href="/prospeccao-es"><i class="fa-solid fa-map-location-dot"></i> Empresas ES (15d)</a></li>
+                
+                <!-- ============================================== -->
+                <!-- NOVAS ROTAS DO CRM (RADAR, MERCADO E MONITORAMENTO) -->
+                <!-- ============================================== -->
+                <li><a href="{{ url_for('radar.radar_por_cnpj') }}"><i class="fa-solid fa-satellite-dish"></i> Radar de Oportunidades</a></li>
+                <li><a href="/mercado"><i class="fa-solid fa-chart-line"></i> Mercado Público</a></li>
+                <li>
+					<a href="/monitoramento" style="display: flex; align-items: center; justify-content: space-between;">
+						<span><i class="fa-solid fa-tower-observation"></i> Monitoramento</span>
+						{% if monitoramento_nao_lidas and monitoramento_nao_lidas > 0 %}
+						<span style="background: #d4af37; color: #0B2B22; font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; line-height: 1.3;">
+							{{ monitoramento_nao_lidas }}
+						</span>
+						{% endif %}
+					</a>
+				</li>
+                <li><a href="/calculadora"><i class="fa-solid fa-calculator"></i> Calculadora BDI</a></li>
+                <!-- ============================================== -->
+
+                <li><a href="{{ url_for('agenda.listar_agenda') }}"><i class="fa-solid fa-calendar-days"></i> Agenda & Prazos</a></li>
+                <li>
+                    <a href="{{ url_for('pops.central_pops') }}">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span class="pop-item-content">
+                            <span>Central de POPs</span>
+                            <span class="pop-subtext">Procedimento Operacional Padrão</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Botões Inferiores (Perfil e Sair) -->
+            <ul class="sidebar-menu" style="margin-bottom: 5px;">
+                <hr class="menu-divider" style="margin: 0 10px 6px 10px;">
+                <li>
+                    <a href="{{ url_for('perfil') }}">
+                        <i class="fa-solid fa-user-gear"></i> Meu Perfil
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('logout') }}" class="logout-btn-sys" onclick="return confirm('Deseja realmente sair do sistema?');">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sair do CRM
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+        <header class="top-header">
+            <h1>Painel de Controle Executivo</h1>
+            <div class="user-info">
+                <span><i class="fa-solid fa-user-shield"></i> Consultor Licitações</span>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <!-- Mensagens Flash -->
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <!-- Bloco de Injeção de Conteúdo das Páginas Filhos -->
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Scripts Globais -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <!-- Script para o Menu Retrátil do Drive -->
+    <script>
+        function toggleDriveMenu() {
+            var card = document.getElementById('driveCard');
+            if (card) {
+                card.classList.toggle('active');
+            }
+        }
+    </script>
+</body>
+</html>

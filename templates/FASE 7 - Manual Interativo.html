@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operacional - Fase 07 | Palmeira Licita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial': '#0B2B22',
+                        'bronze': '#C2A263',
+                        'night': '#0A131C',
+                        'ivory': '#F8F6F0',
+                        'alert-red': '#f87171',
+                        'alert-red-bg': '#fee2e2',
+                        'opp-green': '#4ade80',
+                        'opp-green-bg': '#dcfce7',
+                        'monitor-blue': '#60a5fa',
+                        'monitor-blue-bg': '#dbeafe',
+                        'prov-yellow': '#facc15',
+                        'prov-yellow-bg': '#fef08a'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: #0A131C;
+        }
+        h1, h2, h3, h4, h5, h6, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        .checklist-item input[type="checkbox"] {
+            accent-color: #C2A263;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2A263; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B2B22; }
+        .table-custom th {
+            background-color: #0B2B22;
+            color: #C2A263;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .table-custom tr:nth-child(even) { background-color: #F8F6F0; }
+    </style>
+</head>
+<body class="antialiased">
+
+<nav class="fixed left-0 top-0 h-full w-72 bg-imperial text-ivory p-6 overflow-y-auto hidden lg:block border-r-4 border-bronze z-20">
+    <div class="mb-8 text-center">
+        <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-16 mx-auto mb-4">
+        <h2 class="font-cinzel text-ivory font-semibold text-sm tracking-wider">MANUAL OPERACIONAL</h2>
+        <p class="text-xs text-bronze mt-1">FASE 07 - ADJUDICAÇÃO E HOMOLOGAÇÃO</p>
+    </div>
+    
+    <ul class="space-y-1 text-xs font-medium">
+        <li><a href="#cap1" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">1. Objetivo da Fase 07</a></li>
+        <li><a href="#cap2" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors text-bronze font-bold">2. Princípio Central</a></li>
+        <li><a href="#cap3" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">3. Abertura da Fase 07</a></li>
+        <li><a href="#cap4" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">4. Gestão de Prazos Fatais</a></li>
+        <li><a href="#cap5" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">5. Conferência do Resultado</a></li>
+        <li><a href="#cap6" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">6. Auditoria do Resultado</a></li>
+        <li><a href="#cap7" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">7. Adjudicação</a></li>
+        <li><a href="#cap8" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">8. Homologação</a></li>
+        <li><a href="#cap9" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">9. Adjudicação x Homologação</a></li>
+        <li><a href="#cap10" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">10. Após a Homologação</a></li>
+        <li><a href="#cap11" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">11. Convocação para Contratar</a></li>
+        <li><a href="#cap12" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">12. Documentação Pós-Homologação</a></li>
+        <li><a href="#cap13" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">13. Garantia Contratual</a></li>
+        <li><a href="#cap14" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">14. Assinatura do Contrato</a></li>
+        <li><a href="#cap15" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">15. Contrato × Proposta × Edital</a></li>
+        <li><a href="#cap16" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">16. Ata de Registro de Preços</a></li>
+        <li><a href="#cap17" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">17. Empenho e Ordem de Serviço</a></li>
+        <li><a href="#cap18" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">18. Transição para a Operação (Handoff)</a></li>
+        <li><a href="#cap19" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">19. Reunião de Handoff</a></li>
+        <li><a href="#cap20" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">20. Riscos Após a Vitória</a></li>
+        <li><a href="#cap21" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">21. Gestão de Margem</a></li>
+        <li><a href="#cap22" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">22. Lições Aprendidas</a></li>
+        <li><a href="#cap23" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">23. Inteligência Pós-Licitação</a></li>
+        <li><a href="#cap24" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">24. CRM e Encerramento</a></li>
+        <li><a href="#cap25" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">25. Dossiê Final</a></li>
+        <li><a href="#cap26" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">26. Controle Financeiro</a></li>
+        <li><a href="#cap27" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">27. GO / NO-GO da Contratação</a></li>
+        <li><a href="#cap28" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">28. Quando Acionar o Jurídico</a></li>
+        <li><a href="#cap29" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">29. Falha de Sistema ou Comunicação</a></li>
+        <li><a href="#cap30" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">30. Não Confunda Vitória com Execução</a></li>
+        <li><a href="#cap31" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">31. Checklists Fase 07</a></li>
+        <li><a href="#cap35" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">35. Diferenças de Regimes</a></li>
+        <li><a href="#cap36" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">36. Fundamentação Legal</a></li>
+        <li><a href="#cap39" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">39. Exemplos Práticos</a></li>
+        <li><a href="#cap40" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">40. O Que Não Fazer</a></li>
+        <li><a href="#cap41" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">41. Resultado Esperado</a></li>
+        <li><a href="#ciclo" class="block py-1.5 px-3 rounded bg-bronze text-imperial font-bold mt-2">Ciclo Completo — Palmeira Licita</a></li>
+    </ul>
+</nav>
+
+<div class="lg:ml-72 p-4 md:p-8 max-w-6xl mx-auto">
+    
+    <!-- Cover -->
+    <header class="bg-ivory rounded-xl shadow-lg p-10 mb-12 border-t-8 border-bronze relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 opacity-5">
+            <i class="fa-solid fa-file-signature text-9xl"></i>
+        </div>
+        
+        <div class="flex justify-between items-start mb-16 relative z-10">
+            <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-12">
+            <span class="bg-imperial text-bronze px-4 py-1 rounded-full text-xs font-bold tracking-widest font-cinzel">USO INTERNO</span>
+        </div>
+        
+        <h3 class="text-imperial font-bold tracking-widest mb-2 text-sm">PROCEDIMENTO OPERACIONAL PADRÃO</h3>
+        <h1 class="font-cinzel text-5xl md:text-6xl text-bronze font-bold leading-tight mb-6">
+            INTELIGÊNCIA EM LICITAÇÕES
+        </h1>
+        <h2 class="text-3xl text-imperial font-bold mb-8">FASE 07 — ADJUDICAÇÃO E HOMOLOGAÇÃO</h2>
+        
+        <div class="bg-imperial text-ivory p-6 rounded-lg border-l-4 border-bronze mb-8">
+            <h4 class="font-bold text-bronze font-cinzel mb-2 text-lg">PRINCÍPIO CENTRAL DA FASE 07</h4>
+            <p class="text-sm">Ganhar a licitação não é o mesmo que encerrar a operação. O resultado favorável precisa ser acompanhado até a efetiva formalização da contratação e o início das obrigações da empresa.</p>
+            
+            <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold text-imperial">
+                <span class="bg-bronze px-2 py-1 rounded">RESULTADO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONFERIR</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">ADJUDICAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">HOMOLOGAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONVOCAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONTRATAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-opp-green px-2 py-1 rounded">INÍCIO DA EXECUÇÃO</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white rounded-xl shadow-sm p-8 mb-12 border border-gray-200">
+        <h3 class="font-cinzel text-xl text-imperial font-bold mb-4 border-b pb-2">Legenda de Sinais Operacionais</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div class="bg-alert-red-bg p-3 rounded border border-alert-red flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-triangle-exclamation text-alert-red text-xl mb-1"></i>
+                <span class="font-bold text-red-900">ATENÇÃO</span>
+            </div>
+            <div class="bg-opp-green-bg p-3 rounded border border-opp-green flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-lightbulb text-green-600 text-xl mb-1"></i>
+                <span class="font-bold text-green-900">OPORTUNIDADE</span>
+            </div>
+            <div class="bg-monitor-blue-bg p-3 rounded border border-monitor-blue flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-magnifying-glass text-blue-600 text-xl mb-1"></i>
+                <span class="font-bold text-blue-900">MONITORAR</span>
+            </div>
+            <div class="bg-prov-yellow-bg p-3 rounded border border-prov-yellow flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-check-double text-yellow-700 text-xl mb-1"></i>
+                <span class="font-bold text-yellow-900">PROVIDÊNCIA</span>
+            </div>
+            <div class="bg-gray-100 p-3 rounded border border-gray-400 flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-scale-balanced text-gray-700 text-xl mb-1"></i>
+                <span class="font-bold text-gray-900">ESCALAR JURÍDICO</span>
+            </div>
+            <div class="bg-imperial p-3 rounded border border-bronze flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-book-bookmark text-bronze text-xl mb-1"></i>
+                <span class="font-bold text-ivory">FUNDAMENTO</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap1" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-t-4 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">1</span>
+            Objetivo da Fase 07: O Encerramento e a Transição
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">A Fase 07 representa o encerramento da etapa licitatória e a transição para a contratação ou para os atos posteriores previstos no procedimento. O funcionário deverá acompanhar o resultado final, decisões sobre recursos, classificação definitiva, adjudicação, homologação, convocação, assinatura, documentação final, garantias, empenho, ata de registro de preços, contrato, ordem de fornecimento/serviço e o início da execução.</p>
+        <div class="bg-white p-4 rounded border border-gray-300 text-xs font-mono text-imperial font-bold text-center">
+            RESULTADO FINAL &rarr; ADJUDICAÇÃO &rarr; HOMOLOGAÇÃO &rarr; CONVOCAÇÃO &rarr; FORMALIZAÇÃO &rarr; INÍCIO DA EXECUÇÃO
+        </div>
+    </section>
+
+    <section id="cap2" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">
+            2. Princípio Central: Ganhar a licitação não é o mesmo que encerrar a operação
+        </h2>
+        <p class="text-sm text-gray-300 mb-4">O resultado favorável precisa ser acompanhado até a efetiva formalização da contratação e o início das obrigações da empresa, garantindo controle total sobre prazos e exigências documentais pós-vitória.</p>
+        <div class="bg-white text-imperial p-3 rounded text-xs font-bold text-center">
+            RESULTADO &rarr; CONFERIR &rarr; ADJUDICAÇÃO &rarr; HOMOLOGAÇÃO &rarr; CONVOCAÇÃO &rarr; FORMALIZAÇÃO &rarr; CONTRATAÇÃO &rarr; INÍCIO DA EXECUÇÃO
+        </div>
+    </section>
+
+    <section id="cap3" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3</span>
+            Abertura da Fase 07: Procedimento Imediato
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-list-check text-bronze mr-2"></i> O que você deve fazer ao identificar o encerramento:</h4>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-gray-700">
+                    <li>Verificar o resultado final no sistema e portais oficiais.</li>
+                    <li>Confirmar a posição oficial da empresa vencedora.</li>
+                    <li>Conferir itens, lotes, quantitativos e valores adjudicados.</li>
+                    <li>Verificar se houve recursos e quais foram as decisões tomadas.</li>
+                    <li>Acompanhar os atos de adjudicação e homologação.</li>
+                    <li>Registrar o resultado no CRM e preparar a empresa para contratar.</li>
+                </ul>
+            </div>
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow checklist-item text-xs text-yellow-900">
+                <h4 class="font-bold mb-2"><i class="fa-solid fa-square-check mr-2"></i> Checklist de Abertura</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Resultado identificado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Classificação confirmada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Recursos e decisões conferidos</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Adjudicação e homologação monitoradas</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap4" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-skull-crossbones"></i></span>
+            4. Gestão de Risco — Prazos Curtos e Fatais Pós-Vitória
+        </h2>
+        <p class="text-sm text-red-800 mb-4">A vitória na licitação pode ser perdida caso a empresa perca o prazo de convocação para assinatura do contrato, apresentação de garantias ou envio de documentos complementares.</p>
+        <div class="bg-white text-imperial p-4 rounded text-xs font-bold text-center border border-alert-red">
+            REGRA DOS 3 CONTROLES: PRAZO + RESPONSÁVEL + COMPROVANTE
+        </div>
+    </section>
+
+    <section id="cap5" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">5</span>
+            Conferência do Resultado: Não Comemore Antes de Conferir
+        </h2>
+        <div class="overflow-x-auto rounded border border-gray-300 text-xs mb-4">
+            <table class="w-full text-left table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-2">Item / Lote</th>
+                        <th class="p-2">Resultado Publicado</th>
+                        <th class="p-2">Quantidade</th>
+                        <th class="p-2">Valor Adjudicado</th>
+                        <th class="p-2">Situação</th>
+                        <th class="p-2">Observação</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white text-gray-800">
+                    <tr class="border-b"><td class="p-2 font-bold">Item 01</td><td class="p-2 text-opp-green font-bold">Vencedor</td><td class="p-2">1.000 un</td><td class="p-2">R$ 50.000,00</td><td class="p-2">Homologado</td><td class="p-2">Conforme proposta inicial</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-gray-600">Confira rigorosamente empresa vencedora, itens, quantitativos e valores unitários e totais antes de registrar o sucesso.</p>
+    </section>
+
+    <section id="cap6" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">6</span>
+            Auditoria do Resultado: Proposta × Julgamento × Habilitação × Resultado
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">Pergunte-se: O valor final corresponde ao que foi ofertado? Houve alteração decorrente de negociação ou julgamento de recursos? O histórico processual está íntegro?</p>
+    </section>
+
+    <section id="cap7" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">7</span>
+            Adjudicação: Atribuição do Objeto ao Vencedor
+        </h2>
+        <p class="text-sm mb-4">A adjudicação declara qual licitante venceu o certame. Monitore a prática do ato pelo pregoeiro ou autoridade competente, registrando data, autoridade e valores.</p>
+    </section>
+
+    <section id="cap8" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">8</span>
+            Homologação: Aprovação do Procedimento
+        </h2>
+        <p class="text-sm mb-4">A homologação é o ato em que a autoridade competente aprova o procedimento licitatório e confirma sua legalidade, encerrando a fase externa e abrindo caminho para a contratação.</p>
+    </section>
+
+    <section id="cap9" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">9</span>
+            Quadro Comparativo: Adjudicação × Homologação
+        </h2>
+        <div class="overflow-x-auto rounded border border-gray-300 text-xs">
+            <table class="w-full text-left table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-2">Ato</th>
+                        <th class="p-2">O que representa</th>
+                        <th class="p-2">O que o profissional deve fazer</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white text-gray-800">
+                    <tr class="border-b"><td class="p-2 font-bold">Adjudicação</td><td class="p-2">Atribuição do objeto ao vencedor</td><td class="p-2">Conferir item, valor e registrar data do ato.</td></tr>
+                    <tr><td class="p-2 font-bold">Homologação</td><td class="p-2">Aprovação e encerramento do processo pela autoridade</td><td class="p-2">Acompanhar publicação e preparar documentação de contratação.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="cap10" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">10</span>
+            Após a Homologação: Começa Outro Tipo de Risco
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">A homologação sinaliza o fim da licitação e o início das obrigações contratuais. Atualize certidões, organize a equipe e prepare a documentação cadastral exigida.</p>
+    </section>
+
+    <section id="cap11" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">11</span>
+            Convocação para Contratar
+        </h2>
+        <p class="text-sm mb-4">Assim que convocada, a empresa deve responder no prazo fixado. Nunca comece a juntar documentos apenas no último dia do prazo de assinatura.</p>
+    </section>
+
+    <section id="cap12" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">12</span>
+            Documentação Pós-Homologação
+        </h2>
+        <div class="bg-white p-5 rounded border text-xs checklist-item space-y-1">
+            <label class="flex items-center py-1"><input type="checkbox"> Certidões fiscais e trabalhistas atualizadas</label>
+            <label class="flex items-center py-1"><input type="checkbox"> Documentação societária e procurações válidas</label>
+            <label class="flex items-center py-1"><input type="checkbox"> Dados cadastrais e bancários conferidos</label>
+            <label class="flex items-center py-1"><input type="checkbox"> Garantia contratual emitida, se exigida</label>
+        </div>
+    </section>
+
+    <section id="cap13" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            13. Garantia Contratual: Não Descubra Só Depois
+        </h2>
+        <p class="text-sm text-red-800 mb-4">Verifique antecipadamente se o edital exige garantia (caução, fiança bancária ou seguro-garantia), qual o percentual e o prazo fatal de apresentação.</p>
+    </section>
+
+    <section id="cap14" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">14</span>
+            Assinatura do Contrato
+        </h2>
+        <p class="text-sm mb-4">Conferir minuciosamente a minuta contratual (objeto, valor, prazos, multas e obrigações) antes da assinatura oficial. Arquive o instrumento assinado e atualize o CRM.</p>
+    </section>
+
+    <section id="cap15" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">15</span>
+            Auditoria Cruzada: Edital × Proposta × Contrato
+        </h2>
+        <p class="text-sm mb-4">Certifique-se de que o contrato reflete fielmente o edital e a proposta vencedora. Havendo divergência de prazos ou preços, escale imediatamente para o jurídico.</p>
+    </section>
+
+    <section id="cap16" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">16</span>
+            Ata de Registro de Preços (ARP)
+        </h2>
+        <p class="text-sm mb-4">Se o objeto for Ata de Registro de Preços, lembre-se de que o registro não garante contratação imediata da totalidade quantitativa, mas gera o compromisso de fornecimento nas condições pactuadas.</p>
+    </section>
+
+    <section id="cap17" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">17</span>
+            Empenho e Ordem de Serviço / Fornecimento
+        </h2>
+        <p class="text-sm mb-4">Acompanhe a emissão da Nota de Empenho e da Ordem de Serviço ou Fornecimento, que marcam o marco zero para contagem dos prazos de entrega ou execução.</p>
+    </section>
+
+    <section id="cap18" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">18</span>
+            Transição para a Operação (Handoff)
+        </h2>
+        <p class="text-sm mb-4">O comercial ganhou, mas agora a operação precisa entregar. Transmita todos os detalhes do contrato, prazos, SLAs e obrigações para a equipe de execução.</p>
+    </section>
+
+    <section id="cap19" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">19</span>
+            Reunião de Handoff
+        </h2>
+        <div class="bg-white p-4 rounded border text-xs font-mono text-imperial space-y-1">
+            <p>O que foi vendido? / Por quanto? / Para quem?</p>
+            <p>Em quanto tempo? / Onde? / Quais são as condições e riscos?</p>
+            <p>Quem é o responsável operacional? / Qual é o primeiro prazo fatal?</p>
+        </div>
+    </section>
+
+    <section id="cap20" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            20. Riscos Após a Vitória
+        </h2>
+        <p class="text-sm text-red-800 mb-4">Monitore riscos como perda de prazos de assinatura, garantia não apresentada, atraso na entrega inicial, margens mal calculadas e desconhecimento de multas contratuais.</p>
+    </section>
+
+    <section id="cap21" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">21</span>
+            Gestão de Margem: Ganhar não é Lucrar Automaticamente
+        </h2>
+        <p class="text-sm mb-4">Avalie custos logísticos, tributários, garantias e operacionais frente ao preço adjudicado para assegurar que a margem planejada seja preservada na execução.</p>
+    </section>
+
+    <section id="cap22" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">22</span>
+            Lições Aprendidas
+        </h2>
+        <p class="text-sm mb-4">Registre o que funcionou, quais foram os gargalos documentais, qual foi o comportamento da concorrência e o que deve ser aprimorado para o próximo certame.</p>
+    </section>
+
+    <section id="cap23" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">23</span>
+            Inteligência Competitiva Pós-Licitação
+        </h2>
+        <p class="text-sm mb-4">Alimente o banco de dados de inteligência da empresa com preços praticados por concorrentes, exigências recorrentes do órgão e padrões de mercado.</p>
+    </section>
+
+    <section id="cap24" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">24</span>
+            CRM — Encerramento da Licitação
+        </h2>
+        <p class="text-sm mb-4">Atualize todos os campos do CRM referentes a adjudicação, homologação, número do contrato/ata, vigência, garantias, empenho e responsável pela execução.</p>
+    </section>
+
+    <section id="cap25" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">25</span>
+            Dossiê Final da Licitação
+        </h2>
+        <div class="bg-gray-50 p-4 rounded border text-xs font-mono text-imperial space-y-1">
+            <p>01 a 07 — Histórico (Edital a Recursos)</p>
+            <p>08 a 10 — Adjudicação, Homologação e Contrato/Ata</p>
+            <p>11 a 16 — Garantias, Empenho, Handoff, Lições Aprendidas e Inteligência</p>
+        </div>
+    </section>
+
+    <section id="cap26" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">26</span>
+            Controle do Resultado Financeiro
+        </h2>
+        <p class="text-sm mb-4">Monitore indicadores como valor estimado, valor adjudicado, custos operacionais e margem líquida esperada da contratação.</p>
+    </section>
+
+    <section id="cap27" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-2 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6">27. GO / NO-GO para a Contratação</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-center mb-6">
+            <div class="bg-opp-green text-imperial p-4 rounded font-bold">GO: Prontos para assinar e executar.</div>
+            <div class="bg-prov-yellow text-imperial p-4 rounded font-bold">GO CONDICIONADO: Pendência controlável antes da assinatura.</div>
+            <div class="bg-alert-red text-white p-4 rounded font-bold">NO-GO / ESCALAR: Risco grave ou contrato divergente.</div>
+        </div>
+        <p class="text-xs text-gray-300 text-center">Decisões de recusa ou questionamento contratual exigem validação jurídica prévia.</p>
+    </section>
+
+    <section id="cap28" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">28</span>
+            Quando Acionar o Jurídico
+        </h2>
+        <p class="text-sm mb-4">Encaminhe imediatamente ao jurídico em caso de divergência entre edital e minuta contratual, exigência abusiva de garantia, obrigações não previstas ou risco de penalidade.</p>
+    </section>
+
+    <section id="cap29" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">29</span>
+            Falha de Sistema ou Comunicação Pós-Vitória
+        </h2>
+        <p class="text-sm mb-4">Em caso de instabilidade no portal ao enviar documentos de contratação, capture prints, registre protocolos e comunique imediatamente o órgão por canal oficial.</p>
+    </section>
+
+    <section id="cap30" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            30. Não Confunda Vitória com Execução
+        </h2>
+        <p class="text-sm text-red-800 mb-4">Ganhar a licitação é um marco comercial. Cumprir o contrato com margem é uma responsabilidade operacional e jurídica.</p>
+    </section>
+
+    <section id="cap31" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center">
+            31 a 34. Checklists Completos — Fase 07 (Resultado, Homologação, Execução e Encerramento)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs checklist-item">
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">RESULTADO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Resultado conferido</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Adjudicação monitorada</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">HOMOLOGAÇÃO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Convocação monitorada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Documentos atualizados</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">EXECUÇÃO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Contrato formalizado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Handoff realizado</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">ENCERRAMENTO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> CRM atualizado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Dossiê final arquivado</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap35" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">35</span>
+            Diferenças Entre os Regimes na Fase 07
+        </h2>
+        <p class="text-sm mb-4">Os ritos de adjudicação, homologação, prazos de contratação e emissão de atas variam entre a Lei nº 14.133/2021, Lei nº 13.303/2016 e regulamentos específicos. Verifique sempre o edital.</p>
+    </section>
+
+    <section id="cap36" class="bg-ivory rounded-xl shadow-sm p-6 mb-10 border border-gray-300">
+        <h2 class="font-cinzel text-xl text-imperial font-bold mb-3"><i class="fa-solid fa-book-bookmark text-bronze mr-2"></i> 36. Fundamentação Legal</h2>
+        <p class="text-sm text-gray-700 mb-2">Baseie suas ações na legislação aplicável (Lei 14.133/2021, Lei 13.303/2016), respeitando os limites da lei, do regulamento e do edital.</p>
+    </section>
+
+    <section id="cap39" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">39</span>
+            Exemplos Práticos
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-gray-50 p-4 rounded border"><strong>Exemplo 01 (Contrato divergente):</strong> Identifique divergência na minuta, documente, acione o jurídico e solicite retificação.</div>
+            <div class="bg-gray-50 p-4 rounded border"><strong>Exemplo 02 (Prazo curto de garantia):</strong> Antecipe a emissão de seguro-garantia antes da convocação oficial para evitar perda de prazo.</div>
+        </div>
+    </section>
+
+    <section id="cap40" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            40. O Que Não Fazer na Fase 07
+        </h2>
+        <ul class="space-y-2 text-sm text-red-900">
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não considere a licitação encerrada só porque venceu.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não perca o prazo de assinatura ou envio de garantias.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não assine contratos sem conferir com a proposta.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não deixe de fazer o handoff estruturado para a operação.</li>
+        </ul>
+    </section>
+
+    <section id="cap41" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 text-center">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">41 a 44. Resultado Esperado & Encerramento do Ciclo</h2>
+        <p class="text-sm mb-6 text-gray-300">A vitória na licitação só se transforma em resultado para a empresa quando o processo é corretamente encerrado, a contratação é formalizada e a operação está preparada para cumprir o que foi contratado.</p>
+        <div class="bg-bronze text-imperial font-cinzel text-2xl font-bold py-3 px-6 rounded inline-block shadow">
+            FASE 07 — ADJUDICAÇÃO E HOMOLOGAÇÃO CONCLUÍDA
+        </div>
+    </section>
+
+    <section id="ciclo" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-t-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 text-center">CICLO COMPLETO — PALMEIRA LICITA</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold text-center">
+            <div class="bg-white p-4 rounded border border-bronze">01 — PREPARATÓRIA<br><span class="font-normal text-gray-600">Identificar e preparar</span></div>
+            <div class="bg-white p-4 rounded border border-bronze">02 — DIVULGAÇÃO DO EDITAL<br><span class="font-normal text-gray-600">Ler, analisar e controlar</span></div>
+            <div class="bg-white p-4 rounded border border-bronze">03 — PROPOSTAS E DISPUTA<br><span class="font-normal text-gray-600">Participar e competir</span></div>
+            <div class="bg-white p-4 rounded border border-bronze">04 — JULGAMENTO<br><span class="font-normal text-gray-600">Analisar classificação</span></div>
+            <div class="bg-white p-4 rounded border border-bronze">05 — HABILITAÇÃO<br><span class="font-normal text-gray-600">Comprovar capacidade</span></div>
+            <div class="bg-white p-4 rounded border border-bronze">06 — FASE RECURSAL<br><span class="font-normal text-gray-600">Defender direitos</span></div>
+            <div class="bg-imperial text-ivory p-4 rounded border border-bronze col-span-1 md:col-span-2">07 — ADJUDICAÇÃO E HOMOLOGAÇÃO<br><span class="font-normal text-bronze">Consolidar resultado e preparar contratação</span></div>
+        </div>
+        <p class="text-xs text-center text-gray-600 mt-6 font-semibold">Ciclo licitatório concluído. A partir daqui, inicia-se a gestão da contratação e da execução contratual.</p>
+    </section>
+
+    <!-- Footer Sign-off -->
+    <footer class="text-center py-12 mt-4 border-t border-gray-300">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Icon" class="h-16 mx-auto mb-6 opacity-75">
+        <p class="text-imperial font-bold text-2xl font-cinzel">Material Confidencial para uso Interno</p>
+        <p class="text-gray-500 mt-2 font-medium">Atenção, sua divulgação fere o contrato de sigilo que você assinou com a empresa.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

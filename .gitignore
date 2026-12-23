@@ -1,0 +1,21 @@
+.env
+credentials.json
+token.json
+token_*.json
+chave *.txt
+senha *.txt
+00000000000191BrasilAPI.json
+relatorio_arquivos.txt
+database.json
+instance/
+uploads/
+pca/
+banco_pncp/
+Site Institucional/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.csv
+*.log

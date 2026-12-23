@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Bibliotecas do FullCalendar -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+
+<style>
+/* Estilização compacta para os quadros de datas do Calendário */
+.fc .fc-daygrid-body { width: 100% !important; }
+.fc .fc-daygrid-day-frame { min-height: 85px !important; }
+.fc-event {
+    white-space: normal !important;
+    cursor: pointer;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 3px 5px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 3px !important;
+    font-weight: 600;
+}
+.fc-event-title {
+    white-space: normal !important;
+    overflow: visible !important;
+}
+.fc-more-link {
+    font-weight: bold;
+    color: #e74c3c !important;
+    font-size: 0.75rem;
+}
+</style>
+
+<div class="agenda-container" style="padding: 20px; max-width: 1400px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.6rem;">📅 Agenda & Prazos Fatais</h2>
+            <p style="color: var(--cinza-texto); font-size: 0.9rem; margin-top: 4px;">Calendário otimizado para múltiplos compromissos simultâneos e visualização legível.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="{{ url_for('agenda.listar_agenda', status='Pendente') }}" class="btn {% if status_filtro == 'Pendente' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 6px 12px; font-size: 0.8rem;">Pendentes</a>
+            <a href="{{ url_for('agenda.listar_agenda', status='Concluída') }}" class="btn {% if status_filtro == 'Concluída' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 6px 12px; font-size: 0.8rem;">Concluídas</a>
+            <a href="{{ url_for('agenda.listar_agenda', status='Todos') }}" class="btn {% if status_filtro == 'Todos' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 6px 12px; font-size: 0.8rem;">Todos</a>
+        </div>
+    </div>
+
+    <!-- PAINEL PRINCIPAL DO CALENDÁRIO COMPACTO -->
+    <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px;">
+        <div id="calendar"></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px;">
+        <!-- Formulário de Novo Compromisso -->
+        <div class="panel-section" style="height: fit-content; background: var(--branco); padding: 20px; border-radius: 8px;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-calendar-plus" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Novo Compromisso
+            </h3>
+            <form action="{{ url_for('agenda.criar_tarefa') }}" method="POST">
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Título do Compromisso ou Prazo *</label>
+                    <input type="text" name="titulo" class="form-control" placeholder="Ex: Audiência / Disputa de Licitação" required>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Cliente Associado</label>
+                    <select name="cliente_id" class="form-control">
+                        <option value="">-- Nenhum / Geral --</option>
+                        {% for c in clientes %}
+                        <option value="{{ c.id }}">{{ c.nome }} {% if c.empresa %}({{ c.empresa }}){% endif %}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Data e Hora de Vencimento *</label>
+                    <input type="datetime-local" name="data_vencimento" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Prioridade</label>
+                    <select name="prioridade" class="form-control">
+                        <option value="Média" selected>Média (Dourado / 48h)</option>
+                        <option value="Alta">Alta - Prazo Fatal / Disputa (Vermelho / 24h)</option>
+                        <option value="Baixa">Baixa (Verde / >48h)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Descrição / Detalhes</label>
+                    <textarea name="descricao" class="form-control" rows="3" placeholder="Informações adicionais..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fa-solid fa-plus"></i> Adicionar à Agenda
+                </button>
+            </form>
+        </div>
+
+        <!-- Tabela de Lista de Registros em BR -->
+        <div class="panel-section" style="background: var(--branco); padding: 20px; border-radius: 8px;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-list-check" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Lista de Registros ({{ status_filtro }})
+            </h3>
+            <div class="table-container" style="overflow-x: auto;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px;">Título / Descrição</th>
+                            <th style="padding: 8px;">Cliente</th>
+                            <th style="padding: 8px;">Vencimento (BR)</th>
+                            <th style="padding: 8px;">Alerta de Prazo</th>
+                            <th style="padding: 8px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tarefa in tarefas %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza);">
+                            <td style="padding: 8px;">
+                                {% if tarefa.cliente_id %}
+                                <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=tarefa.cliente_id) }}" target="_blank" style="color: var(--verde-imperial); font-weight: bold; text-decoration: underline;">
+                                    {{ tarefa.titulo }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                                </a>
+                                {% else %}
+                                <strong>{{ tarefa.titulo }}</strong>
+                                {% endif %}
+                                {% if tarefa.descricao %}<br><small style="color: var(--cinza-texto);">{{ tarefa.descricao }}</small>{% endif %}
+                            </td>
+                            <td style="padding: 8px;">{{ tarefa.cliente_nome or 'Geral' }}</td>
+                            <td style="padding: 8px; white-space: nowrap;">
+                                {% if 'T' in tarefa.data_vencimento %}
+                                    {{ tarefa.data_vencimento.split('T')[0].split('-')[2] }}/{{ tarefa.data_vencimento.split('T')[0].split('-')[1] }}/{{ tarefa.data_vencimento.split('T')[0].split('-')[0] }} às {{ tarefa.data_vencimento.split('T')[1][:5] }}
+                                {% elif '-' in tarefa.data_vencimento %}
+                                    {{ tarefa.data_vencimento.split('-')[2][:2] }}/{{ tarefa.data_vencimento.split('-')[1] }}/{{ tarefa.data_vencimento.split('-')[0] }}
+                                {% else %}
+                                    {{ tarefa.data_vencimento }}
+                                {% endif %}
+                            </td>
+                            <td style="padding: 8px;">
+                                {% set h = tarefa.horas_restantes|default(999) %}
+                                {% if h <= 24 %}
+                                    <span class="badge" style="background-color: #fee2e2; color: #991b1b; font-weight: bold; padding: 4px 8px; border-radius: 4px;" title="Menos de 24 horas restantes!">
+                                        🔴 Urgente (&lt; 24h)
+                                    </span>
+                                {% elif h <= 48 %}
+                                    <span class="badge" style="background-color: #fef08a; color: #854d0e; font-weight: bold; padding: 4px 8px; border-radius: 4px;" title="Atenção: Entre 24h e 48h">
+                                        🟡 Atenção (&lt; 48h)
+                                    </span>
+                                {% else %}
+                                    <span class="badge" style="background-color: #dcfce7; color: #166534; font-weight: bold; padding: 4px 8px; border-radius: 4px;">
+                                        🟢 No Prazo
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td style="padding: 8px;">
+                                <div style="display: flex; gap: 6px;">
+                                    {% if tarefa.status != 'Concluída' %}
+                                    <form action="{{ url_for('agenda.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="display: inline;">
+                                        <button type="submit" class="btn btn-primary" style="padding: 4px 8px; font-size: 0.7rem;" title="Marcar como Concluída">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                    <form action="{{ url_for('agenda.excluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Deseja excluir este compromisso?');">
+                                        <button type="submit" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.7rem; color: #e74c3c; border-color: #e74c3c;" title="Excluir">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--cinza-texto); padding: 16px;">Nenhum compromisso encontrado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'pt-br',
+        height: 'auto',
+        dayMaxEvents: 2,
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,listWeek'
+        },
+        buttonText: {
+            today: 'Hoje',
+            month: 'Mês',
+            week: 'Semana',
+            list: 'Lista'
+        },
+        events: '/api/eventos_agenda',
+        eventClick: function(info) {
+            if (info.event.url && info.event.url !== '#') {
+                window.open(info.event.url, '_blank');
+                info.jsEvent.preventDefault();
+            }
+        }
+    });
+    calendar.render();
+});
+</script>
+{% endblock %}

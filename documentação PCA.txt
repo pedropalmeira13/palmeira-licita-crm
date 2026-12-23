@@ -1,0 +1,1157 @@
+Plano de Contratação
+Consultas de Planos de Contratações
+
+
+
+GET
+/v1/pca/usuario
+Consultar Itens de PCA por Ano do PCA, IdUsuario e Código de Classificação Superior
+
+
+GET
+/v1/pca/atualizacao
+Consultar PCA por Data de Atualização Global
+
+Parameters
+Cancel
+Name	Description
+dataInicio *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicio
+dataFim *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFim
+cnpj
+string
+(query)
+cnpj
+codigoUnidade
+string
+(query)
+codigoUnidade
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Execute
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "itens": [
+        {
+          "categoriaItemPcaNome": "string",
+          "classificacaoCatalogoId": 0,
+          "descricaoItem": "string",
+          "nomeClassificacaoCatalogo": "string",
+          "quantidadeEstimada": 0,
+          "dataInclusao": "2026-11-27T15:00:07.900Z",
+          "dataAtualizacao": "2026-11-27T15:00:07.900Z",
+          "numeroItem": 0,
+          "valorUnitario": 0,
+          "valorTotal": 0,
+          "classificacaoSuperiorCodigo": "string",
+          "classificacaoSuperiorNome": "string",
+          "pdmCodigo": "string",
+          "pdmDescricao": "string",
+          "codigoItem": "string",
+          "unidadeFornecimento": "string",
+          "valorOrcamentoExercicio": 0,
+          "unidadeRequisitante": "string",
+          "dataDesejada": "2026-11-27",
+          "grupoContratacaoCodigo": "string",
+          "grupoContratacaoNome": "string"
+        }
+      ],
+      "codigoUnidade": "string",
+      "nomeUnidade": "string",
+      "anoPca": 0,
+      "orgaoEntidadeRazaoSocial": "string",
+      "idPcaPncp": "string",
+      "dataPublicacaoPNCP": "2026-11-27T15:00:07.900Z",
+      "dataAtualizacaoGlobalPCA": "2026-11-27T15:00:07.900Z",
+      "orgaoEntidadeCnpj": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+
+GET
+/v1/pca/
+Consultar Itens de PCA por Ano do PCA e Código de Classificação Superior
+
+Parameters
+Try it out
+Name	Description
+anoPca *
+integer($int32)
+(query)
+anoPca
+codigoClassificacaoSuperior *
+string
+(query)
+codigoClassificacaoSuperior
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "itens": [
+        {
+          "categoriaItemPcaNome": "string",
+          "classificacaoCatalogoId": 0,
+          "descricaoItem": "string",
+          "nomeClassificacaoCatalogo": "string",
+          "quantidadeEstimada": 0,
+          "dataInclusao": "2026-11-27T14:59:52.540Z",
+          "dataAtualizacao": "2026-11-27T14:59:52.540Z",
+          "numeroItem": 0,
+          "valorUnitario": 0,
+          "valorTotal": 0,
+          "classificacaoSuperiorCodigo": "string",
+          "classificacaoSuperiorNome": "string",
+          "pdmCodigo": "string",
+          "pdmDescricao": "string",
+          "codigoItem": "string",
+          "unidadeFornecimento": "string",
+          "valorOrcamentoExercicio": 0,
+          "unidadeRequisitante": "string",
+          "dataDesejada": "2026-11-27",
+          "grupoContratacaoCodigo": "string",
+          "grupoContratacaoNome": "string"
+        }
+      ],
+      "codigoUnidade": "string",
+      "nomeUnidade": "string",
+      "anoPca": 0,
+      "orgaoEntidadeRazaoSocial": "string",
+      "idPcaPncp": "string",
+      "dataPublicacaoPNCP": "2026-11-27T14:59:52.540Z",
+      "dataAtualizacaoGlobalPCA": "2026-11-27T14:59:52.540Z",
+      "orgaoEntidadeCnpj": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+
+Schemas
+RespostaErroValidacaoDTOCollapse allobject
+messagestring
+pathstring
+timestampstring
+statusstring
+errorstring
+PaginaRetornoPlanoContratacaoComItensDoUsuarioDTOCollapse allobject
+dataExpand allarray<object>
+totalRegistrosintegerint64
+totalPaginasintegerint64
+numeroPaginaintegerint64
+paginasRestantesintegerint64
+emptyboolean
+PlanoContratacaoComItensDoUsuarioDTOCollapse allobject
+itensExpand allarray<object>
+codigoUnidadestring
+nomeUnidadestring
+anoPcaintegerint32
+orgaoEntidadeRazaoSocialstring
+idPcaPncpstring
+dataPublicacaoPNCPstringdate-time
+dataAtualizacaoGlobalPCAstringdate-time
+orgaoEntidadeCnpjstring
+PlanoContratacaoItemDTOCollapse allobject
+categoriaItemPcaNomestring
+classificacaoCatalogoIdintegerint64
+descricaoItemstring
+nomeClassificacaoCatalogostring
+quantidadeEstimadanumber
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+numeroItemintegerint32
+valorUnitarionumber
+valorTotalnumber
+classificacaoSuperiorCodigostring
+classificacaoSuperiorNomestring
+pdmCodigostring
+pdmDescricaostring
+codigoItemstring
+unidadeFornecimentostring
+valorOrcamentoExercicionumber
+unidadeRequisitantestring
+dataDesejadastringdate
+grupoContratacaoCodigostring
+grupoContratacaoNomestring
+ContratacaoFonteOrcamentariaDTOCollapse allobject
+codigointegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+RecuperarAmparoLegalDTOCollapse allobject
+nomestring
+descricaostring
+codigointegerint64
+RecuperarCompraDTOCollapse allobject
+valorTotalEstimadonumber
+valorTotalHomologadonumber
+indicadorOrcamentoSigilosoCollapse allwrite-onlystring
+EnumCollapse allarray
+#0"COMPRA_SEM_SIGILO"
+#1"COMPRA_PARCIALMENTE_SIGILOSA"
+#2"COMPRA_TOTALMENTE_SIGILOSA"
+orcamentoSigilosoCodigointegerint32
+orcamentoSigilosoDescricaostring
+numeroControlePNCPstring
+linkSistemaOrigemstring
+linkProcessoEletronicostring
+anoCompraintegerint32
+sequencialCompraintegerint32
+numeroComprastring
+processostring
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+modalidadeIdintegerint64
+modalidadeNomestring
+justificativaPresencialstring
+modoDisputaIdintegerint64
+modoDisputaNomestring
+tipoInstrumentoConvocatorioCodigointegerint64
+tipoInstrumentoConvocatorioNomestring
+amparoLegalCollapse allobject
+nomestring
+descricaostring
+codigointegerint64
+objetoComprastring
+informacaoComplementarstring
+srpboolean
+fontesOrcamentariasCollapse allarray<object>
+ItemsExpand allobject
+emendaParlamentarboolean
+dataPublicacaoPncpstringdate-time
+dataAberturaPropostastringdate-time
+dataEncerramentoPropostastringdate-time
+situacaoCompraIdCollapse allintegerint64
+EnumCollapse allarray
+#01
+#12
+#23
+#34
+situacaoCompraNomestring
+existeResultadoboolean
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+dataAtualizacaoGlobalstringdate-time
+usuarioNomestring
+RecuperarOrgaoEntidadeDTOCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+RecuperarUnidadeOrgaoDTOCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+CategoriaCollapse allobject
+idintegerint64
+nomestring
+ConsultarInstrumentoCobrancaDTOCollapse allobject
+cnpjstring
+anointegerint32
+sequencialContratointegerint32
+sequencialInstrumentoCobrancaintegerint32
+tipoInstrumentoCobrancaCollapse allobject
+idintegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+statusAtivoboolean
+numeroInstrumentoCobrancastring
+dataEmissaoDocumentostringdate
+observacaostring
+chaveNFestring
+fonteNFeintegerint64
+dataConsultaNFestringdate-time
+statusResponseNFestring
+jsonResponseNFestring
+notaFiscalEletronicaCollapse allobject
+instrumentoCobrancaIdintegerint64
+chavestring
+nfTransparenciaIDintegerint64
+numerointegerint64
+serieintegerint32
+dataEmissaostring
+niEmitentestring
+nomeEmitentestring
+nomeMunicipioEmitentestring
+codigoOrgaoDestinatariostring
+nomeOrgaoDestinatariostring
+codigoOrgaoSuperiorDestinatariostring
+nomeOrgaoSuperiorDestinatariostring
+valorNotaFiscalstring
+tipoEventoMaisRecentestring
+dataTipoEventoMaisRecentestring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+itensCollapse allarray<object>
+ItemsCollapse allobject
+numeroItemstring
+descricaoProdutoServicostring
+codigoNCMstring
+descricaoNCMstring
+cfopstring
+quantidadestring
+unidadestring
+valorUnitariostring
+valorTotalstring
+eventosCollapse allarray<object>
+ItemsCollapse allobject
+dataEventostring
+tipoEventostring
+eventostring
+motivoEventostring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+recuperarContratoDTOCollapse allobject
+numeroControlePncpAtastring
+numeroControlePncpComprastring
+codigoPaisFornecedorstring
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+anoContratointegerint32
+sequencialContratointegerint32
+dataAtualizacaostringdate-time
+dataAssinaturastringdate
+dataVigenciaIniciostringdate
+dataVigenciaFimstringdate
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+emendaParlamentarboolean
+processostring
+informacaoComplementarstring
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+numeroControlePNCPstring
+tipoPessoaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorstring
+nomeRazaoSocialFornecedorstring
+receitaboolean
+numeroParcelasintegerint32
+numeroRetificacaointegerint32
+temRemanejamentoboolean
+frutoAdesaoboolean
+tipoContratoCollapse allobject
+idintegerint64
+nomestring
+numeroContratoEmpenhostring
+categoriaProcessoCollapse allobject
+idintegerint64
+nomestring
+tipoPessoaSubContratadaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorSubContratadostring
+nomeFornecedorSubContratadostring
+objetoContratostring
+valorInicialnumber
+valorParcelanumber
+valorGlobalnumber
+valorAcumuladonumber
+identificadorCipistring
+urlCipistring
+usuarioNomestring
+EventoNotaFiscalConsultaDTOCollapse allobject
+dataEventostring
+tipoEventostring
+eventostring
+motivoEventostring
+ItemNotaFiscalConsultaDTOCollapse allobject
+numeroItemstring
+descricaoProdutoServicostring
+codigoNCMstring
+descricaoNCMstring
+cfopstring
+quantidadestring
+unidadestring
+valorUnitariostring
+valorTotalstring
+NotaFiscalEletronicaConsultaDTOCollapse allobject
+instrumentoCobrancaIdintegerint64
+chavestring
+nfTransparenciaIDintegerint64
+numerointegerint64
+serieintegerint32
+dataEmissaostring
+niEmitentestring
+nomeEmitentestring
+nomeMunicipioEmitentestring
+codigoOrgaoDestinatariostring
+nomeOrgaoDestinatariostring
+codigoOrgaoSuperiorDestinatariostring
+nomeOrgaoSuperiorDestinatariostring
+valorNotaFiscalstring
+tipoEventoMaisRecentestring
+dataTipoEventoMaisRecentestring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+itensCollapse allarray<object>
+ItemsCollapse allobject
+numeroItemstring
+descricaoProdutoServicostring
+codigoNCMstring
+descricaoNCMstring
+cfopstring
+quantidadestring
+unidadestring
+valorUnitariostring
+valorTotalstring
+eventosCollapse allarray<object>
+ItemsCollapse allobject
+dataEventostring
+tipoEventostring
+eventostring
+motivoEventostring
+PaginaRetornoConsultarInstrumentoCobrancaDTOCollapse allobject
+dataCollapse allarray<object>
+ItemsCollapse allobject
+cnpjstring
+anointegerint32
+sequencialContratointegerint32
+sequencialInstrumentoCobrancaintegerint32
+tipoInstrumentoCobrancaCollapse allobject
+idintegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+statusAtivoboolean
+numeroInstrumentoCobrancastring
+dataEmissaoDocumentostringdate
+observacaostring
+chaveNFestring
+fonteNFeintegerint64
+dataConsultaNFestringdate-time
+statusResponseNFestring
+jsonResponseNFestring
+notaFiscalEletronicaCollapse allobject
+instrumentoCobrancaIdintegerint64
+chavestring
+nfTransparenciaIDintegerint64
+numerointegerint64
+serieintegerint32
+dataEmissaostring
+niEmitentestring
+nomeEmitentestring
+nomeMunicipioEmitentestring
+codigoOrgaoDestinatariostring
+nomeOrgaoDestinatariostring
+codigoOrgaoSuperiorDestinatariostring
+nomeOrgaoSuperiorDestinatariostring
+valorNotaFiscalstring
+tipoEventoMaisRecentestring
+dataTipoEventoMaisRecentestring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+itensCollapse allarray<object>
+ItemsCollapse allobject
+numeroItemstring
+descricaoProdutoServicostring
+codigoNCMstring
+descricaoNCMstring
+cfopstring
+quantidadestring
+unidadestring
+valorUnitariostring
+valorTotalstring
+eventosCollapse allarray<object>
+ItemsCollapse allobject
+dataEventostring
+tipoEventostring
+eventostring
+motivoEventostring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+recuperarContratoDTOCollapse allobject
+numeroControlePncpAtastring
+numeroControlePncpComprastring
+codigoPaisFornecedorstring
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+anoContratointegerint32
+sequencialContratointegerint32
+dataAtualizacaostringdate-time
+dataAssinaturastringdate
+dataVigenciaIniciostringdate
+dataVigenciaFimstringdate
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+emendaParlamentarboolean
+processostring
+informacaoComplementarstring
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+numeroControlePNCPstring
+tipoPessoaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorstring
+nomeRazaoSocialFornecedorstring
+receitaboolean
+numeroParcelasintegerint32
+numeroRetificacaointegerint32
+temRemanejamentoboolean
+frutoAdesaoboolean
+tipoContratoCollapse allobject
+idintegerint64
+nomestring
+numeroContratoEmpenhostring
+categoriaProcessoCollapse allobject
+idintegerint64
+nomestring
+tipoPessoaSubContratadaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorSubContratadostring
+nomeFornecedorSubContratadostring
+objetoContratostring
+valorInicialnumber
+valorParcelanumber
+valorGlobalnumber
+valorAcumuladonumber
+identificadorCipistring
+urlCipistring
+usuarioNomestring
+totalRegistrosintegerint64
+totalPaginasintegerint64
+numeroPaginaintegerint64
+paginasRestantesintegerint64
+emptyboolean
+RecuperarContratoDTOCollapse allobject
+numeroControlePncpAtastring
+numeroControlePncpComprastring
+codigoPaisFornecedorstring
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+anoContratointegerint32
+sequencialContratointegerint32
+dataAtualizacaostringdate-time
+dataAssinaturastringdate
+dataVigenciaIniciostringdate
+dataVigenciaFimstringdate
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+emendaParlamentarboolean
+processostring
+informacaoComplementarstring
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+numeroControlePNCPstring
+tipoPessoaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorstring
+nomeRazaoSocialFornecedorstring
+receitaboolean
+numeroParcelasintegerint32
+numeroRetificacaointegerint32
+temRemanejamentoboolean
+frutoAdesaoboolean
+tipoContratoCollapse allobject
+idintegerint64
+nomestring
+numeroContratoEmpenhostring
+categoriaProcessoCollapse allobject
+idintegerint64
+nomestring
+tipoPessoaSubContratadaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorSubContratadostring
+nomeFornecedorSubContratadostring
+objetoContratostring
+valorInicialnumber
+valorParcelanumber
+valorGlobalnumber
+valorAcumuladonumber
+identificadorCipistring
+urlCipistring
+usuarioNomestring
+TipoContratoCollapse allobject
+idintegerint64
+nomestring
+TipoInstrumentoCobrancaDTOCollapse allobject
+idintegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+statusAtivoboolean
+PaginaRetornoRecuperarContratoDTOCollapse allobject
+dataCollapse allarray<object>
+ItemsCollapse allobject
+numeroControlePncpAtastring
+numeroControlePncpComprastring
+codigoPaisFornecedorstring
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+anoContratointegerint32
+sequencialContratointegerint32
+dataAtualizacaostringdate-time
+dataAssinaturastringdate
+dataVigenciaIniciostringdate
+dataVigenciaFimstringdate
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+emendaParlamentarboolean
+processostring
+informacaoComplementarstring
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+numeroControlePNCPstring
+tipoPessoaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorstring
+nomeRazaoSocialFornecedorstring
+receitaboolean
+numeroParcelasintegerint32
+numeroRetificacaointegerint32
+temRemanejamentoboolean
+frutoAdesaoboolean
+tipoContratoCollapse allobject
+idintegerint64
+nomestring
+numeroContratoEmpenhostring
+categoriaProcessoCollapse allobject
+idintegerint64
+nomestring
+tipoPessoaSubContratadaCollapse allstring
+EnumCollapse allarray
+#0"PJ"
+#1"PF"
+#2"PE"
+niFornecedorSubContratadostring
+nomeFornecedorSubContratadostring
+objetoContratostring
+valorInicialnumber
+valorParcelanumber
+valorGlobalnumber
+valorAcumuladonumber
+identificadorCipistring
+urlCipistring
+usuarioNomestring
+totalRegistrosintegerint64
+totalPaginasintegerint64
+numeroPaginaintegerint64
+paginasRestantesintegerint64
+emptyboolean
+PaginaRetornoRecuperarCompraPublicacaoDTOCollapse allobject
+dataCollapse allarray<object>
+ItemsCollapse allobject
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+valorTotalHomologadonumber
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+sequencialCompraintegerint32
+anoCompraintegerint32
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+srpboolean
+emendaParlamentarboolean
+numeroComprastring
+processostring
+objetoComprastring
+informacaoComplementarstring
+dataAberturaPropostastringdate-time
+dataEncerramentoPropostastringdate-time
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+amparoLegalCollapse allobject
+nomestring
+descricaostring
+codigointegerint64
+linkSistemaOrigemstring
+linkProcessoEletronicostring
+justificativaPresencialstring
+numeroControlePNCPstring
+valorTotalEstimadonumber
+modalidadeIdintegerint64
+modalidadeNomestring
+modoDisputaIdintegerint64
+modoDisputaNomestring
+tipoInstrumentoConvocatorioCodigointegerint64
+tipoInstrumentoConvocatorioNomestring
+fontesOrcamentariasCollapse allarray<object>
+ItemsCollapse allobject
+codigointegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+situacaoCompraIdCollapse allintegerint64
+EnumCollapse allarray
+#01
+#12
+#23
+#34
+situacaoCompraNomestring
+usuarioNomestring
+totalRegistrosintegerint64
+totalPaginasintegerint64
+numeroPaginaintegerint64
+paginasRestantesintegerint64
+emptyboolean
+RecuperarCompraPublicacaoDTOCollapse allobject
+orgaoEntidadeCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+valorTotalHomologadonumber
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+sequencialCompraintegerint32
+anoCompraintegerint32
+dataPublicacaoPncpstringdate-time
+dataAtualizacaoGlobalstringdate-time
+srpboolean
+emendaParlamentarboolean
+numeroComprastring
+processostring
+objetoComprastring
+informacaoComplementarstring
+dataAberturaPropostastringdate-time
+dataEncerramentoPropostastringdate-time
+unidadeOrgaoCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+orgaoSubRogadoCollapse allobject
+cnpjstring
+razaoSocialstring
+poderIdstring
+esferaIdstring
+unidadeSubRogadaCollapse allobject
+ufNomestring
+ufSiglastring
+municipioNomestring
+codigoIbgestring
+codigoUnidadestring
+nomeUnidadestring
+amparoLegalCollapse allobject
+nomestring
+descricaostring
+codigointegerint64
+linkSistemaOrigemstring
+linkProcessoEletronicostring
+justificativaPresencialstring
+numeroControlePNCPstring
+valorTotalEstimadonumber
+modalidadeIdintegerint64
+modalidadeNomestring
+modoDisputaIdintegerint64
+modoDisputaNomestring
+tipoInstrumentoConvocatorioCodigointegerint64
+tipoInstrumentoConvocatorioNomestring
+fontesOrcamentariasCollapse allarray<object>
+ItemsCollapse allobject
+codigointegerint64
+nomestring
+descricaostring
+dataInclusaostringdate-time
+situacaoCompraIdCollapse allintegerint64
+EnumCollapse allarray
+#01
+#12
+#23
+#34
+situacaoCompraNomestring
+usuarioNomestring
+AtaRegistroPrecoPeriodoDTOCollapse allobject
+numeroControlePNCPAtastring
+numeroAtaRegistroPrecostring
+anoAtaintegerint32
+numeroControlePNCPComprastring
+canceladoboolean
+dataCancelamentostringdate-time
+dataAssinaturastringdate-time
+vigenciaIniciostringdate-time
+vigenciaFimstringdate-time
+dataPublicacaoPncpstringdate-time
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+dataAtualizacaoGlobalstringdate-time
+usuariostring
+objetoContratacaostring
+cnpjOrgaostring
+nomeOrgaostring
+cnpjOrgaoSubrogadostring
+nomeOrgaoSubrogadostring
+codigoUnidadeOrgaostring
+nomeUnidadeOrgaostring
+codigoUnidadeOrgaoSubrogadostring
+nomeUnidadeOrgaoSubrogadostring
+possibilidadeAdesaoboolean
+PaginaRetornoAtaRegistroPrecoPeriodoDTOCollapse allobject
+dataCollapse allarray<object>
+ItemsCollapse allobject
+numeroControlePNCPAtastring
+numeroAtaRegistroPrecostring
+anoAtaintegerint32
+numeroControlePNCPComprastring
+canceladoboolean
+dataCancelamentostringdate-time
+dataAssinaturastringdate-time
+vigenciaIniciostringdate-time
+vigenciaFimstringdate-time
+dataPublicacaoPncpstringdate-time
+dataInclusaostringdate-time
+dataAtualizacaostringdate-time
+dataAtualizacaoGlobalstringdate-time
+usuariostring
+objetoContratacaostring
+cnpjOrgaostring
+nomeOrgaostring
+cnpjOrgaoSubrogadostring
+nomeOrgaoSubrogadostring
+codigoUnidadeOrgaostring
+nomeUnidadeOrgaostring
+codigoUnidadeOrgaoSubrogadostring
+nomeUnidadeOrgaoSubrogadostring
+possibilidadeAdesaoboolean
+totalRegistrosintegerint64
+totalPaginasintegerint64
+numeroPaginaintegerint64
+paginasRestantesintegerint64
+emptyboolean
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1904 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .es-wrap {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 6px 4px 36px;
+  }
+  .es-hero {
+    background: linear-gradient(120deg, #0B2B22 0%, #123B2E 65%, #1E4D3C 100%);
+    border-radius: 10px;
+    padding: 20px 24px;
+    border-bottom: 3px solid #C2A263;
+    color: #fff;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(11, 43, 34, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .es-hero h2 {
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    font-size: 1.45rem;
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .es-hero h2 i { color: #C2A263; }
+  .es-hero p {
+    color: #DCE8E3;
+    font-size: 0.86rem;
+    margin: 0;
+    line-height: 1.45;
+    max-width: 920px;
+  }
+  .es-aviso {
+    background: #F8F6F0;
+    border: 1px solid #E2DFD6;
+    border-left: 4px solid #C2A263;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 0.8rem;
+    color: #334155;
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+  .es-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .es-kpi {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #0B2B22;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .es-kpi .lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+  .es-kpi .val {
+    font-family: 'Cinzel', serif;
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: #0B2B22;
+    margin-top: 2px;
+  }
+  .es-kpi .sub {
+    font-size: 0.7rem;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .es-graficos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .es-card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+  .es-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #0B2B22;
+    font-size: 1rem;
+    margin: 0 0 12px 0;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #C2A263;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .es-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #C2A263;
+    padding-bottom: 7px;
+    margin-bottom: 12px;
+  }
+  .es-card-header h3 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  .es-toggle-btn {
+    background: #F8F6F0;
+    color: #0B2B22;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    width: 26px;
+    height: 26px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .es-toggle-btn:hover {
+    border-color: #0B2B22;
+    background: #EFECE4;
+  }
+  .es-card-mini-btn {
+    background: #FFFFFF;
+    color: #0B2B22;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    width: 22px;
+    height: 22px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .es-card-mini-btn:hover {
+    border-color: #0B2B22;
+    background: #F1F5F9;
+  }
+  .es-colapsado { display: none !important; }
+
+  .es-barra-row {
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+  }
+  .es-barra-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #1E293B;
+    margin-bottom: 2px;
+  }
+  .es-barra-track {
+    height: 7px;
+    background: #EEF2F6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .es-barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0B2B22, #C2A263);
+    border-radius: 999px;
+  }
+  .es-acoes-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .es-bg-box {
+    background: #F8F6F0;
+    border: 1px solid #E2DFD6;
+    border-left: 4px solid #0B2B22;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .es-bg-bar {
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 5px 0;
+  }
+  .es-bg-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0B2B22, #16A34A);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .es-bg-bar-fill-lista {
+    height: 100%;
+    background: linear-gradient(90deg, #0B2B22, #C2A263);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .es-bg-grid-progresso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 10px 0 8px 0;
+  }
+  .es-bg-subcard {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 9px 11px;
+  }
+  .es-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .es-btn-primary {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+  }
+  .es-btn-ouro {
+    background: #C2A263;
+    color: #0A131C;
+  }
+  .es-btn-sec {
+    background: #fff;
+    color: #0B2B22;
+    border-color: #CBD5E1;
+  }
+  .es-btn-sec:hover {
+    border-color: #0B2B22;
+  }
+  .es-btn-danger {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FECACA;
+  }
+  .es-btn-danger:hover {
+    background: #FEE2E2;
+  }
+  .es-btn-xs {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  .es-filtros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .es-input, .es-select, .es-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .es-textarea {
+    min-height: 74px;
+    resize: vertical;
+    line-height: 1.35;
+  }
+  .es-lote-cnpj-box {
+    background: #F8F6F0;
+    border: 1px solid #E2DFD6;
+    border-left: 4px solid #C2A263;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .es-lote-cnpj-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .es-lote-cnpj-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .es-faixas-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #F8F6F0;
+    border: 1px solid #E2DFD6;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #1E293B;
+  }
+  .es-cidades-atalhos {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed #CBD5E1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.74rem;
+  }
+  .es-chip-cidade {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: #0B2B22;
+    font-weight: 700;
+    font-size: 0.71rem;
+    text-decoration: none;
+  }
+  .es-chip-cidade:hover, .es-chip-cidade.ativo {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+  }
+  .es-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .es-badge-ok { background: #DCFCE7; color: #166534; }
+  .es-badge-warn { background: #FEF3C7; color: #92400E; }
+  .es-badge-info { background: #E0F2FE; color: #075985; }
+  .es-badge-risco { background: #FEE2E2; color: #991B1B; }
+  .es-badge-ouro { background: #FEF3C7; color: #78350F; border: 1px solid #F59E0B; }
+
+  .es-cnaes-sec-box {
+    margin-top: 5px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 0.71rem;
+    color: #1E293B;
+  }
+  .es-cnaes-sec-box ul {
+    margin: 4px 0 0 15px;
+    padding: 0;
+  }
+  .es-cnaes-sec-box li {
+    margin-bottom: 2px;
+  }
+  .es-receita-contato-box {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 0.71rem;
+    color: #0F172A;
+  }
+
+  .es-table-wrap { overflow-x: auto; }
+  .es-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    font-size: 0.79rem;
+  }
+  .es-table th {
+    background: #0B2B22;
+    color: #E5CFA0;
+    padding: 9px 10px;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  .es-table td {
+    padding: 10px;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+  }
+  .es-table tbody tr {
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  .es-table tbody tr td:first-child {
+    border-left: 4px solid #CBD5E1;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+  .es-table tbody tr td:last-child {
+    border-right: 1px solid #E2E8F0;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+  .es-table tbody tr:hover { background: #FAF9F5; }
+
+  /* Destaque bem definido na linha (tr) por Temperatura */
+  .es-table tbody tr td {
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .es-table tbody tr td:last-child {
+    border-right-width: 2px;
+  }
+
+  /* QUENTE -> Laranja/Âmbar forte (prioridade máxima) */
+  .es-tr-quente td { background-color: #FFEDD5 !important; border-color: #FB923C !important; }
+  .es-tr-quente td:first-child { border-left: 8px solid #EA580C !important; }
+
+  /* EM CONTATO -> Azul nítido */
+  .es-tr-contato td { background-color: #DBEAFE !important; border-color: #60A5FA !important; }
+  .es-tr-contato td:first-child { border-left: 8px solid #2563EB !important; }
+
+  /* POSSÍVEL CLIENTE -> Verde menta nítido */
+  .es-tr-possivel td { background-color: #DCFCE7 !important; border-color: #4ADE80 !important; }
+  .es-tr-possivel td:first-child { border-left: 8px solid #16A34A !important; }
+
+  /* FRIO -> Cinza frio mais fechado */
+  .es-tr-frio td { background-color: #E2E8F0 !important; border-color: #94A3B8 !important; }
+  .es-tr-frio td:first-child { border-left: 8px solid #475569 !important; }
+
+  /* DESCARTADO -> Vermelho claro + recuo visual (opacidade) */
+  .es-tr-descartado td { background-color: #FEE2E2 !important; border-color: #F87171 !important; opacity: 0.72; }
+  .es-tr-descartado:hover td { opacity: 1; }
+  .es-tr-descartado td:first-child { border-left: 8px solid #B91C1C !important; }
+
+  /* Select de Temperatura com cor sólida (funciona como etiqueta de status) */
+  .es-temp-quente { background: #EA580C !important; color: #FFFFFF !important; border-color: #C2410C !important; font-weight: 700; }
+  .es-temp-contato { background: #2563EB !important; color: #FFFFFF !important; border-color: #1D4ED8 !important; font-weight: 700; }
+  .es-temp-possivel { background: #16A34A !important; color: #FFFFFF !important; border-color: #15803D !important; font-weight: 700; }
+  .es-temp-frio { background: #475569 !important; color: #FFFFFF !important; border-color: #334155 !important; font-weight: 700; }
+  .es-temp-descartado { background: #B91C1C !important; color: #FFFFFF !important; border-color: #991B1B !important; font-weight: 700; text-decoration: line-through; }
+
+  /* Mantém as opções dentro do dropdown legíveis no navegador */
+  .es-select option {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-weight: 600;
+  }
+
+  /* Paginação Inteligente */
+  .es-paginacao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #E2E8F0;
+  }
+  .es-pag-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .es-pag-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0B2B22;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+  .es-pag-btn:hover {
+    background: #F8F6F0;
+    border-color: #C2A263;
+  }
+  .es-pag-btn.ativa {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+    box-shadow: 0 2px 6px rgba(11, 43, 34, 0.2);
+    pointer-events: none;
+  }
+  .es-pag-btn.desabilitada {
+    opacity: 0.4;
+    pointer-events: none;
+    background: #F8FAFC;
+  }
+  .es-pag-reticencias {
+    padding: 0 6px;
+    color: #64748B;
+    font-weight: 700;
+    user-select: none;
+  }
+  .es-pag-ir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    padding-left: 10px;
+    border-left: 1px solid #CBD5E1;
+  }
+  .es-pag-ir label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #0B2B22;
+    white-space: nowrap;
+  }
+  .es-pag-ir input[type="number"] {
+    width: 74px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0B2B22;
+    text-align: center;
+    background: #FFFFFF;
+  }
+</style>
+
+<div class="es-wrap">
+  <div class="es-hero">
+    <div>
+      <h2><i class="fa-solid fa-map-location-dot"></i> Prospecção &amp; Gestão — Empresas do Espírito Santo</h2>
+      <p>
+        Base local preservada (<strong>Relatório Empresas Ativas com cadastro completo.csv</strong> em modo somente-leitura)
+        com <strong>enriquecimento automático em segundo plano</strong>, corte automático de inaptas/baixadas,
+        ciclo CKAN ES de <strong>15 dias</strong> e triagem PNCP (Topo/Meio/Fim da fila).
+      </p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="{{ url_for('prospeccao.painel_prospeccao') }}" class="es-btn es-btn-ouro">
+        <i class="fa-solid fa-filter-circle-dollar"></i> Qualificador por CNPJ
+      </a>
+      <a href="{{ url_for('prospeccao_es.exportar_csv_es',
+                  termo=filtros.termo,
+                  segmento=filtros.segmento,
+                  municipio=filtros.municipio,
+                  regiao=filtros.regiao,
+                  porte=filtros.porte,
+                  regime=filtros.regime,
+                  socio=filtros.socio,
+                  contato=filtros.contato,
+                  temperatura=filtros.temperatura,
+                  situacao_cadastral=filtros.situacao_cadastral,
+                  motivo_cadastral=filtros.motivo_cadastral,
+                  capital_faixas=filtros.capital_faixas,
+                  licitacao=filtros.licitacao,
+                  ordenar=filtros.ordenar,
+                  ocultar_sem_fit=filtros.ocultar_sem_fit,
+                  apenas_recentes=filtros.apenas_recentes,
+                  pendentes_15d=filtros.pendentes_15d,
+                  ver_descartadas=filtros.ver_descartadas) }}"
+         class="es-btn es-btn-sec">
+        <i class="fa-solid fa-file-export"></i> Exportar CSV Filtrado
+      </a>
+    </div>
+  </div>
+
+  <div class="es-aviso">
+    <strong>Como funciona o enriquecimento:</strong> empresas com indício de inaptidão/baixa na base ou confirmadas como inaptas/baixadas na Receita são cortadas automaticamente da fila ativa. Clique em <strong>Iniciar / Priorizar Filtro Atual</strong> para priorizar o recorte selecionado sem perder a fila ao reiniciar o servidor.
+  </div>
+
+  <!-- KPIs no Topo (com Percentuais Reais) -->
+  <div class="es-kpis">
+    <div class="es-kpi">
+      <div class="lbl">Total na Base</div>
+      <div class="val">{{ resumo.total_base }}</div>
+      <div class="sub">Deduplicadas por CNPJ</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #16A34A;">
+      <div class="lbl">Ativas p/ Triagem</div>
+      <div class="val">{{ resumo.ativas_triagem }}</div>
+      <div class="sub">Após pré-filtro de risco</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #2563EB;">
+      <div class="lbl">Com Telefone</div>
+      <div class="val">{{ resumo.com_telefone }}</div>
+      <div class="sub"><strong>{{ resumo.pct_telefone }}%</strong> das ativas</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #0284C7;">
+      <div class="lbl">Com E-mail</div>
+      <div class="val">{{ resumo.com_email }}</div>
+      <div class="sub"><strong>{{ resumo.pct_email }}%</strong> das ativas</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #DC2626;">
+      <div class="lbl">Com Pendência / Risco</div>
+      <div class="val">{{ resumo.com_pendencia_cadastral }}</div>
+      <div class="sub"><strong>{{ resumo.pct_pendencia }}%</strong> do total</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #0F766E;">
+      <div class="lbl">Base Enriquecida</div>
+      <div class="val">{{ resumo.enriquecidas }}</div>
+      <div class="sub"><strong>{{ resumo.pct_enriquecidas }}%</strong> (Porte/CNAEs/Sócios)</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #D97706;">
+      <div class="lbl">Recentes (180d)</div>
+      <div class="val">{{ resumo.recentes }}</div>
+      <div class="sub">Ciclo 15d pend.: {{ resumo.pendencias_15d }}</div>
+    </div>
+    <div class="es-kpi" style="border-left-color: #C2A263;">
+      <div class="lbl">Sinalizadas PNCP</div>
+      <div class="val">{{ resumo.sinalizadas_licitacao }}</div>
+      <div class="sub">Importadas: {{ resumo.importadas_clientes }}</div>
+    </div>
+  </div>
+
+  <!-- Gráficos no Topo (Recolhível) -->
+  <div class="es-card">
+    <div class="es-card-header">
+      <h3><i class="fa-solid fa-chart-simple" style="color: #C2A263;"></i> Panorama Visual da Base (ES)</h3>
+      <button type="button" class="es-toggle-btn" onclick="alternarBlocoEs('corpo-graficos-es', this)" title="Minimizar ou expandir gráficos">−</button>
+    </div>
+    <div id="corpo-graficos-es">
+      <div class="es-graficos-grid" style="margin-bottom: 0;">
+        <div class="es-card" style="margin-bottom: 0;">
+          <h3><i class="fa-solid fa-city" style="color: #C2A263;"></i> Top Municípios (ES)</h3>
+          {% set top_mun = resumo.por_municipio or [] %}
+          {% set max_mun = (top_mun[0].total if top_mun else 1) or 1 %}
+          {% if top_mun %}
+            {% for item in top_mun[:8] %}
+              {% set pct = ((item.total / max_mun) * 100) | round(1) %}
+              <div class="es-barra-row">
+                <div class="es-barra-top"><span>{{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+                <div class="es-barra-track"><div class="es-barra-fill" style="width: {{ pct }}%;"></div></div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div style="font-size: 0.78rem; color: #64748B;">Sem dados carregados ainda.</div>
+          {% endif %}
+        </div>
+
+        <div class="es-card" style="margin-bottom: 0;">
+          <h3><i class="fa-solid fa-layer-group" style="color: #C2A263;"></i> Segmentos &amp; Regime Tributário</h3>
+          {% set top_seg = resumo.por_segmento or [] %}
+          {% set max_seg = (top_seg[0].total if top_seg else 1) or 1 %}
+          {% for item in top_seg[:6] %}
+            {% set pct = ((item.total / max_seg) * 100) | round(1) %}
+            <div class="es-barra-row">
+              <div class="es-barra-top"><span>{{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+              <div class="es-barra-track"><div class="es-barra-fill" style="width: {{ pct }}%;"></div></div>
+            </div>
+          {% endfor %}
+          <hr style="border: 0; border-top: 1px dashed #CBD5E1; margin: 10px 0;">
+          {% set top_reg = resumo.por_regime or [] %}
+          {% set max_reg = (top_reg[0].total if top_reg else 1) or 1 %}
+          {% for item in top_reg %}
+            {% set pct = ((item.total / max_reg) * 100) | round(1) %}
+            <div class="es-barra-row">
+              <div class="es-barra-top"><span>Regime: {{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+              <div class="es-barra-track"><div class="es-barra-fill" style="width: {{ pct }}%;"></div></div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="es-card" style="margin-bottom: 0;">
+          <h3><i class="fa-solid fa-thermometer-half" style="color: #C2A263;"></i> Temperatura &amp; Porte</h3>
+          {% set top_temp = resumo.por_temperatura or [] %}
+          {% set max_temp = (top_temp[0].total if top_temp else 1) or 1 %}
+          {% for item in top_temp %}
+            {% set pct = ((item.total / max_temp) * 100) | round(1) %}
+            <div class="es-barra-row">
+              <div class="es-barra-top"><span>{{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+              <div class="es-barra-track"><div class="es-barra-fill" style="width: {{ pct }}%;"></div></div>
+            </div>
+          {% endfor %}
+          <hr style="border: 0; border-top: 1px dashed #CBD5E1; margin: 10px 0;">
+          {% set top_porte = resumo.por_porte or [] %}
+          {% set max_porte = (top_porte[0].total if top_porte else 1) or 1 %}
+          {% for item in top_porte[:6] %}
+            {% set pct = ((item.total / max_porte) * 100) | round(1) %}
+            <div class="es-barra-row">
+              <div class="es-barra-top"><span>Porte: {{ item.nome }}</span><strong>{{ item.total }}</strong></div>
+              <div class="es-barra-track"><div class="es-barra-fill" style="width: {{ pct }}%;"></div></div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ações de Segundo Plano, Base Local, Ciclo 15 Dias, Contingência e PNCP (Recolhível) -->
+  <div class="es-card">
+    <div class="es-card-header">
+      <h3><i class="fa-solid fa-bolt" style="color: #C2A263;"></i> Enriquecimento em Segundo Plano, Base Local &amp; Busca PNCP</h3>
+      <button type="button" class="es-toggle-btn" onclick="alternarBlocoEs('corpo-acoes-es', this)" title="Minimizar ou expandir ações">−</button>
+    </div>
+    <div id="corpo-acoes-es">
+      <!-- Painel do Motor Automático em Segundo Plano (Duplo Progresso) -->
+      <div class="es-bg-box" id="painelSegundoPlanoEs">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <strong style="color: #0B2B22; font-size: 0.84rem;">
+              <i class="fa-solid fa-gears" style="color: #C2A263;"></i>
+              Enriquecimento Automático em Segundo Plano:
+            </strong>
+            <span id="bgBadgeEstado" class="es-badge {% if status_bg.ativo %}es-badge-ok{% else %}es-badge-warn{% endif %}">
+              {{ 'Rodando em segundo plano' if status_bg.ativo else 'Pausado / Aguardando' }}
+            </span>
+            <span id="bgEtapaBadge" class="es-badge es-badge-ouro">
+              {{ status_bg.etapa_fila or 'Base Geral ES' }}
+            </span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <form method="POST" action="{{ url_for('prospeccao_es.acao_iniciar_segundo_plano_es') }}" style="display: inline;">
+              <input type="hidden" name="termo" value="{{ filtros.termo }}">
+              <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+              <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+              <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+              <input type="hidden" name="porte" value="{{ filtros.porte }}">
+              <input type="hidden" name="regime" value="{{ filtros.regime }}">
+              <input type="hidden" name="socio" value="{{ filtros.socio }}">
+              <input type="hidden" name="contato" value="{{ filtros.contato }}">
+              <input type="hidden" name="temperatura" value="{{ filtros.temperatura }}">
+              <input type="hidden" name="situacao_cadastral" value="{{ filtros.situacao_cadastral }}">
+              <input type="hidden" name="motivo_cadastral" value="{{ filtros.motivo_cadastral }}">
+              <input type="hidden" name="capital_faixas_csv" value="{{ (filtros.capital_faixas or []) | join(',') }}">
+              <input type="hidden" name="apenas_recentes" value="{{ filtros.apenas_recentes }}">
+              <input type="hidden" name="ver_descartadas" value="{{ filtros.ver_descartadas }}">
+              <input type="hidden" name="ocultar_sem_fit" value="{{ filtros.ocultar_sem_fit }}">
+              <input type="hidden" name="licitacao" value="{{ filtros.licitacao }}">
+              <input type="hidden" name="pendentes_15d" value="{{ filtros.pendentes_15d }}">
+              <button type="submit" class="es-btn es-btn-primary es-btn-xs" title="Ativa o segundo plano e prioriza até 800 empresas do filtro atual">
+                <i class="fa-solid fa-play"></i> Iniciar / Priorizar Filtro Atual
+              </button>
+            </form>
+
+            <form method="POST" action="{{ url_for('prospeccao_es.acao_pausar_segundo_plano_es') }}" style="display: inline;">
+              <input type="hidden" name="termo" value="{{ filtros.termo }}">
+              <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+              <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+              <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+              <button type="submit" class="es-btn es-btn-sec es-btn-xs">
+                <i class="fa-solid fa-pause"></i> Pausar
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Duplo Progresso: Lista Selecionada + Progresso Geral -->
+        <div class="es-bg-grid-progresso">
+          <div class="es-bg-subcard" style="border-left: 3px solid #C2A263;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; color: #0B2B22;">
+              <strong id="bgListaRotulo">{{ status_bg.lista_rotulo }}</strong>
+              <strong id="bgListaPct" style="color: #0B2B22;">{{ status_bg.lista_percentual }}%</strong>
+            </div>
+            <div class="es-bg-bar">
+              <div id="bgBarListaFill" class="es-bg-bar-fill-lista" style="width: {{ status_bg.lista_percentual }}%;"></div>
+            </div>
+            <div id="bgListaProgressoTexto" style="font-size: 0.72rem; color: #334155;">
+              <strong>{{ status_bg.lista_enriquecidas }}</strong> de <strong>{{ status_bg.lista_total }}</strong> processadas
+              · Pendentes: <strong>{{ status_bg.lista_pendentes }}</strong>
+            </div>
+          </div>
+
+          <div class="es-bg-subcard" style="border-left: 3px solid #16A34A;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; color: #0B2B22;">
+              <strong>Progresso Geral (Toda a Base ES)</strong>
+              <strong id="bgGeralPct" style="color: #166534;">{{ status_bg.percentual }}%</strong>
+            </div>
+            <div class="es-bg-bar">
+              <div id="bgBarFill" class="es-bg-bar-fill" style="width: {{ status_bg.percentual }}%;"></div>
+            </div>
+            <div id="bgProgressoTexto" style="font-size: 0.72rem; color: #334155;">
+              <strong>{{ status_bg.enriquecidas }}</strong> de <strong>{{ status_bg.total_ativas }}</strong> ativas
+              · Pendentes: <strong>{{ status_bg.pendentes }}</strong>
+              {% if status_bg.fila_prioritaria_qtd > 0 %} · Fila prioritária: <strong>{{ status_bg.fila_prioritaria_qtd }}</strong>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.73rem; color: #475569;">
+          <span id="bgStatusTexto">
+            {{ status_bg.ultimo_status }}{% if status_bg.ultima_empresa %} — Última: {{ status_bg.ultima_empresa }}{% endif %}
+          </span>
+          <span id="bgAtualizadoTexto">
+            {% if status_bg.atualizado_em %}Atualizado: {{ status_bg.atualizado_em }}{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <!-- Painel da Varredura Automática de Licitações (Base Local PNCP) -->
+      {% set pncp_bg = status_pncp_bg or {} %}
+      <div class="es-bg-box" id="painelSegundoPlanoPncpEs" style="border-left-color: #C2A263;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <strong style="color: #0B2B22; font-size: 0.84rem;">
+              <i class="fa-solid fa-magnifying-glass-dollar" style="color: #C2A263;"></i>
+              Varredura Automática de Licitações (Base Local PNCP):
+            </strong>
+            <span id="pncpBgBadgeEstado" class="es-badge {% if pncp_bg.ativo %}es-badge-ok{% else %}es-badge-warn{% endif %}">
+              {{ 'Rodando em segundo plano' if pncp_bg.ativo else 'Pausado / Aguardando' }}
+            </span>
+            <span class="es-badge es-badge-ouro">
+              {{ 'Base Local PNCP (2025+)' if pncp_bg.usando_base_local else 'Aguardando Base Local' }}
+            </span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <form method="POST" action="{{ url_for('prospeccao_es.acao_iniciar_segundo_plano_pncp_es') }}" style="display: inline;">
+              <input type="hidden" name="termo" value="{{ filtros.termo }}">
+              <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+              <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+              <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+              <input type="hidden" name="porte" value="{{ filtros.porte }}">
+              <input type="hidden" name="regime" value="{{ filtros.regime }}">
+              <input type="hidden" name="socio" value="{{ filtros.socio }}">
+              <input type="hidden" name="contato" value="{{ filtros.contato }}">
+              <input type="hidden" name="temperatura" value="{{ filtros.temperatura }}">
+              <input type="hidden" name="situacao_cadastral" value="{{ filtros.situacao_cadastral }}">
+              <input type="hidden" name="motivo_cadastral" value="{{ filtros.motivo_cadastral }}">
+              <input type="hidden" name="capital_faixas_csv" value="{{ (filtros.capital_faixas or []) | join(',') }}">
+              <input type="hidden" name="apenas_recentes" value="{{ filtros.apenas_recentes }}">
+              <input type="hidden" name="ver_descartadas" value="{{ filtros.ver_descartadas }}">
+              <input type="hidden" name="ocultar_sem_fit" value="{{ filtros.ocultar_sem_fit }}">
+              <input type="hidden" name="licitacao" value="{{ filtros.licitacao }}">
+              <input type="hidden" name="pendentes_15d" value="{{ filtros.pendentes_15d }}">
+              <button type="submit" class="es-btn es-btn-primary es-btn-xs" title="Ativa a varredura local de licitações e prioriza o filtro atual">
+                <i class="fa-solid fa-play"></i> Iniciar / Priorizar Filtro Atual
+              </button>
+            </form>
+
+            <form method="POST" action="{{ url_for('prospeccao_es.acao_pausar_segundo_plano_pncp_es') }}" style="display: inline;">
+              <input type="hidden" name="termo" value="{{ filtros.termo }}">
+              <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+              <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+              <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+              <button type="submit" class="es-btn es-btn-sec es-btn-xs">
+                <i class="fa-solid fa-pause"></i> Pausar
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="es-bg-grid-progresso">
+          <div class="es-bg-subcard" style="border-left: 3px solid #C2A263;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; color: #0B2B22;">
+              <strong id="pncpBgListaRotulo">{{ pncp_bg.lista_rotulo or 'Lista Selecionada' }}</strong>
+              <strong id="pncpBgListaPct" style="color: #0B2B22;">{{ pncp_bg.lista_percentual or 0 }}%</strong>
+            </div>
+            <div class="es-bg-bar">
+              <div id="pncpBgBarListaFill" class="es-bg-bar-fill-lista" style="width: {{ pncp_bg.lista_percentual or 0 }}%;"></div>
+            </div>
+            <div id="pncpBgListaProgressoTexto" style="font-size: 0.72rem; color: #334155;">
+              <strong>{{ pncp_bg.lista_checadas or 0 }}</strong> de <strong>{{ pncp_bg.lista_total or 0 }}</strong> verificadas
+              · Pendentes: <strong>{{ pncp_bg.lista_pendentes or 0 }}</strong>
+            </div>
+          </div>
+
+          <div class="es-bg-subcard" style="border-left: 3px solid #16A34A;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; color: #0B2B22;">
+              <strong>Progresso Geral PNCP (Toda a Base ES)</strong>
+              <strong id="pncpBgGeralPct" style="color: #166534;">{{ pncp_bg.percentual or 0 }}%</strong>
+            </div>
+            <div class="es-bg-bar">
+              <div id="pncpBgBarFill" class="es-bg-bar-fill" style="width: {{ pncp_bg.percentual or 0 }}%;"></div>
+            </div>
+            <div id="pncpBgProgressoTexto" style="font-size: 0.72rem; color: #334155;">
+              <strong>{{ pncp_bg.checadas or 0 }}</strong> de <strong>{{ pncp_bg.total_ativas or 0 }}</strong> ativas
+              · Com licitação: <strong>{{ pncp_bg.com_licitacao or 0 }}</strong>
+              · Pendentes: <strong>{{ pncp_bg.pendentes or 0 }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.73rem; color: #475569;">
+          <span id="pncpBgStatusTexto">
+            {{ pncp_bg.ultimo_status or '' }}{% if pncp_bg.ultima_empresa %} — Última: {{ pncp_bg.ultima_empresa }}{% endif %}
+          </span>
+          <span id="pncpBgAtualizadoTexto">
+            {% if pncp_bg.atualizado_em %}Atualizado: {{ pncp_bg.atualizado_em }}{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div class="es-acoes-topo" style="margin-bottom: 12px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <form method="POST" action="{{ url_for('prospeccao_es.acao_importar_csv_es') }}" style="display: inline;">
+            <button type="submit" class="es-btn es-btn-sec">
+              <i class="fa-solid fa-file-csv"></i> Ler CSV Base (Sem Alterar)
+            </button>
+          </form>
+          <form method="POST" action="{{ url_for('prospeccao_es.acao_pre_filtro_es') }}" style="display: inline;">
+            <button type="submit" class="es-btn es-btn-sec">
+              <i class="fa-solid fa-shield-halved"></i> Rodar Pré-Filtro de Risco
+            </button>
+          </form>
+        </div>
+
+        <form method="POST" action="{{ url_for('prospeccao_es.acao_atualizar_15_dias_es') }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <input type="text" name="municipio" class="es-input" style="width: 155px;" placeholder="Município p/ 15d" value="{{ filtros.municipio }}">
+          <input type="text" name="termo" class="es-input" style="width: 165px;" placeholder="Termo CKAN 15d" value="{{ filtros.termo }}">
+          <button type="submit" class="es-btn es-btn-sec">
+            <i class="fa-solid fa-rotate"></i> Ciclo 15 Dias (ES + Avisos)
+          </button>
+        </form>
+      </div>
+
+      <hr style="border: 0; border-top: 1px dashed #CBD5E1; margin: 10px 0 12px 0;">
+
+      <!-- Contingência Manual: Busca Prévia Cadastral e Capital Social em Corte -->
+      <form method="POST" action="{{ url_for('prospeccao_es.acao_checar_cadastro_lote_es') }}" id="formCorteCadastro" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <input type="hidden" name="termo" value="{{ filtros.termo }}">
+        <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+        <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+        <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+        <input type="hidden" name="porte" value="{{ filtros.porte }}">
+        <input type="hidden" name="regime" value="{{ filtros.regime }}">
+        <input type="hidden" name="socio" value="{{ filtros.socio }}">
+        <input type="hidden" name="contato" value="{{ filtros.contato }}">
+        <input type="hidden" name="temperatura" value="{{ filtros.temperatura }}">
+        <input type="hidden" name="situacao_cadastral" value="{{ filtros.situacao_cadastral }}">
+        <input type="hidden" name="motivo_cadastral" value="{{ filtros.motivo_cadastral }}">
+        <input type="hidden" name="capital_faixas_csv" value="{{ (filtros.capital_faixas or []) | join(',') }}">
+        <input type="hidden" name="apenas_recentes" value="{{ filtros.apenas_recentes }}">
+        <input type="hidden" name="ver_descartadas" value="{{ filtros.ver_descartadas }}">
+        <input type="hidden" name="ocultar_sem_fit" value="{{ filtros.ocultar_sem_fit }}">
+        <input type="hidden" name="licitacao" value="{{ filtros.licitacao }}">
+        <input type="hidden" name="pendentes_15d" value="{{ filtros.pendentes_15d }}">
+
+        <div style="font-size: 0.78rem; color: #1E293B;">
+          <strong>Contingência manual — Consulta cadastral no filtro atual ({{ total_filtrados }} empresa(s)):</strong>
+          força consulta imediata de porte, CNAEs secundários, sócios, regime, capital e situação cadastral em corte.
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <select name="tamanho_corte_cadastro" class="es-select" style="width: auto;">
+            <option value="15">Corte: 15 empresas</option>
+            <option value="25">Corte: 25 empresas</option>
+            <option value="50" selected>Corte: 50 empresas</option>
+            <option value="100">Corte: 100 empresas</option>
+          </select>
+          <button type="submit" id="btnCorteCadastro" class="es-btn es-btn-ouro">
+            <i class="fa-solid fa-building-circle-check"></i> Checar Cadastro Manual (Corte)
+          </button>
+        </div>
+      </form>
+
+      <hr style="border: 0; border-top: 1px dashed #CBD5E1; margin: 10px 0 12px 0;">
+
+      <!-- Busca de Licitações no PNCP em Corte (sobre o filtro atual) -->
+      <form method="POST" action="{{ url_for('prospeccao_es.acao_checar_pncp_lote_es') }}" id="formCortePncp" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+        <input type="hidden" name="termo" value="{{ filtros.termo }}">
+        <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+        <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+        <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+        <input type="hidden" name="porte" value="{{ filtros.porte }}">
+        <input type="hidden" name="regime" value="{{ filtros.regime }}">
+        <input type="hidden" name="socio" value="{{ filtros.socio }}">
+        <input type="hidden" name="contato" value="{{ filtros.contato }}">
+        <input type="hidden" name="temperatura" value="{{ filtros.temperatura }}">
+        <input type="hidden" name="situacao_cadastral" value="{{ filtros.situacao_cadastral }}">
+        <input type="hidden" name="motivo_cadastral" value="{{ filtros.motivo_cadastral }}">
+        <input type="hidden" name="capital_faixas_csv" value="{{ (filtros.capital_faixas or []) | join(',') }}">
+        <input type="hidden" name="apenas_recentes" value="{{ filtros.apenas_recentes }}">
+        <input type="hidden" name="ver_descartadas" value="{{ filtros.ver_descartadas }}">
+        <input type="hidden" name="ocultar_sem_fit" value="{{ filtros.ocultar_sem_fit }}">
+        <input type="hidden" name="licitacao" value="{{ filtros.licitacao }}">
+        <input type="hidden" name="pendentes_15d" value="{{ filtros.pendentes_15d }}">
+
+        <div style="font-size: 0.78rem; color: #1E293B;">
+          <strong>Buscar licitações no PNCP no filtro atual ({{ total_filtrados }} empresa(s)):</strong>
+          processa em corte priorizando quem ainda não foi checado (Topo P1 / Meio P2 / Fim P3).
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <select name="tamanho_corte" class="es-select" style="width: auto;">
+            <option value="25">Corte: 25 empresas</option>
+            <option value="50" selected>Corte: 50 empresas</option>
+            <option value="100">Corte: 100 empresas</option>
+          </select>
+          <select name="anos_retroativos" class="es-select" style="width: auto;">
+            <option value="1">Último 1 ano</option>
+            <option value="2" selected>Últimos 2 anos</option>
+            <option value="3">Últimos 3 anos</option>
+          </select>
+          <button type="submit" id="btnCortePncp" class="es-btn es-btn-primary">
+            <i class="fa-solid fa-magnifying-glass-dollar"></i> Buscar Licitações PNCP (Corte)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Filtros de Busca e Triagem (Recolhível) -->
+  <div class="es-card">
+    <div class="es-card-header">
+      <h3><i class="fa-solid fa-filter" style="color: #C2A263;"></i> Filtrar Empresas ({{ total_filtrados }} encontrada(s))</h3>
+      <button type="button" class="es-toggle-btn" onclick="alternarBlocoEs('corpo-filtros-es', this)" title="Minimizar ou expandir filtros">−</button>
+    </div>
+    <div id="corpo-filtros-es">
+
+      <!-- Filtro por Lista de CNPJs (Lote — até 800 CNPJs) -->
+      <div class="es-lote-cnpj-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+            <strong style="color: #0B2B22; font-size: 0.83rem;">
+              <i class="fa-solid fa-list-check" style="color: #C2A263;"></i>
+              Filtrar por Lista de CNPJs (100, 200 até 800 empresas)
+            </strong>
+            {% if cnpjs_lista_ativos %}
+              <span class="es-badge es-badge-ok">
+                Lista ativa: {{ cnpjs_lista_encontrados }} de {{ cnpjs_lista_ativos | length }} na base ES
+              </span>
+              {% if cnpjs_lista_nao_encontrados %}
+                <span class="es-badge es-badge-warn">
+                  {{ cnpjs_lista_nao_encontrados | length }} não localizado(s)
+                </span>
+              {% endif %}
+            {% endif %}
+          </div>
+          {% if cnpjs_lista_ativos %}
+            <form method="POST" action="{{ url_for('prospeccao_es.acao_limpar_cnpjs_es') }}" style="display: inline;">
+              <button type="submit" class="es-btn es-btn-danger es-btn-xs">
+                <i class="fa-solid fa-xmark"></i> Limpar Lista de CNPJs
+              </button>
+            </form>
+          {% endif %}
+        </div>
+
+        <form method="POST" action="{{ url_for('prospeccao_es.acao_filtrar_cnpjs_es') }}" class="es-lote-cnpj-grid">
+          <div>
+            <textarea name="cnpjs_texto"
+                      class="es-textarea"
+                      rows="3"
+                      placeholder="Cole aqui a lista de CNPJs (um por linha, separados por vírgula, ponto e vírgula ou copiados direto do Excel — com ou sem pontuação)..."></textarea>
+            <div style="font-size: 0.71rem; color: #475569; margin-top: 4px;">
+              Ao aplicar, os cards abaixo filtram esses CNPJs e todos os botões acima (<strong>BrasilAPI em Segundo Plano</strong>, <strong>Varredura PNCP</strong>, <strong>Cortes Manuais</strong> e <strong>Exportar CSV</strong>) rodam direto sobre essa lista.
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <button type="submit" class="es-btn es-btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-filter"></i> Aplicar Lista de CNPJs
+            </button>
+          </div>
+        </form>
+
+        {% if cnpjs_lista_nao_encontrados %}
+          <details style="margin-top: 8px; font-size: 0.73rem; color: #78350F;">
+            <summary style="cursor: pointer; font-weight: 700;">
+              Ver {{ cnpjs_lista_nao_encontrados | length }} CNPJ(s) da lista não localizado(s) na base ES
+            </summary>
+            <div style="margin-top: 5px; padding: 7px 9px; background: #fff; border: 1px solid #FDE68A; border-radius: 6px; word-break: break-word;">
+              {{ cnpjs_lista_nao_encontrados | join(' · ') }}
+            </div>
+          </details>
+        {% endif %}
+      </div>
+
+      <form method="GET" action="{{ url_for('prospeccao_es.painel_prospeccao_es') }}">
+        <div class="es-filtros-grid">
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">CNPJ, Empresa, CNAE ou Termo</label>
+            <input type="text" name="termo" class="es-input" value="{{ filtros.termo }}" placeholder="Busca em principal + CNAE sec.">
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Segmento (Principal + Sec.)</label>
+            <select name="segmento" class="es-select">
+              <option value="">Todos os segmentos</option>
+              {% for sg in segmentos_opcoes %}
+                <option value="{{ sg }}" {% if filtros.segmento == sg %}selected{% endif %}>{{ sg }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Sócio (QSA)</label>
+            <input type="text" name="socio" class="es-input" value="{{ filtros.socio }}" placeholder="Nome de um sócio">
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Município</label>
+            <select name="municipio" class="es-select">
+              <option value="">Todos os municípios</option>
+              {% for m in municipios_opcoes %}
+                <option value="{{ m }}" {% if filtros.municipio == m %}selected{% endif %}>{{ m }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Região do ES</label>
+            <select name="regiao" class="es-select">
+              <option value="">Todas as regiões</option>
+              {% for rg in regioes_opcoes %}
+                <option value="{{ rg }}" {% if filtros.regiao == rg %}selected{% endif %}>{{ rg }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Regime Tributário</label>
+            <select name="regime" class="es-select">
+              <option value="">Todos os regimes</option>
+              <option value="SIMPLES" {% if filtros.regime == 'SIMPLES' %}selected{% endif %}>Simples Nacional</option>
+              <option value="MEI" {% if filtros.regime == 'MEI' %}selected{% endif %}>MEI</option>
+              <option value="NAO_OPTANTE" {% if filtros.regime == 'NAO_OPTANTE' %}selected{% endif %}>Não optante (Presumido/Real)</option>
+              <option value="NAO_CONSULTADO" {% if filtros.regime == 'NAO_CONSULTADO' %}selected{% endif %}>Ainda não consultado</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Porte da Empresa</label>
+            <select name="porte" class="es-select">
+              <option value="">Todos os portes</option>
+              {% for pt in portes_opcoes %}
+                <option value="{{ pt }}" {% if filtros.porte == pt %}selected{% endif %}>{{ pt }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Contatos Disponíveis</label>
+            <select name="contato" class="es-select">
+              <option value="">Qualquer</option>
+              <option value="com_telefone" {% if filtros.contato == 'com_telefone' %}selected{% endif %}>Com telefone</option>
+              <option value="com_email" {% if filtros.contato == 'com_email' %}selected{% endif %}>Com e-mail</option>
+              <option value="com_qualquer" {% if filtros.contato == 'com_qualquer' %}selected{% endif %}>Com telefone ou e-mail</option>
+              <option value="com_ambos" {% if filtros.contato == 'com_ambos' %}selected{% endif %}>Com telefone e e-mail</option>
+              <option value="sem_contato" {% if filtros.contato == 'sem_contato' %}selected{% endif %}>Sem contato cadastrado</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Temperatura</label>
+            <select name="temperatura" class="es-select">
+              <option value="">Todas</option>
+              {% for tp in temperaturas_opcoes %}
+                <option value="{{ tp }}" {% if filtros.temperatura == tp %}selected{% endif %}>{{ tp }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Situação Cadastral</label>
+            <select name="situacao_cadastral" class="es-select">
+              <option value="">Todas</option>
+              <option value="ATIVA" {% if filtros.situacao_cadastral == 'ATIVA' %}selected{% endif %}>Ativa</option>
+              <option value="INAPTA" {% if filtros.situacao_cadastral == 'INAPTA' %}selected{% endif %}>Inapta</option>
+              <option value="BAIXADA" {% if filtros.situacao_cadastral == 'BAIXADA' %}selected{% endif %}>Baixada</option>
+              <option value="SUSPENSA" {% if filtros.situacao_cadastral == 'SUSPENSA' %}selected{% endif %}>Suspensa</option>
+              <option value="NAO_CONSULTADA" {% if filtros.situacao_cadastral == 'NAO_CONSULTADA' %}selected{% endif %}>Não consultada</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Motivo / Omissão</label>
+            <input type="text" name="motivo_cadastral" class="es-input" value="{{ filtros.motivo_cadastral }}" placeholder="Ex.: omissão, inapta">
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Fila / Licitações PNCP</label>
+            <select name="licitacao" class="es-select">
+              <option value="">Todas</option>
+              <option value="topo_p1" {% if filtros.licitacao == 'topo_p1' %}selected{% endif %}>Topo da Fila (P1 · Sem contrato PNCP)</option>
+              <option value="meio_p2" {% if filtros.licitacao == 'meio_p2' %}selected{% endif %}>Meio da Fila (P2 · Pontual)</option>
+              <option value="fim_p3" {% if filtros.licitacao == 'fim_p3' %}selected{% endif %}>Fim da Fila (P3 · Recorrente)</option>
+              <option value="nao_checada" {% if filtros.licitacao == 'nao_checada' %}selected{% endif %}>Ainda não checada no PNCP</option>
+              <option value="com_licitacao" {% if filtros.licitacao == 'com_licitacao' %}selected{% endif %}>Com sinal no PNCP</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Ordenar por</label>
+            <select name="ordenar" class="es-select">
+              {% for cod_ord, rot_ord in ordenacoes_opcoes %}
+                <option value="{{ cod_ord }}" {% if filtros.ordenar == cod_ord %}selected{% endif %}>{{ rot_ord }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #0B2B22;">Itens por página</label>
+            <select name="por_pagina" class="es-select">
+              {% for n in [15, 25, 50, 100] %}
+                <option value="{{ n }}" {% if por_pagina == n %}selected{% endif %}>{{ n }} por página</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem;">
+            <label style="cursor: pointer;"><input type="checkbox" name="ocultar_sem_fit" value="1" {% if filtros.ocultar_sem_fit == '1' %}checked{% endif %}> Ocultar nichos adiados (lanchonetes/salões)</label>
+            <label style="cursor: pointer;"><input type="checkbox" name="apenas_recentes" value="1" {% if filtros.apenas_recentes == '1' %}checked{% endif %}> Recentes (180d)</label>
+            <label style="cursor: pointer;"><input type="checkbox" name="pendentes_15d" value="1" {% if filtros.pendentes_15d == '1' %}checked{% endif %}> Ciclo 15d pendente</label>
+            <label style="cursor: pointer;"><input type="checkbox" name="ver_descartadas" value="1" {% if filtros.ver_descartadas == '1' %}checked{% endif %}> Ver descartadas / inaptas</label>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button type="submit" class="es-btn es-btn-primary" style="flex: 1;"><i class="fa-solid fa-magnifying-glass"></i> Filtrar</button>
+            <a href="{{ url_for('prospeccao_es.painel_prospeccao_es') }}" class="es-btn es-btn-sec">Limpar</a>
+          </div>
+        </div>
+
+        <!-- Filtro de Capital Social (múltiplas faixas simultâneas) -->
+        <div class="es-faixas-box">
+          <strong style="color: #0B2B22;">Capital Social (pode marcar várias faixas):</strong>
+          {% set faixas_marcadas = filtros.capital_faixas or [] %}
+          {% for cod_fx, rotulo_fx in faixas_capital_opcoes %}
+            <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+              <input type="checkbox" name="capital_faixas" value="{{ cod_fx }}" {% if cod_fx in faixas_marcadas %}checked{% endif %}>
+              <span>{{ rotulo_fx }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <!-- Atalhos rápidos por cidades principais da Grande Vitória -->
+        <div class="es-cidades-atalhos">
+          <strong style="color: #0B2B22;">Atalho Grande Vitória:</strong>
+          {% for cid in ['VITORIA', 'VILA VELHA', 'SERRA', 'CARIACICA', 'VIANA', 'GUARAPARI', 'FUNDAO'] %}
+            <a href="{{ url_for('prospeccao_es.painel_prospeccao_es', municipio=cid, segmento=filtros.segmento, regime=filtros.regime, porte=filtros.porte, contato=filtros.contato, ordenar=filtros.ordenar) }}"
+               class="es-chip-cidade {% if filtros.municipio == cid %}ativo{% endif %}">
+              {{ cid }}
+            </a>
+          {% endfor %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabela de Empresas (Recolhível) -->
+  <div class="es-card">
+    <div class="es-card-header">
+      <h3><i class="fa-solid fa-building" style="color: #C2A263;"></i> Empresas ({{ empresas | length }} nesta página · Pág. {{ pagina_atual }}/{{ total_paginas }})</h3>
+      <button type="button" class="es-toggle-btn" onclick="alternarBlocoEs('corpo-empresas-es', this)" title="Minimizar ou expandir lista de empresas">−</button>
+    </div>
+    <div id="corpo-empresas-es">
+      {% if not empresas %}
+        <div style="text-align: center; padding: 28px; color: #64748B; font-size: 0.85rem;">
+          Nenhuma empresa encontrada com os filtros selecionados.
+        </div>
+      {% else %}
+        <form method="POST" action="{{ url_for('prospeccao_es.acao_salvar_pagina_es') }}" id="formSalvarPaginaEs">
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+            <button type="submit" id="btnSalvarPaginaEs" class="es-btn es-btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar Todos da Página ({{ empresas | length }})
+            </button>
+          </div>
+          <div class="es-table-wrap">
+            <table class="es-table">
+              <thead>
+                <tr>
+                  <th>Cadastro, CNAEs &amp; Sócios</th>
+                  <th>Porte, Segmento, Regime &amp; PNCP</th>
+                  <th>Acompanhamento Comercial</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for emp in empresas %}
+                  {% set temp_atual = emp.temperatura or 'Possível cliente' %}
+                  {% set classe_tr = 'es-tr-possivel' %}
+                  {% set classe_temp = 'es-temp-possivel' %}
+                  {% if temp_atual == 'Quente' %}
+                    {% set classe_tr = 'es-tr-quente' %}
+                    {% set classe_temp = 'es-temp-quente' %}
+                  {% elif temp_atual == 'Em contato' %}
+                    {% set classe_tr = 'es-tr-contato' %}
+                    {% set classe_temp = 'es-temp-contato' %}
+                  {% elif temp_atual == 'Frio' %}
+                    {% set classe_tr = 'es-tr-frio' %}
+                    {% set classe_temp = 'es-temp-frio' %}
+                  {% elif temp_atual == 'Descartado' %}
+                    {% set classe_tr = 'es-tr-descartado' %}
+                    {% set classe_temp = 'es-temp-descartado' %}
+                  {% endif %}
+                  <tr id="tr-emp-{{ emp.id }}" class="{{ classe_tr }}">
+                    <td style="min-width: 310px;">
+                      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                        <div style="font-weight: 700; color: #0B2B22; font-size: 0.86rem;">{{ emp.razao_social }}</div>
+                        <button type="button"
+                                class="es-card-mini-btn"
+                                onclick="alternarCardEmpresa({{ emp.id }}, this)"
+                                title="Minimizar ou expandir este card">−</button>
+                      </div>
+                      <div class="js-card-extra-{{ emp.id }}">
+                        {% if emp.nome_fantasia %}
+                          <div style="font-size: 0.73rem; color: #64748B;">Fantasia: {{ emp.nome_fantasia }}</div>
+                        {% endif %}
+                        <div style="font-size: 0.74rem; color: #334155; margin-top: 3px;">
+                          <strong>CNPJ:</strong> {{ emp.cnpj_formatado or emp.cnpj }}
+                          {% if emp.nire %} · <strong>NIRE:</strong> {{ emp.nire }}{% endif %}
+                          {% if emp.data_constituicao %} · <strong>Const.:</strong> {{ emp.data_constituicao }}{% endif %}
+                        </div>
+                        <div style="font-size: 0.73rem; color: #475569; margin-top: 2px;">
+                          <strong>Endereço:</strong> {{ emp.endereco_completo or '—' }}
+                        </div>
+                        {% if emp.atividade_principal %}
+                          <div style="font-size: 0.73rem; color: #1E293B; margin-top: 4px;">
+                            <strong>CNAE Principal:</strong> {{ emp.atividade_principal }}
+                          </div>
+                        {% endif %}
+
+                        {% if emp.lista_cnaes_secundarios %}
+                          <div class="es-cnaes-sec-box">
+                            <details>
+                              <summary style="cursor: pointer; font-weight: 700; color: #0B2B22;">
+                                CNAEs Secundários ({{ emp.lista_cnaes_secundarios | length }})
+                              </summary>
+                              <ul>
+                                {% for cnae_sec in emp.lista_cnaes_secundarios %}
+                                  <li>{{ cnae_sec }}</li>
+                                {% endfor %}
+                              </ul>
+                            </details>
+                          </div>
+                        {% endif %}
+
+                        {% if emp.lista_socios %}
+                          <div style="font-size: 0.72rem; color: #0F172A; margin-top: 5px;">
+                            <strong>Sócios (QSA):</strong> {{ emp.lista_socios | join(' · ') }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </td>
+
+                    <td style="min-width: 260px;">
+                      <div class="js-card-extra-{{ emp.id }}">
+                        <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px;">
+                          <span class="es-badge {% if emp.porte_oficial %}es-badge-ouro{% else %}es-badge-info{% endif %}"
+                                title="{% if emp.porte_oficial %}Porte oficial da Receita Federal (BrasilAPI){% else %}Classificação inicial pelo cadastro (aguardando consulta Receita){% endif %}">
+                            Porte: {{ emp.porte_exibicao or emp.porte_cadastro or 'OUTROS' }}
+                          </span>
+                          {% if emp.regime_tributario %}
+                            <span class="es-badge es-badge-ouro">{{ emp.regime_tributario }}</span>
+                          {% endif %}
+                          <span class="es-badge es-badge-ok">{{ emp.segmento_es or 'Outros Segmentos' }}</span>
+                          <span class="es-badge es-badge-info">Capital: {{ emp.capital_social_fmt or '—' }}</span>
+                          {% if emp.situacao_cadastral %}
+                            <span class="es-badge {% if 'ATIV' in (emp.situacao_cadastral | upper) %}es-badge-ok{% else %}es-badge-risco{% endif %}">
+                              Situação: {{ emp.situacao_cadastral }}
+                            </span>
+                          {% endif %}
+                          {% if emp.motivo_situacao_cadastral %}
+                            <span class="es-badge es-badge-risco">Motivo: {{ emp.motivo_situacao_cadastral }}</span>
+                          {% endif %}
+                          {% if emp.eh_recente %}
+                            <span class="es-badge es-badge-warn">Recente</span>
+                          {% endif %}
+                          {% if emp.descartada_pre_filtro %}
+                            <span class="es-badge es-badge-risco">{{ emp.motivo_descarte or 'Pré-filtro risco' }}</span>
+                          {% endif %}
+                        </div>
+                        {% if emp.natureza_juridica %}
+                          <div style="font-size: 0.72rem; color: #475569; margin-bottom: 6px;">{{ emp.natureza_juridica }}</div>
+                        {% endif %}
+
+                        <!-- Fila Topo/Meio/Fim + Sinal não-bloqueante de licitação -->
+                        {% if emp.fila_codigo == 'ALTA' %}
+                          <div class="es-badge es-badge-ok" style="white-space: normal; text-align: left;">
+                            <i class="fa-solid fa-arrow-up"></i> {{ emp.fila_rotulo }} — contato/importação liberados
+                          </div>
+                        {% elif emp.fila_codigo == 'MEDIA' %}
+                          <div class="es-badge es-badge-warn" style="white-space: normal; text-align: left;">
+                            <i class="fa-solid fa-minus"></i> {{ emp.fila_rotulo }} — contato/importação liberados
+                          </div>
+                        {% elif emp.fila_codigo == 'BAIXA' %}
+                          <div class="es-badge es-badge-risco" style="white-space: normal; text-align: left;">
+                            <i class="fa-solid fa-arrow-down"></i> {{ emp.fila_rotulo }} — contato/importação liberados
+                          </div>
+                        {% else %}
+                          <div style="font-size: 0.72rem; color: #64748B;">PNCP ainda não checado</div>
+                        {% endif %}
+
+                        {% if emp.resumo_licitacao_pncp %}
+                          <div style="font-size: 0.7rem; color: #475569; margin-top: 4px;">{{ emp.resumo_licitacao_pncp }}</div>
+                        {% endif %}
+
+                        {% if emp.telefone_receita or emp.email_receita %}
+                          <div class="es-receita-contato-box">
+                            <strong style="color: #0B2B22;">Contatos Receita (CNPJ):</strong><br>
+                            {% if emp.telefone_receita %}<span><i class="fa-solid fa-phone"></i> {{ emp.telefone_receita }}</span><br>{% endif %}
+                            {% if emp.email_receita %}<span><i class="fa-solid fa-envelope"></i> {{ emp.email_receita }}</span>{% endif %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </td>
+
+                    <td style="min-width: 270px;">
+                      <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <input type="hidden" name="empresa_ids" value="{{ emp.id }}">
+                        <div class="js-card-extra-{{ emp.id }}" style="display: flex; flex-direction: column; gap: 5px;">
+                          <select name="temperatura_{{ emp.id }}"
+                                  id="select-temp-{{ emp.id }}"
+                                  class="es-select {{ classe_temp }}"
+                                  style="padding: 5px 7px; font-size: 0.76rem;"
+                                  onchange="atualizarCorLinhaTemp({{ emp.id }}, this.value)">
+                            {% for tp in temperaturas_opcoes %}
+                              <option value="{{ tp }}" {% if temp_atual == tp %}selected{% endif %}>{{ tp }}</option>
+                            {% endfor %}
+                          </select>
+
+                          <div style="display: flex; gap: 5px; align-items: center;">
+                            <input type="date" name="ultimo_contato_em_{{ emp.id }}" class="es-input" style="padding: 4px 6px; font-size: 0.73rem;" value="{{ emp.ultimo_contato_em or '' }}" title="Data do último contato">
+                            <label style="font-size: 0.7rem; white-space: nowrap; cursor: pointer;">
+                              <input type="checkbox" name="marcar_contato_hoje_{{ emp.id }}" value="1"> Hoje
+                            </label>
+                          </div>
+                          <input type="text" name="telefone_complementar_{{ emp.id }}" class="es-input" style="padding: 4px 6px; font-size: 0.73rem;" value="{{ emp.telefone_complementar or '' }}" placeholder="Telefone complementar (WhatsApp)">
+                          <input type="text" name="email_complementar_{{ emp.id }}" class="es-input" style="padding: 4px 6px; font-size: 0.73rem;" value="{{ emp.email_complementar or '' }}" placeholder="E-mail complementar">
+                        </div>
+
+                        <textarea name="notas_contato_{{ emp.id }}"
+                                  class="es-textarea"
+                                  rows="3"
+                                  style="padding: 6px 8px; font-size: 0.76rem;"
+                                  placeholder="Anotação de abordagem (decisor, retorno, observações comerciais...)">{{ emp.notas_contato or '' }}</textarea>
+
+                        <div class="js-card-extra-{{ emp.id }}">
+                          <button type="button"
+                                  class="es-btn es-btn-sec es-btn-xs"
+                                  style="width: 100%;"
+                                  onclick="salvarCardIndividual({{ emp.id }}, '{{ url_for('prospeccao_es.acao_salvar_acompanhamento_es', empresa_id=emp.id) }}', this)">
+                            <i class="fa-solid fa-floppy-disk"></i> Salvar este card
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td style="min-width: 185px;">
+                      <div class="js-card-extra-{{ emp.id }}" style="display: flex; flex-direction: column; gap: 6px;">
+                        <button type="button"
+                                class="es-btn es-btn-sec es-btn-xs"
+                                style="width: 100%;"
+                                onclick="enviarAcaoLinha('{{ url_for('prospeccao_es.acao_checar_cadastro_empresa', empresa_id=emp.id) }}', this)">
+                          <i class="fa-solid fa-building-circle-check"></i> Checar Cadastro / Capital
+                        </button>
+
+                        <button type="button"
+                                class="es-btn es-btn-sec es-btn-xs"
+                                style="width: 100%;"
+                                onclick="enviarAcaoLinha('{{ url_for('prospeccao_es.acao_checar_pncp_empresa', empresa_id=emp.id) }}', this)">
+                          <i class="fa-solid fa-magnifying-glass-dollar"></i> Checar PNCP
+                        </button>
+
+                        <!-- Busca manual no Google em nova aba (100% sem IA) -->
+                        <a href="{{ emp.url_google_manual }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;"
+                           class="es-btn es-btn-sec es-btn-xs"
+                           style="width: 100%;"
+                           title="Abre pesquisa manual no Google em nova guia (sem IA)">
+                          <i class="fa-brands fa-google"></i> Buscar no Google
+                        </a>
+
+                        <button type="button"
+                                class="es-btn es-btn-sec es-btn-xs"
+                                style="width: 100%;"
+                                onclick="enviarAcaoLinha('{{ url_for('prospeccao_es.acao_consulta_complementar_empresa', empresa_id=emp.id) }}', this)">
+                          <i class="fa-solid fa-address-book"></i> Atualizar Dados Extra
+                        </button>
+
+                        {% if emp.cliente_importado_id %}
+                          <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=emp.cliente_importado_id) }}"
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             class="es-btn es-btn-ouro es-btn-xs"
+                             style="width: 100%;">
+                            <i class="fa-solid fa-user-check"></i> Ver em Clientes
+                          </a>
+                        {% else %}
+                          <button type="button"
+                                  class="es-btn es-btn-primary es-btn-xs"
+                                  style="width: 100%;"
+                                  onclick="enviarAcaoLinha('{{ url_for('prospeccao_es.acao_importar_para_clientes_es', empresa_id=emp.id) }}', this, true)">
+                            <i class="fa-solid fa-user-plus"></i> Importar p/ Clientes
+                          </button>
+                        {% endif %}
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </form>
+
+        <!-- Paginação Inteligente -->
+        {% macro link_pag_es(num_pag) -%}
+          {{ url_for(
+            'prospeccao_es.painel_prospeccao_es',
+            pagina=num_pag,
+            por_pagina=por_pagina,
+            termo=filtros.termo,
+            segmento=filtros.segmento,
+            municipio=filtros.municipio,
+            regiao=filtros.regiao,
+            porte=filtros.porte,
+            regime=filtros.regime,
+            socio=filtros.socio,
+            contato=filtros.contato,
+            temperatura=filtros.temperatura,
+            situacao_cadastral=filtros.situacao_cadastral,
+            motivo_cadastral=filtros.motivo_cadastral,
+            capital_faixas=filtros.capital_faixas,
+            licitacao=filtros.licitacao,
+            ordenar=filtros.ordenar,
+            ocultar_sem_fit=filtros.ocultar_sem_fit,
+            apenas_recentes=filtros.apenas_recentes,
+            pendentes_15d=filtros.pendentes_15d,
+            ver_descartadas=filtros.ver_descartadas
+          ) }}
+        {%- endmacro %}
+
+        <div class="es-paginacao">
+          <div style="font-size: 0.8rem; color: #475569;">
+            {% set ini_reg = ((pagina_atual - 1) * por_pagina) + 1 if total_filtrados > 0 else 0 %}
+            {% set fim_reg = ((pagina_atual - 1) * por_pagina) + (empresas | length) %}
+            Exibindo <strong>{{ ini_reg }}–{{ fim_reg }}</strong> de <strong>{{ total_filtrados }}</strong> empresa(s)
+            · Página <strong>{{ pagina_atual }}</strong> de <strong>{{ total_paginas }}</strong>
+          </div>
+
+          {% if total_paginas > 1 %}
+            <nav class="es-pag-nav" aria-label="Navegação de páginas">
+              <!-- Primeira e Anterior -->
+              <a href="{{ link_pag_es(1) }}"
+                 class="es-pag-btn {% if pagina_atual <= 1 %}desabilitada{% endif %}"
+                 title="Primeira página">«</a>
+              <a href="{{ link_pag_es(pagina_atual - 1 if pagina_atual > 1 else 1) }}"
+                 class="es-pag-btn {% if pagina_atual <= 1 %}desabilitada{% endif %}"
+                 title="Página anterior">‹</a>
+
+              <!-- Janela inteligente: até 9 páginas ao redor da atual + 1ª e última -->
+              {% set raio = 4 %}
+              {% set jan_ini = pagina_atual - raio if pagina_atual - raio > 1 else 1 %}
+              {% set jan_fim = pagina_atual + raio if pagina_atual + raio < total_paginas else total_paginas %}
+
+              {% if jan_fim - jan_ini < (raio * 2) %}
+                {% if jan_ini == 1 %}
+                  {% set jan_fim = (1 + (raio * 2)) if (1 + (raio * 2)) < total_paginas else total_paginas %}
+                {% elif jan_fim == total_paginas %}
+                  {% set jan_ini = (total_paginas - (raio * 2)) if (total_paginas - (raio * 2)) > 1 else 1 %}
+                {% endif %}
+              {% endif %}
+
+              {% if jan_ini > 1 %}
+                <a href="{{ link_pag_es(1) }}" class="es-pag-btn">1</a>
+                {% if jan_ini > 2 %}
+                  <span class="es-pag-reticencias">…</span>
+                {% endif %}
+              {% endif %}
+
+              {% for p in range(jan_ini, jan_fim + 1) %}
+                <a href="{{ link_pag_es(p) }}"
+                   class="es-pag-btn {% if p == pagina_atual %}ativa{% endif %}">{{ p }}</a>
+              {% endfor %}
+
+              {% if jan_fim < total_paginas %}
+                {% if jan_fim < total_paginas - 1 %}
+                  <span class="es-pag-reticencias">…</span>
+                {% endif %}
+                <a href="{{ link_pag_es(total_paginas) }}" class="es-pag-btn">{{ total_paginas }}</a>
+              {% endif %}
+
+              <!-- Próxima e Última -->
+              <a href="{{ link_pag_es(pagina_atual + 1 if pagina_atual < total_paginas else total_paginas) }}"
+                 class="es-pag-btn {% if pagina_atual >= total_paginas %}desabilitada{% endif %}"
+                 title="Próxima página">›</a>
+              <a href="{{ link_pag_es(total_paginas) }}"
+                 class="es-pag-btn {% if pagina_atual >= total_paginas %}desabilitada{% endif %}"
+                 title="Última página ({{ total_paginas }})">»</a>
+
+              <!-- Seletor digitável: Ir para página -->
+              <form method="GET" action="{{ url_for('prospeccao_es.painel_prospeccao_es') }}" class="es-pag-ir">
+                <input type="hidden" name="por_pagina" value="{{ por_pagina }}">
+                <input type="hidden" name="termo" value="{{ filtros.termo }}">
+                <input type="hidden" name="segmento" value="{{ filtros.segmento }}">
+                <input type="hidden" name="municipio" value="{{ filtros.municipio }}">
+                <input type="hidden" name="regiao" value="{{ filtros.regiao }}">
+                <input type="hidden" name="porte" value="{{ filtros.porte }}">
+                <input type="hidden" name="regime" value="{{ filtros.regime }}">
+                <input type="hidden" name="socio" value="{{ filtros.socio }}">
+                <input type="hidden" name="contato" value="{{ filtros.contato }}">
+                <input type="hidden" name="temperatura" value="{{ filtros.temperatura }}">
+                <input type="hidden" name="situacao_cadastral" value="{{ filtros.situacao_cadastral }}">
+                <input type="hidden" name="motivo_cadastral" value="{{ filtros.motivo_cadastral }}">
+                {% for fx in (filtros.capital_faixas or []) %}
+                  <input type="hidden" name="capital_faixas" value="{{ fx }}">
+                {% endfor %}
+                <input type="hidden" name="licitacao" value="{{ filtros.licitacao }}">
+                <input type="hidden" name="ordenar" value="{{ filtros.ordenar }}">
+                {% if filtros.ocultar_sem_fit %}<input type="hidden" name="ocultar_sem_fit" value="{{ filtros.ocultar_sem_fit }}">{% endif %}
+                {% if filtros.apenas_recentes %}<input type="hidden" name="apenas_recentes" value="{{ filtros.apenas_recentes }}">{% endif %}
+                {% if filtros.pendentes_15d %}<input type="hidden" name="pendentes_15d" value="{{ filtros.pendentes_15d }}">{% endif %}
+                {% if filtros.ver_descartadas %}<input type="hidden" name="ver_descartadas" value="{{ filtros.ver_descartadas }}">{% endif %}
+
+                <label for="inputIrPaginaEs">Ir pág.:</label>
+                <input type="number"
+                       id="inputIrPaginaEs"
+                       name="pagina"
+                       min="1"
+                       max="{{ total_paginas }}"
+                       value="{{ pagina_atual }}"
+                       title="Digite o número da página (1 a {{ total_paginas }}) e pressione Enter">
+                <button type="submit" class="es-btn es-btn-primary es-btn-xs" style="height: 34px; padding: 0 12px;">Ir</button>
+              </form>
+            </nav>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function atualizarCorLinhaTemp(empId, temperatura) {
+  var mapaTr = {
+    'Quente': 'es-tr-quente',
+    'Em contato': 'es-tr-contato',
+    'Possível cliente': 'es-tr-possivel',
+    'Frio': 'es-tr-frio',
+    'Descartado': 'es-tr-descartado'
+  };
+  var mapaSel = {
+    'Quente': 'es-temp-quente',
+    'Em contato': 'es-temp-contato',
+    'Possível cliente': 'es-temp-possivel',
+    'Frio': 'es-temp-frio',
+    'Descartado': 'es-temp-descartado'
+  };
+
+  var tr = document.getElementById('tr-emp-' + empId);
+  if (tr) {
+    Object.values(mapaTr).forEach(function (cls) { tr.classList.remove(cls); });
+    if (mapaTr[temperatura]) tr.classList.add(mapaTr[temperatura]);
+  }
+
+  var sel = document.getElementById('select-temp-' + empId);
+  if (sel) {
+    Object.values(mapaSel).forEach(function (cls) { sel.classList.remove(cls); });
+    if (mapaSel[temperatura]) sel.classList.add(mapaSel[temperatura]);
+  }
+}
+
+function alternarBlocoEs(idElemento, btn) {
+  var alvo = document.getElementById(idElemento);
+  if (!alvo) return;
+  var vaiEsconder = !alvo.classList.contains('es-colapsado');
+  alvo.classList.toggle('es-colapsado', vaiEsconder);
+  if (btn) {
+    btn.textContent = vaiEsconder ? '+' : '−';
+  }
+}
+
+function alternarCardEmpresa(empId, btn) {
+  var itens = document.querySelectorAll('.js-card-extra-' + empId);
+  if (!itens.length) return;
+  var vaiEsconder = !itens[0].classList.contains('es-colapsado');
+  itens.forEach(function (el) {
+    el.classList.toggle('es-colapsado', vaiEsconder);
+  });
+  if (btn) {
+    btn.textContent = vaiEsconder ? '+' : '−';
+  }
+}
+
+function salvarCardIndividual(empId, url, btn) {
+  if (!url) return;
+  var fd = new FormData();
+  var tempEl = document.querySelector('[name="temperatura_' + empId + '"]');
+  var dataEl = document.querySelector('[name="ultimo_contato_em_' + empId + '"]');
+  var hojeEl = document.querySelector('[name="marcar_contato_hoje_' + empId + '"]');
+  var telEl = document.querySelector('[name="telefone_complementar_' + empId + '"]');
+  var emailEl = document.querySelector('[name="email_complementar_' + empId + '"]');
+  var notasEl = document.querySelector('[name="notas_contato_' + empId + '"]');
+
+  var temperatura = tempEl ? tempEl.value : 'Possível cliente';
+  atualizarCorLinhaTemp(empId, temperatura);
+
+  if (tempEl) fd.append('temperatura', temperatura);
+  if (dataEl) fd.append('ultimo_contato_em', dataEl.value);
+  if (hojeEl && hojeEl.checked) fd.append('marcar_contato_hoje', '1');
+  if (telEl) fd.append('telefone_complementar', telEl.value);
+  if (emailEl) fd.append('email_complementar', emailEl.value);
+  if (notasEl) fd.append('notas_contato', notasEl.value);
+
+  var textoOriginal = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+  }
+
+  fetch(url, {
+    method: 'POST',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    body: fd
+  })
+  .then(function (resp) {
+    if (!resp.ok) throw new Error('Falha ao salvar');
+    return resp.json();
+  })
+  .then(function (dados) {
+    atualizarCorLinhaTemp(empId, (dados && dados.temperatura) ? dados.temperatura : temperatura);
+    if (dados && dados.ultimo_contato_em && dataEl && !dataEl.value) {
+      dataEl.value = dados.ultimo_contato_em;
+    }
+    if (hojeEl) hojeEl.checked = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Salvo!';
+      setTimeout(function () { btn.innerHTML = textoOriginal; }, 1500);
+    }
+  })
+  .catch(function () {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = textoOriginal;
+    }
+    alert('Não foi possível salvar este card agora. Tente novamente.');
+  });
+}
+
+function enviarAcaoLinha(url, btn, novaAba) {
+  if (!url) return;
+  var f = document.createElement('form');
+  f.method = 'POST';
+  f.action = url;
+  if (novaAba) {
+    f.target = '_blank';
+  }
+  document.body.appendChild(f);
+  f.submit();
+  if (novaAba) {
+    setTimeout(function () { f.remove(); }, 300);
+    if (btn) {
+      btn.innerHTML = '<i class="fa-solid fa-user-check"></i> Aberto em nova aba';
+    }
+  } else if (btn) {
+    setTimeout(function () { btn.disabled = true; }, 0);
+  }
+}
+
+(function () {
+  var formCorte = document.getElementById('formCortePncp');
+  var btnCorte = document.getElementById('btnCortePncp');
+  if (formCorte && btnCorte) {
+    formCorte.addEventListener('submit', function () {
+      btnCorte.disabled = true;
+      btnCorte.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Consultando PNCP...';
+    });
+  }
+
+  var formCad = document.getElementById('formCorteCadastro');
+  var btnCad = document.getElementById('btnCorteCadastro');
+  if (formCad && btnCad) {
+    formCad.addEventListener('submit', function () {
+      btnCad.disabled = true;
+      btnCad.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Consultando Cadastro...';
+    });
+  }
+
+  var formSalvarPag = document.getElementById('formSalvarPaginaEs');
+  var btnSalvarPag = document.getElementById('btnSalvarPaginaEs');
+  if (formSalvarPag && btnSalvarPag) {
+    formSalvarPag.addEventListener('submit', function () {
+      btnSalvarPag.disabled = true;
+      btnSalvarPag.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando página...';
+    });
+  }
+
+  // Atualiza as duas barras de progresso (Lista Selecionada + Geral) em tempo real
+  var bgAtivo = {{ 'true' if status_bg.ativo else 'false' }};
+  if (bgAtivo) {
+    var statusUrl = "{{ url_for('prospeccao_es.api_status_segundo_plano_es') }}" + (window.location.search || '');
+    var timerBg = setInterval(function () {
+      fetch(statusUrl)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (st) {
+          if (!st) return;
+
+          // Barra 1: Lista Selecionada
+          var listaRotulo = document.getElementById('bgListaRotulo');
+          var listaPct = document.getElementById('bgListaPct');
+          var listaFill = document.getElementById('bgBarListaFill');
+          var listaProg = document.getElementById('bgListaProgressoTexto');
+          if (listaRotulo && st.lista_rotulo) listaRotulo.textContent = st.lista_rotulo;
+          if (listaPct) listaPct.textContent = (st.lista_percentual || 0) + '%';
+          if (listaFill) listaFill.style.width = (st.lista_percentual || 0) + '%';
+          if (listaProg) {
+            listaProg.innerHTML = '<strong>' + st.lista_enriquecidas + '</strong> de <strong>' + st.lista_total +
+              '</strong> processadas · Pendentes: <strong>' + st.lista_pendentes + '</strong>';
+          }
+
+          // Barra 2: Progresso Geral
+          var geralPct = document.getElementById('bgGeralPct');
+          var fill = document.getElementById('bgBarFill');
+          var prog = document.getElementById('bgProgressoTexto');
+          if (geralPct) geralPct.textContent = (st.percentual || 0) + '%';
+          if (fill) fill.style.width = (st.percentual || 0) + '%';
+          if (prog) {
+            var htmlGeral = '<strong>' + st.enriquecidas + '</strong> de <strong>' + st.total_ativas +
+              '</strong> ativas · Pendentes: <strong>' + st.pendentes + '</strong>';
+            if (st.fila_prioritaria_qtd > 0) {
+              htmlGeral += ' · Fila prioritária: <strong>' + st.fila_prioritaria_qtd + '</strong>';
+            }
+            prog.innerHTML = htmlGeral;
+          }
+
+          // Status, etapa da fila e selo
+          var stat = document.getElementById('bgStatusTexto');
+          var atz = document.getElementById('bgAtualizadoTexto');
+          var badge = document.getElementById('bgBadgeEstado');
+          var etapa = document.getElementById('bgEtapaBadge');
+          if (stat) {
+            stat.textContent = (st.ultimo_status || '') + (st.ultima_empresa ? ' — Última: ' + st.ultima_empresa : '');
+          }
+          if (atz && st.atualizado_em) {
+            atz.textContent = 'Atualizado: ' + st.atualizado_em;
+          }
+          if (badge) {
+            badge.textContent = st.ativo ? 'Rodando em segundo plano' : 'Pausado / Aguardando';
+            badge.className = 'es-badge ' + (st.ativo ? 'es-badge-ok' : 'es-badge-warn');
+          }
+          if (etapa && st.etapa_fila) {
+            etapa.textContent = st.etapa_fila;
+          }
+          if (!st.ativo) {
+            clearInterval(timerBg);
+          }
+        })
+        .catch(function () {});
+    }, 6000);
+  }
+
+  // Atualiza as barras de progresso da varredura local de licitações (PNCP) em tempo real
+  var pncpBgAtivo = {{ 'true' if (status_pncp_bg and status_pncp_bg.ativo) else 'false' }};
+  if (pncpBgAtivo) {
+    var pncpStatusUrl = "{{ url_for('prospeccao_es.api_status_segundo_plano_pncp_es') }}" + (window.location.search || '');
+    var timerPncpBg = setInterval(function () {
+      fetch(pncpStatusUrl)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (st) {
+          if (!st) return;
+
+          var lRot = document.getElementById('pncpBgListaRotulo');
+          var lPct = document.getElementById('pncpBgListaPct');
+          var lFill = document.getElementById('pncpBgBarListaFill');
+          var lTxt = document.getElementById('pncpBgListaProgressoTexto');
+          if (lRot && st.lista_rotulo) lRot.textContent = st.lista_rotulo;
+          if (lPct) lPct.textContent = (st.lista_percentual || 0) + '%';
+          if (lFill) lFill.style.width = (st.lista_percentual || 0) + '%';
+          if (lTxt) {
+            lTxt.innerHTML = '<strong>' + st.lista_checadas + '</strong> de <strong>' + st.lista_total +
+              '</strong> verificadas · Pendentes: <strong>' + st.lista_pendentes + '</strong>';
+          }
+
+          var gPct = document.getElementById('pncpBgGeralPct');
+          var gFill = document.getElementById('pncpBgBarFill');
+          var gTxt = document.getElementById('pncpBgProgressoTexto');
+          if (gPct) gPct.textContent = (st.percentual || 0) + '%';
+          if (gFill) gFill.style.width = (st.percentual || 0) + '%';
+          if (gTxt) {
+            gTxt.innerHTML = '<strong>' + st.checadas + '</strong> de <strong>' + st.total_ativas +
+              '</strong> ativas · Com licitação: <strong>' + st.com_licitacao +
+              '</strong> · Pendentes: <strong>' + st.pendentes + '</strong>';
+          }
+
+          var stat = document.getElementById('pncpBgStatusTexto');
+          var atz = document.getElementById('pncpBgAtualizadoTexto');
+          var badge = document.getElementById('pncpBgBadgeEstado');
+          if (stat) {
+            stat.textContent = (st.ultimo_status || '') + (st.ultima_empresa ? ' — Última: ' + st.ultima_empresa : '');
+          }
+          if (atz && st.atualizado_em) {
+            atz.textContent = 'Atualizado: ' + st.atualizado_em;
+          }
+          if (badge) {
+            badge.textContent = st.ativo ? 'Rodando em segundo plano' : 'Pausado / Aguardando';
+            badge.className = 'es-badge ' + (st.ativo ? 'es-badge-ok' : 'es-badge-warn');
+          }
+          if (!st.ativo) {
+            clearInterval(timerPncpBg);
+          }
+        })
+        .catch(function () {});
+    }, 5000);
+  }
+})();
+</script>
+{% endblock %}

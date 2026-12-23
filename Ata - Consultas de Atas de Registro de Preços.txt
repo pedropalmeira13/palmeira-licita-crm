@@ -1,0 +1,301 @@
+Ata
+Consultas de Atas de Registro de Preços
+
+
+
+GET
+/v1/atas
+Consultar Ata de Registro de Preço por Período de Vigência
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+idUsuario
+integer($int64)
+(query)
+idUsuario
+cnpj
+string
+(query)
+cnpj
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "numeroControlePNCPAta": "string",
+      "numeroAtaRegistroPreco": "string",
+      "anoAta": 0,
+      "numeroControlePNCPCompra": "string",
+      "cancelado": true,
+      "dataCancelamento": "2026-11-27T15:03:48.692Z",
+      "dataAssinatura": "2026-11-27T15:03:48.692Z",
+      "vigenciaInicio": "2026-11-27T15:03:48.692Z",
+      "vigenciaFim": "2026-11-27T15:03:48.692Z",
+      "dataPublicacaoPncp": "2026-11-27T15:03:48.692Z",
+      "dataInclusao": "2026-11-27T15:03:48.692Z",
+      "dataAtualizacao": "2026-11-27T15:03:48.692Z",
+      "dataAtualizacaoGlobal": "2026-11-27T15:03:48.692Z",
+      "usuario": "string",
+      "objetoContratacao": "string",
+      "cnpjOrgao": "string",
+      "nomeOrgao": "string",
+      "cnpjOrgaoSubrogado": "string",
+      "nomeOrgaoSubrogado": "string",
+      "codigoUnidadeOrgao": "string",
+      "nomeUnidadeOrgao": "string",
+      "codigoUnidadeOrgaoSubrogado": "string",
+      "nomeUnidadeOrgaoSubrogado": "string",
+      "possibilidadeAdesao": true
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+
+GET
+/v1/atas/atualizacao
+Consultar Atas de Registro de Preço por Data de Atualização Global
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+idUsuario
+integer($int64)
+(query)
+idUsuario
+cnpj
+string
+(query)
+cnpj
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "numeroControlePNCPAta": "string",
+      "numeroAtaRegistroPreco": "string",
+      "anoAta": 0,
+      "numeroControlePNCPCompra": "string",
+      "cancelado": true,
+      "dataCancelamento": "2026-11-27T15:04:45.492Z",
+      "dataAssinatura": "2026-11-27T15:04:45.492Z",
+      "vigenciaInicio": "2026-11-27T15:04:45.492Z",
+      "vigenciaFim": "2026-11-27T15:04:45.492Z",
+      "dataPublicacaoPncp": "2026-11-27T15:04:45.492Z",
+      "dataInclusao": "2026-11-27T15:04:45.492Z",
+      "dataAtualizacao": "2026-11-27T15:04:45.492Z",
+      "dataAtualizacaoGlobal": "2026-11-27T15:04:45.492Z",
+      "usuario": "string",
+      "objetoContratacao": "string",
+      "cnpjOrgao": "string",
+      "nomeOrgao": "string",
+      "cnpjOrgaoSubrogado": "string",
+      "nomeOrgaoSubrogado": "string",
+      "codigoUnidadeOrgao": "string",
+      "nomeUnidadeOrgao": "string",
+      "codigoUnidadeOrgaoSubrogado": "string",
+      "nomeUnidadeOrgaoSubrogado": "string",
+      "possibilidadeAdesao": true
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string

@@ -1,0 +1,256 @@
+GET
+/v1/instrumentoscobranca/inclusao
+Consultar Instrumentos de Cobrança por Data de Inclusão
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+tipoInstrumentoCobranca
+integer($int64)
+(query)
+tipoInstrumentoCobranca
+cnpjOrgao
+string
+(query)
+cnpjOrgao
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "cnpj": "string",
+      "ano": 0,
+      "sequencialContrato": 0,
+      "sequencialInstrumentoCobranca": 0,
+      "tipoInstrumentoCobranca": {
+        "id": 0,
+        "nome": "string",
+        "descricao": "string",
+        "dataInclusao": "2026-11-27T15:09:03.894Z",
+        "dataAtualizacao": "2026-11-27T15:09:03.894Z",
+        "statusAtivo": true
+      },
+      "numeroInstrumentoCobranca": "string",
+      "dataEmissaoDocumento": "2026-11-27",
+      "observacao": "string",
+      "chaveNFe": "string",
+      "fonteNFe": 0,
+      "dataConsultaNFe": "2026-11-27T15:09:03.894Z",
+      "statusResponseNFe": "string",
+      "jsonResponseNFe": "string",
+      "notaFiscalEletronica": {
+        "instrumentoCobrancaId": 0,
+        "chave": "string",
+        "nfTransparenciaID": 0,
+        "numero": 0,
+        "serie": 0,
+        "dataEmissao": "string",
+        "niEmitente": "string",
+        "nomeEmitente": "string",
+        "nomeMunicipioEmitente": "string",
+        "codigoOrgaoDestinatario": "string",
+        "nomeOrgaoDestinatario": "string",
+        "codigoOrgaoSuperiorDestinatario": "string",
+        "nomeOrgaoSuperiorDestinatario": "string",
+        "valorNotaFiscal": "string",
+        "tipoEventoMaisRecente": "string",
+        "dataTipoEventoMaisRecente": "string",
+        "dataInclusao": "2026-11-27T15:09:03.894Z",
+        "dataAtualizacao": "2026-11-27T15:09:03.894Z",
+        "itens": [
+          {
+            "numeroItem": "string",
+            "descricaoProdutoServico": "string",
+            "codigoNCM": "string",
+            "descricaoNCM": "string",
+            "cfop": "string",
+            "quantidade": "string",
+            "unidade": "string",
+            "valorUnitario": "string",
+            "valorTotal": "string"
+          }
+        ],
+        "eventos": [
+          {
+            "dataEvento": "string",
+            "tipoEvento": "string",
+            "evento": "string",
+            "motivoEvento": "string"
+          }
+        ]
+      },
+      "dataInclusao": "2026-11-27T15:09:03.894Z",
+      "dataAtualizacao": "2026-11-27T15:09:03.894Z",
+      "recuperarContratoDTO": {
+        "numeroControlePncpAta": "string",
+        "numeroControlePncpCompra": "string",
+        "codigoPaisFornecedor": "string",
+        "orgaoEntidade": {
+          "cnpj": "string",
+          "razaoSocial": "string",
+          "poderId": "string",
+          "esferaId": "string"
+        },
+        "anoContrato": 0,
+        "sequencialContrato": 0,
+        "dataAtualizacao": "2026-11-27T15:09:03.894Z",
+        "dataAssinatura": "2026-11-27",
+        "dataVigenciaInicio": "2026-11-27",
+        "dataVigenciaFim": "2026-11-27",
+        "dataPublicacaoPncp": "2026-11-27T15:09:03.894Z",
+        "dataAtualizacaoGlobal": "2026-11-27T15:09:03.894Z",
+        "emendaParlamentar": true,
+        "processo": "string",
+        "informacaoComplementar": "string",
+        "unidadeOrgao": {
+          "ufNome": "string",
+          "ufSigla": "string",
+          "municipioNome": "string",
+          "codigoIbge": "string",
+          "codigoUnidade": "string",
+          "nomeUnidade": "string"
+        },
+        "orgaoSubRogado": {
+          "cnpj": "string",
+          "razaoSocial": "string",
+          "poderId": "string",
+          "esferaId": "string"
+        },
+        "unidadeSubRogada": {
+          "ufNome": "string",
+          "ufSigla": "string",
+          "municipioNome": "string",
+          "codigoIbge": "string",
+          "codigoUnidade": "string",
+          "nomeUnidade": "string"
+        },
+        "numeroControlePNCP": "string",
+        "tipoPessoa": "PJ",
+        "niFornecedor": "string",
+        "nomeRazaoSocialFornecedor": "string",
+        "receita": true,
+        "numeroParcelas": 0,
+        "numeroRetificacao": 0,
+        "temRemanejamento": true,
+        "frutoAdesao": true,
+        "tipoContrato": {
+          "id": 0,
+          "nome": "string"
+        },
+        "numeroContratoEmpenho": "string",
+        "categoriaProcesso": {
+          "id": 0,
+          "nome": "string"
+        },
+        "tipoPessoaSubContratada": "PJ",
+        "niFornecedorSubContratado": "string",
+        "nomeFornecedorSubContratado": "string",
+        "objetoContrato": "string",
+        "valorInicial": 0,
+        "valorParcela": 0,
+        "valorGlobal": 0,
+        "valorAcumulado": 0,
+        "identificadorCipi": "string",
+        "urlCipi": "string",
+        "usuarioNome": "string"
+      }
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string

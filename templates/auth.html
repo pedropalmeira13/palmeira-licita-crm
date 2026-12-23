@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Seguro — Palmeira Licita CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-imperial: #0B2B22;
+            --verde-hover: #123d30;
+            --bronze-ouro: #C2A263;
+            --azul-noite: #0A131C;
+            --marfim: #F8F6F0;
+            --branco: #FFFFFF;
+            --cinza-texto: #52606D;
+            --borda-cinza: #E2E8F0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--marfim) 0%, #e2e8f0 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        
+        .auth-container {
+            background: var(--branco); width: 100%; max-width: 440px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(10, 19, 28, 0.08); overflow: hidden; border: 1px solid var(--borda-cinza);
+        }
+        .auth-header { background: var(--verde-imperial); color: var(--branco); padding: 28px; text-align: center; }
+        .auth-header img { height: 38px; margin-bottom: 12px; }
+        .auth-header h1 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--bronze-ouro); margin-bottom: 4px; }
+        .auth-header p { font-size: 0.82rem; opacity: 0.9; }
+
+        .tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid var(--borda-cinza); }
+        .tab-btn {
+            flex: 1; padding: 14px; text-align: center; background: none; border: none; font-weight: 600;
+            font-size: 0.85rem; color: var(--cinza-texto); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn.active { background: var(--branco); color: var(--verde-imperial); border-bottom: 2px solid var(--verde-imperial); }
+
+        .form-section { padding: 28px; display: none; }
+        .form-section.active { display: block; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--azul-noite); }
+        
+        .form-control {
+            width: 100%; padding: 11px 40px 11px 14px; border: 1px solid var(--borda-cinza); border-radius: 6px;
+            font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+        }
+        .form-control:focus { border-color: var(--verde-imperial); }
+
+        .password-container { position: relative; width: 100%; }
+        .toggle-password {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--cinza-texto); cursor: pointer; font-size: 0.95rem;
+            padding: 4px; transition: color 0.2s;
+        }
+        .toggle-password:hover { color: var(--verde-imperial); }
+
+        .btn-submit {
+            background: var(--verde-imperial); color: var(--branco); border: none; width: 100%; padding: 12px;
+            border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.92rem; transition: background 0.2s;
+            box-shadow: 0 4px 10px rgba(11, 43, 34, 0.15); margin-top: 6px;
+        }
+        .btn-submit:hover { background: var(--verde-hover); }
+
+        .flash-msg { padding: 10px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 16px; text-align: center; }
+        .flash-msg.error { background: #fee2e2; color: #991b1b; }
+        .flash-msg.success { background: #dcfce7; color: #166534; }
+        .flash-msg.info { background: #e0f2fe; color: #0369a1; }
+
+        .back-link { text-align: center; margin-top: 16px; font-size: 0.82rem; }
+        .back-link a { color: var(--verde-imperial); text-decoration: none; font-weight: 600; }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita">
+            <h1>Portal Corporativo</h1>
+            <p>Acesse seu painel analítico e de gestão</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div style="padding: 20px 28px 0 28px;">
+              {% for category, message in messages %}
+                <div class="flash-msg {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% if modo == 'recuperar' %}
+            <!-- MODO RECUPERAR SENHA -->
+            <div id="section-recuperar" class="form-section active">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 8px;">Recuperação de Senha</h2>
+                    <p style="font-size: 0.85rem; color: var(--cinza-texto);">Digite o e-mail associado à sua conta. Se estiver cadastrado, enviaremos as instruções.</p>
+                </div>
+                <form action="{{ url_for('auth.recuperar_senha') }}" method="POST">
+                    <div class="form-group">
+                        <label>E-mail Cadastrado</label>
+                        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required style="padding-right: 14px;">
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar Instruções</button>
+                </form>
+                <div class="back-link">
+                    <a href="{{ url_for('auth.login') }}"><i class="fa-solid fa-arrow-left"></i> Voltar para o Login</a>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- MODO PADRÃO: LOGIN E REGISTRO -->
+            <div class="tabs">
+                <button type="button" class="tab-btn active" onclick="trocarAba('login')">Entrar</button>
+                <button type="button" class="tab-btn" onclick="trocarAba('registro')">Criar Conta</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="section-login" class="form-section active">
+                <form action="{{ url_for('auth.login') }}" method="POST">
+                    <div class="form-group">
+                        <label>E-mail Corporativo</label>
+                        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required style="padding-right: 14px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <div class="password-container">
+                            <input type="password" name="senha" id="senha-login" class="form-control" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="toggleSenha('senha-login', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Checkbox e Link Esqueci a Senha alinhados -->
+                    <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="lembrar" name="lembrar" style="cursor: pointer;">
+                            <label for="lembrar" style="margin: 0; cursor: pointer; font-weight: normal; font-size: 0.82rem;">Manter conectado</label>
+                        </div>
+                        <a href="{{ url_for('auth.recuperar_senha') }}" style="font-size: 0.82rem; color: var(--verde-imperial); font-weight: 600; text-decoration: none;">Esqueci a senha</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar no Sistema</button>
+                </form>
+                <div class="back-link">
+                    <a href="/"><i class="fa-solid fa-arrow-left"></i> Voltar à Página Inicial</a>
+                </div>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="section-registro" class="form-section">
+                <form action="{{ url_for('auth.registrar') }}" method="POST">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" name="nome" class="form-control" placeholder="Seu Nome" required style="padding-right: 14px;">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail Corporativo</label>
+                        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required style="padding-right: 14px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Senha Segura</label>
+                        <div class="password-container">
+                            <input type="password" name="senha" id="senha-registro" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                            <button type="button" class="toggle-password" onclick="toggleSenha('senha-registro', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Criar Conta e Acessar</button>
+                </form>
+                <div class="back-link">
+                    <a href="/"><i class="fa-solid fa-arrow-left"></i> Voltar à Página Inicial</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function trocarAba(aba) {
+            document.getElementById('section-login').classList.remove('active');
+            document.getElementById('section-registro').classList.remove('active');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (aba === 'login') {
+                document.getElementById('section-login').classList.add('active');
+                event.target.classList.add('active');
+            } else {
+                document.getElementById('section-registro').classList.add('active');
+                event.target.classList.add('active');
+            }
+        }
+
+        function toggleSenha(idInput, botao) {
+            const input = document.getElementById(idInput);
+            const icone = botao.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icone.classList.remove('fa-eye');
+                icone.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icone.classList.remove('fa-eye-slash');
+                icone.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

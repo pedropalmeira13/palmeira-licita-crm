@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palmeira Licita CRM</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Folha de Estilos Corporativa -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    /* =====================================================================
+       LAYOUT COM MENU SUPERIOR FIXO (SOBRESCREVE A SIDEBAR DO style.css)
+       ===================================================================== */
+    body {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 100vh;
+      background-color: var(--cinza-fundo, #F4F6F8);
+    }
+
+    .main-content {
+      margin-left: 0 !important;
+      width: 100% !important;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 58px);
+    }
+
+    .content-body {
+      padding: 20px 24px 36px 24px !important;
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    /* Barra Superior Fixa */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0B2B22 0%, #10372C 100%);
+      border-bottom: 3px solid #C2A263;
+      box-shadow: 0 3px 12px rgba(10, 19, 28, 0.18);
+      width: 100%;
+    }
+
+    .topnav-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .topnav-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .topnav-brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Links e Dropdowns Centrais */
+    .topnav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topnav-item {
+      position: relative;
+    }
+
+    .topnav-link,
+    .topnav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #F8F6F0;
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topnav-link i,
+    .topnav-trigger i:first-child {
+      color: #C2A263;
+      font-size: 0.85rem;
+    }
+
+    .topnav-caret {
+      font-size: 0.65rem;
+      color: #E5CFA0;
+      opacity: 0.85;
+      transition: transform 0.18s ease;
+    }
+
+    .topnav-link:hover,
+    .topnav-trigger:hover,
+    .topnav-item.open > .topnav-trigger {
+      background: rgba(194, 162, 99, 0.16);
+      color: #fff;
+      border-color: rgba(194, 162, 99, 0.35);
+    }
+
+    .topnav-link.ativo,
+    .topnav-trigger.ativo {
+      background: rgba(194, 162, 99, 0.22);
+      color: #E5CFA0;
+      border-color: rgba(194, 162, 99, 0.55);
+    }
+
+    .topnav-item.open > .topnav-trigger .topnav-caret {
+      transform: rotate(180deg);
+    }
+
+    /* Painel Dropdown */
+    .topnav-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 248px;
+      background: #0D3026;
+      border: 1px solid rgba(194, 162, 99, 0.45);
+      border-top: 2px solid #C2A263;
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(10, 19, 28, 0.35);
+      z-index: 1100;
+    }
+
+    .topnav-dropdown.align-right {
+      left: auto;
+      right: 0;
+    }
+
+    .topnav-item.open > .topnav-dropdown {
+      display: block;
+    }
+
+    .topnav-dropdown a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: #F8F6F0;
+      text-decoration: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .topnav-dropdown a .dd-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .topnav-dropdown a i {
+      width: 16px;
+      text-align: center;
+      color: #C2A263;
+      font-size: 0.85rem;
+    }
+
+    .topnav-dropdown a:hover,
+    .topnav-dropdown a.ativo {
+      background: rgba(194, 162, 99, 0.22);
+      color: #fff;
+    }
+
+    .topnav-dropdown a.ativo {
+      font-weight: 700;
+      color: #E5CFA0;
+    }
+
+    .dd-subtext {
+      display: block;
+      font-size: 0.66rem;
+      color: #cbd5e1;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    .dd-divider {
+      border: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 5px 4px;
+    }
+
+    .dd-header-info {
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      color: #E5CFA0;
+      word-break: break-all;
+    }
+
+    .dd-danger {
+      color: #fca5a5 !important;
+    }
+    .dd-danger i {
+      color: #f87171 !important;
+    }
+    .dd-danger:hover {
+      background: rgba(239, 68, 68, 0.2) !important;
+      color: #fff !important;
+    }
+
+    /* Badges de Pendências */
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1;
+      background: #C2A263;
+      color: #0B2B22;
+    }
+    .nav-badge-alert {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* Área Direita (Drive + Usuário) */
+    .topnav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .drive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #F8F6F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(194, 162, 99, 0.4);
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .drive-pill:hover {
+      background: rgba(194, 162, 99, 0.2);
+      color: #fff;
+    }
+
+    .drive-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 5px #22c55e;
+      display: inline-block;
+    }
+
+    .drive-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #C2A263;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E5CFA0;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(194, 162, 99, 0.35);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .user-pill:hover {
+      background: rgba(194, 162, 99, 0.18);
+      color: #fff;
+    }
+
+    /* Botão Mobile / Tela Dividida */
+    .topnav-mobile-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid rgba(194, 162, 99, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E5CFA0;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Mensagens Flash */
+    .flash-messages {
+      margin-bottom: 14px;
+    }
+    .flash-messages .alert {
+      padding: 11px 16px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .flash-messages .alert-success {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .flash-messages .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+    .flash-messages .alert-warning {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .flash-messages .alert-info {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #7dd3fc;
+    }
+
+    /* Responsividade para telas menores / janelas divididas */
+    @media (max-width: 1024px) {
+      .topnav-mobile-btn {
+        display: inline-flex;
+      }
+      .topnav-menu {
+        display: none;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: #0B2B22;
+        border-bottom: 3px solid #C2A263;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 14px 14px;
+        gap: 4px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        max-height: calc(100vh - 58px);
+        overflow-y: auto;
+      }
+      .topnav-menu.mobile-open {
+        display: flex;
+      }
+      .topnav-link,
+      .topnav-trigger {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .topnav-dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid #C2A263;
+        border-radius: 0 6px 6px 0;
+        margin: 4px 0 4px 12px;
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .drive-label-text,
+      .user-label-text {
+        display: none;
+      }
+      .content-body {
+        padding: 14px 12px 28px 12px !important;
+      }
+    }
+
+    @media print {
+      .topnav, .flash-messages { display: none !important; }
+      .content-body { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  {% set path = request.path or '' %}
+  {% set ativo_comercial = path.startswith('/kanban') or path.startswith('/clientes') or path.startswith('/agenda') %}
+  {% set ativo_prospeccao = path.startswith('/prospeccao') %}
+  {% set ativo_inteligencia = path.startswith('/monitoramento') or path.startswith('/radar') or path.startswith('/mercado') %}
+  {% set ativo_ferramentas = path.startswith('/calculadora') or path.startswith('/pops') %}
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <!-- ESQUERDA: LOGO + BOTÃO MOBILE -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="topnav-mobile-btn" id="btnMobileNav" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="{{ url_for('dashboard.dashboard') }}" class="topnav-brand" title="Visão Geral — Palmeira Licita CRM">
+          <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita">
+        </a>
+      </div>
+
+      <!-- CENTRO: 5 BLOCOS DE NAVEGAÇÃO -->
+      <ul class="topnav-menu" id="topnavMenu">
+        <!-- 1. Visão Geral -->
+        <li class="topnav-item">
+          <a href="{{ url_for('dashboard.dashboard') }}"
+             class="topnav-link {{ 'ativo' if path == '/dashboard' or path == '/' else '' }}">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Visão Geral</span>
+          </a>
+        </li>
+
+        <!-- 2. Comercial -->
+        <li class="topnav-item has-dropdown">
+          <button type="button" class="topnav-trigger {{ 'ativo' if ativo_comercial else '' }}">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <i class="fa-solid fa-briefcase"></i> Comercial
+            </span>
+            <i class="fa-solid fa-chevron-down topnav-caret"></i>
+          </button>
+          <div class="topnav-dropdown">
+            <a href="{{ url_for('kanban.kanban') }}" class="{{ 'ativo' if path.startswith('/kanban') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-columns"></i> Esteira de Processos</span>
+            </a>
+            <a href="{{ url_for('clientes.listar_clientes') }}" class="{{ 'ativo' if path.startswith('/clientes') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-users"></i> Clientes</span>
+            </a>
+            <a href="{{ url_for('agenda.listar_agenda') }}" class="{{ 'ativo' if path.startswith('/agenda') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-calendar-days"></i> Agenda &amp; Prazos</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- 3. Prospecção -->
+        <li class="topnav-item has-dropdown">
+          <button type="button" class="topnav-trigger {{ 'ativo' if ativo_prospeccao else '' }}">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <i class="fa-solid fa-crosshairs"></i> Prospecção
+              {% if prospeccao_email_nao_lidas and prospeccao_email_nao_lidas > 0 %}
+                <span class="nav-badge nav-badge-alert">{{ prospeccao_email_nao_lidas }}</span>
+              {% endif %}
+            </span>
+            <i class="fa-solid fa-chevron-down topnav-caret"></i>
+          </button>
+          <div class="topnav-dropdown">
+            <a href="/prospeccao-es" class="{{ 'ativo' if path.startswith('/prospeccao-es') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-map-location-dot"></i> Empresas ES (15d)</span>
+            </a>
+            <a href="/prospeccao-email" class="{{ 'ativo' if path.startswith('/prospeccao-email') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-paper-plane"></i> Prospecção E-mail</span>
+              {% if prospeccao_email_nao_lidas and prospeccao_email_nao_lidas > 0 %}
+                <span class="nav-badge nav-badge-alert">{{ prospeccao_email_nao_lidas }}</span>
+              {% endif %}
+            </a>
+            <a href="/prospeccao" class="{{ 'ativo' if path == '/prospeccao' else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-filter-circle-dollar"></i> Prospecção (CNPJ)</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- 4. Inteligência -->
+        <li class="topnav-item has-dropdown">
+          <button type="button" class="topnav-trigger {{ 'ativo' if ativo_inteligencia else '' }}">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <i class="fa-solid fa-satellite-dish"></i> Inteligência
+              {% if monitoramento_nao_lidas and monitoramento_nao_lidas > 0 %}
+                <span class="nav-badge">{{ monitoramento_nao_lidas }}</span>
+              {% endif %}
+            </span>
+            <i class="fa-solid fa-chevron-down topnav-caret"></i>
+          </button>
+          <div class="topnav-dropdown">
+            <a href="/monitoramento" class="{{ 'ativo' if path.startswith('/monitoramento') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-tower-observation"></i> Monitoramento</span>
+              {% if monitoramento_nao_lidas and monitoramento_nao_lidas > 0 %}
+                <span class="nav-badge">{{ monitoramento_nao_lidas }}</span>
+              {% endif %}
+            </a>
+            <a href="{{ url_for('radar.radar_por_cnpj') }}" class="{{ 'ativo' if path.startswith('/radar') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-satellite-dish"></i> Radar de Oportunidades</span>
+            </a>
+            <a href="/mercado" class="{{ 'ativo' if path.startswith('/mercado') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-chart-line"></i> Mercado Público</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- 5. Ferramentas -->
+        <li class="topnav-item has-dropdown">
+          <button type="button" class="topnav-trigger {{ 'ativo' if ativo_ferramentas else '' }}">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <i class="fa-solid fa-toolbox"></i> Ferramentas
+            </span>
+            <i class="fa-solid fa-chevron-down topnav-caret"></i>
+          </button>
+          <div class="topnav-dropdown">
+            <a href="/calculadora" class="{{ 'ativo' if path.startswith('/calculadora') else '' }}">
+              <span class="dd-left"><i class="fa-solid fa-calculator"></i> Calculadora BDI</span>
+            </a>
+            <a href="{{ url_for('pops.central_pops') }}" class="{{ 'ativo' if path.startswith('/pops') else '' }}">
+              <span class="dd-left">
+                <i class="fa-solid fa-book-open"></i>
+                <span>
+                  Central de POPs
+                  <span class="dd-subtext">Procedimento Operacional Padrão</span>
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- DIREITA: GOOGLE DRIVE + MENU DO USUÁRIO -->
+      <div class="topnav-right">
+        {% if not drive_conectado or conta_email == 'Não conectado' or not conta_email %}
+          <a href="{{ url_for('auth_conectar') }}" class="drive-pill" title="Conectar Google Drive">
+            <i class="fa-brands fa-google-drive" style="color:#C2A263;"></i>
+            <span class="drive-label-text">Conectar Drive</span>
+          </a>
+        {% else %}
+          <div class="topnav-item has-dropdown">
+            <button type="button" class="drive-pill" title="Google Drive conectado: {{ conta_email }}">
+              {% if conta_foto %}
+                <img src="{{ conta_foto }}" alt="Drive" class="drive-avatar" onerror="this.style.display='none';">
+              {% else %}
+                <i class="fa-brands fa-google-drive" style="color:#C2A263;"></i>
+              {% endif %}
+              <span class="drive-dot"></span>
+              <span class="drive-label-text">Drive</span>
+              <i class="fa-solid fa-chevron-down topnav-caret"></i>
+            </button>
+            <div class="topnav-dropdown align-right">
+              <div class="dd-header-info">
+                <strong>Drive Conectado</strong><br>
+                {{ conta_email }}
+              </div>
+              <hr class="dd-divider">
+              <a href="{{ url_for('auth_conectar') }}">
+                <span class="dd-left"><i class="fa-solid fa-right-left"></i> Trocar Conta</span>
+              </a>
+              <a href="{{ url_for('auth_desconectar') }}" class="dd-danger"
+                 onclick="return confirm('Tem certeza absoluta que deseja desconectar o Google Drive? As automações de pastas serão pausadas.');">
+                <span class="dd-left"><i class="fa-solid fa-power-off"></i> Desconectar Drive</span>
+              </a>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="topnav-item has-dropdown">
+          <button type="button" class="user-pill" title="{{ usuario_nome or 'Consultor' }}">
+            <i class="fa-solid fa-user-shield" style="color:#C2A263;"></i>
+            <span class="user-label-text">{{ (usuario_nome or 'Consultor').split()[0] }}</span>
+            <i class="fa-solid fa-chevron-down topnav-caret"></i>
+          </button>
+          <div class="topnav-dropdown align-right">
+            <div class="dd-header-info">
+              <strong>{{ usuario_nome or 'Consultor Licitações' }}</strong><br>
+              {{ usuario_logado or '' }}
+            </div>
+            <hr class="dd-divider">
+            <a href="{{ url_for('perfil') }}">
+              <span class="dd-left"><i class="fa-solid fa-user-gear"></i> Meu Perfil</span>
+            </a>
+            <a href="{{ url_for('logout') }}" class="dd-danger"
+               onclick="return confirm('Deseja realmente sair do sistema?');">
+              <span class="dd-left"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair do CRM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL (100% DA LARGURA) -->
+  <div class="main-content">
+    <div class="content-body">
+      <!-- Mensagens Flash -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            {% set cls = 'success' if category == 'success' else ('warning' if category == 'warning' else ('info' if category == 'info' else 'error')) %}
+            <div class="alert alert-{{ cls }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      <!-- Bloco de Injeção de Conteúdo das Páginas Filhos -->
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Scripts Globais -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  <script>
+    (function () {
+      var dropdownItems = document.querySelectorAll('.topnav-item.has-dropdown');
+      var mobileBtn = document.getElementById('btnMobileNav');
+      var menu = document.getElementById('topnavMenu');
+
+      function fecharTodos(exceto) {
+        dropdownItems.forEach(function (item) {
+          if (item !== exceto) item.classList.remove('open');
+        });
+      }
+
+      dropdownItems.forEach(function (item) {
+        var trigger = item.querySelector('button');
+        if (!trigger) return;
+        trigger.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var aberto = item.classList.contains('open');
+          fecharTodos(item);
+          item.classList.toggle('open', !aberto);
+        });
+      });
+
+      if (mobileBtn && menu) {
+        mobileBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          menu.classList.toggle('mobile-open');
+        });
+      }
+
+      document.addEventListener('click', function () {
+        fecharTodos(null);
+        if (menu) menu.classList.remove('mobile-open');
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          fecharTodos(null);
+          if (menu) menu.classList.remove('mobile-open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operacional - Fase 05 | Palmeira Licita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial': '#0B2B22',
+                        'bronze': '#C2A263',
+                        'night': '#0A131C',
+                        'ivory': '#F8F6F0',
+                        'alert-red': '#f87171',
+                        'alert-red-bg': '#fee2e2',
+                        'opp-green': '#4ade80',
+                        'opp-green-bg': '#dcfce7',
+                        'monitor-blue': '#60a5fa',
+                        'monitor-blue-bg': '#dbeafe',
+                        'prov-yellow': '#facc15',
+                        'prov-yellow-bg': '#fef08a'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles to augment Tailwind */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: #0A131C;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+            .shadow-lg { box-shadow: none !important; }
+            .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+        }
+
+        .checklist-item input[type="checkbox"] {
+            accent-color: #C2A263;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2A263; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B2B22; }
+
+        .table-custom th {
+            background-color: #0B2B22;
+            color: #C2A263;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .table-custom tr:nth-child(even) { background-color: #F8F6F0; }
+    </style>
+</head>
+<body class="antialiased">
+
+<nav class="fixed left-0 top-0 h-full w-72 bg-imperial text-ivory p-6 overflow-y-auto hidden lg:block border-r-4 border-bronze z-20">
+    <div class="mb-8 text-center">
+        <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-16 mx-auto mb-4">
+        <h2 class="font-cinzel text-ivory font-semibold text-sm tracking-wider">MANUAL OPERACIONAL</h2>
+        <p class="text-xs text-bronze mt-1">FASE 05 - HABILITAÇÃO</p>
+    </div>
+    
+    <ul class="space-y-1 text-xs font-medium">
+        <li><a href="#cap1" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">1. Objetivo da Fase 05</a></li>
+        <li><a href="#cap2" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">2. Princípio Central</a></li>
+        <li><a href="#cap3" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">3. Abertura da Fase 05</a></li>
+        <li><a href="#cap4" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">4. Gestão de Prazos Curtos e Fatais</a></li>
+        <li><a href="#cap5" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">5. Mapa de Habilitação</a></li>
+        <li><a href="#cap6" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">6. Habilitação Jurídica</a></li>
+        <li><a href="#cap7" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">7. Representação e Poderes</a></li>
+        <li><a href="#cap8" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">8. Regularidade Fiscal</a></li>
+        <li><a href="#cap9" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">9. Regularidade Trabalhista e Social</a></li>
+        <li><a href="#cap10" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">10. Qualificação Técnica</a></li>
+        <li><a href="#cap11" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">11. Atestado de Capacidade Técnica</a></li>
+        <li><a href="#cap12" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">12. Empresa x Profissional</a></li>
+        <li><a href="#cap13" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">13. Certificações e Registros</a></li>
+        <li><a href="#cap14" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">14. Qualificação Econômico-Financeira</a></li>
+        <li><a href="#cap15" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">15. Análise do Balanço</a></li>
+        <li><a href="#cap16" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">16. Declarações</a></li>
+        <li><a href="#cap17" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">17. MEI / ME / EPP</a></li>
+        <li><a href="#cap18" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">18. SICAF e Cadastros Públicos</a></li>
+        <li><a href="#cap19" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">19. Documento Vencido</a></li>
+        <li><a href="#cap20" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">20. Documento Ausente</a></li>
+        <li><a href="#cap21" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">21. Diligência e Saneamento</a></li>
+        <li><a href="#cap22" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">22. Autenticidade Documental</a></li>
+        <li><a href="#cap23" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">23. Conferência de Consistência</a></li>
+        <li><a href="#cap24" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">24. Padronização do Dossiê</a></li>
+        <li><a href="#cap25" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">25. Dupla Conferência</a></li>
+        <li><a href="#cap26" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">26. Envio da Documentação</a></li>
+        <li><a href="#cap27" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">27. Falhas de Sistema</a></li>
+        <li><a href="#cap28" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">28. Gestão de Risco</a></li>
+        <li><a href="#cap29" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">29. Documento Crítico</a></li>
+        <li><a href="#cap30" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">30. Plano de Contingência</a></li>
+        <li><a href="#cap31" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">31. Acionar o Jurídico</a></li>
+        <li><a href="#cap32" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">32. Preparação Recursal</a></li>
+        <li><a href="#cap33" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">33. Matriz GO / NO-GO</a></li>
+        <li><a href="#cap34" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">34. Registro no CRM</a></li>
+        <li><a href="#cap35" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">35. Dossiê de Habilitação</a></li>
+        <li><a href="#cap36" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">36. O Que Não Fazer</a></li>
+        <li><a href="#cap37" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">37. Checklists Fase 05</a></li>
+        <li><a href="#cap40" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">40. Diferenças de Regimes</a></li>
+        <li><a href="#cap41" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">41. Fundamentação Legal</a></li>
+        <li><a href="#cap44" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">44. Exemplos Práticos</a></li>
+        <li><a href="#cap46" class="block py-1.5 px-3 rounded bg-bronze text-imperial font-bold mt-2">46. Resultado Esperado</a></li>
+    </ul>
+</nav>
+
+<div class="lg:ml-72 p-4 md:p-8 max-w-6xl mx-auto">
+    
+    <header class="bg-ivory rounded-xl shadow-lg p-10 mb-12 border-t-8 border-bronze relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 opacity-5">
+            <i class="fa-solid fa-folder-open text-9xl"></i>
+        </div>
+        
+        <div class="flex justify-between items-start mb-16 relative z-10">
+            <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Logo" class="h-12">
+            <span class="bg-imperial text-bronze px-4 py-1 rounded-full text-xs font-bold tracking-widest font-cinzel">USO INTERNO</span>
+        </div>
+        
+        <h3 class="text-imperial font-bold tracking-widest mb-2 text-sm">PROCEDIMENTO OPERACIONAL PADRÃO</h3>
+        <h1 class="font-cinzel text-5xl md:text-6xl text-bronze font-bold leading-tight mb-6">
+            INTELIGÊNCIA EM LICITAÇÕES
+        </h1>
+        <h2 class="text-3xl text-imperial font-bold mb-8">FASE 05 — HABILITAÇÃO</h2>
+        
+        <div class="bg-imperial text-ivory p-6 rounded-lg border-l-4 border-bronze mb-8">
+            <h4 class="font-bold text-bronze font-cinzel mb-2 text-lg">PRINCÍPIO CENTRAL DA FASE 05</h4>
+            <p class="text-sm">A habilitação não é uma etapa para improvisar. É uma execução documental cirúrgica e pré-preparada. Não perca uma licitação que você já ganhou no preço por falha documental.</p>
+            
+            <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold text-imperial">
+                <span class="bg-bronze px-2 py-1 rounded">JULGAMENTO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CLASSIFICAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONVOCAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">MAPEAMENTO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONFERÊNCIA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">ENVIO DOS DOSSIÊS</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-opp-green px-2 py-1 rounded">HABILITADO</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white rounded-xl shadow-sm p-8 mb-12 border border-gray-200">
+        <h3 class="font-cinzel text-xl text-imperial font-bold mb-4 border-b pb-2">Legenda de Sinais Operacionais</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div class="bg-alert-red-bg p-3 rounded border border-alert-red flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-triangle-exclamation text-alert-red text-xl mb-1"></i>
+                <span class="font-bold text-red-900">ATENÇÃO</span>
+            </div>
+            <div class="bg-opp-green-bg p-3 rounded border border-opp-green flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-lightbulb text-green-600 text-xl mb-1"></i>
+                <span class="font-bold text-green-900">OPORTUNIDADE</span>
+            </div>
+            <div class="bg-monitor-blue-bg p-3 rounded border border-monitor-blue flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-magnifying-glass text-blue-600 text-xl mb-1"></i>
+                <span class="font-bold text-blue-900">MONITORAR</span>
+            </div>
+            <div class="bg-prov-yellow-bg p-3 rounded border border-prov-yellow flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-check-double text-yellow-700 text-xl mb-1"></i>
+                <span class="font-bold text-yellow-900">PROVIDÊNCIA</span>
+            </div>
+            <div class="bg-gray-100 p-3 rounded border border-gray-400 flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-scale-balanced text-gray-700 text-xl mb-1"></i>
+                <span class="font-bold text-gray-900">ESCALAR JURÍDICO</span>
+            </div>
+            <div class="bg-imperial p-3 rounded border border-bronze flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-calendar-xmark text-bronze text-xl mb-1"></i>
+                <span class="font-bold text-ivory">PRAZO FATAL</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap1" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-t-4 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">1</span>
+            Objetivo da Fase 05: A Habilitação na Prática
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">Conforme o regime jurídico e o procedimento adotado, a habilitação ocorre após o julgamento e a classificação (ou no momento previsto no edital) e envolve a verificação dos requisitos de habilitação jurídica, regularidade fiscal e trabalhista, qualificação técnica e qualificação econômico-financeira.</p>
+        <div class="bg-white p-4 rounded border border-gray-300 text-xs font-mono text-imperial font-bold mb-4 text-center">
+            JULGAMENTO &rarr; CLASSIFICAÇÃO &rarr; CONVOCAÇÃO &rarr; HABILITAÇÃO &rarr; EVENTUAL RECURSO &rarr; ADJUDICAÇÃO/HOMOLOGAÇÃO
+        </div>
+        <p class="text-xs text-gray-600">A sequência concreta pode variar conforme regime jurídico, modalidade, edital, regulamento, sistema e procedimento adotado. Não trate o fluxo como universal sem verificar a regra específica do certame.</p>
+    </section>
+
+    <section id="cap2" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">
+            2. Princípio Central: Não perca a licitação que você já ganhou por erro documental
+        </h2>
+        <p class="text-sm text-gray-300 mb-4">A habilitação não deve começar quando a empresa é convocada. A preparação documental deve começar antes. Trabalhe sempre com o método:</p>
+        <div class="bg-white text-imperial p-4 rounded text-xs grid grid-cols-2 md:grid-cols-4 gap-2 font-bold text-center">
+            <div class="bg-ivory p-2 rounded">MAPEAR</div>
+            <div class="bg-ivory p-2 rounded">VALIDAR</div>
+            <div class="bg-ivory p-2 rounded">ATUALIZAR</div>
+            <div class="bg-opp-green text-imperial p-2 rounded">COMPROVAR & ENVIAR</div>
+        </div>
+    </section>
+
+    <section id="cap3" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3</span>
+            Abertura da Fase 05: Procedimento Imediato
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-list-check text-bronze mr-2"></i> O que você deve fazer ao ser convocado:</h4>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-gray-700">
+                    <li>Identificar imediatamente a convocação no sistema.</li>
+                    <li>Registrar data e horário de recebimento.</li>
+                    <li>Identificar o prazo exato concedido.</li>
+                    <li>Verificar exatamente quais documentos foram solicitados.</li>
+                    <li>Conferir o edital e designar o responsável.</li>
+                </ul>
+            </div>
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow checklist-item text-xs text-yellow-900">
+                <h4 class="font-bold mb-2"><i class="fa-solid fa-square-check mr-2"></i> Checklist de Abertura</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Convocação identificada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Horário e prazo registrados</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Responsável definido</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Edital revisado e plano criado</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap4" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-skull-crossbones"></i></span>
+            4. Gestão de Risco — Prazos Curtos e Fatais
+        </h2>
+        <p class="text-sm text-red-800 mb-4">A perda de prazo de habilitação anula a vitória no julgamento. Monitore riscos como convocação não percebida, certidões vencidas, falhas de sistema ou arquivos corrompidos. Aplique inegociavelmente a regra institucional:</p>
+        <div class="bg-white text-imperial p-4 rounded text-xs font-bold text-center border border-alert-red">
+            PRAZO + RESPONSÁVEL + COMPROVANTE
+        </div>
+    </section>
+
+    <section id="cap5" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">5</span>
+            Mapa Geral de Habilitação
+        </h2>
+        <div class="overflow-x-auto rounded border border-gray-300 text-xs">
+            <table class="w-full text-left table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-2">Categoria</th>
+                        <th class="p-2">Documento de Referência</th>
+                        <th class="p-2">Validade Controlada</th>
+                        <th class="p-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white text-gray-800">
+                    <tr class="border-b"><td class="p-2 font-bold">1. Habilitação Jurídica</td><td class="p-2">Contrato Social / Estatuto / Atas / Procuração</td><td class="p-2">Permanente / Atualizado</td><td class="p-2 text-opp-green font-bold">Pronto</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">2. Regularidade Fiscal</td><td class="p-2">Receita Federal, INSS, FGTS, CNDT, Estado, Município</td><td class="p-2">Variável (Conforme emissão)</td><td class="p-2 text-prov-yellow font-bold">Monitorar</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">3. Qualificação Técnica</td><td class="p-2">Atestados de Capacidade Técnica + Registros</td><td class="p-2">Conforme Edital</td><td class="p-2 text-opp-green font-bold">Pronto</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">4. Econômico-Financeira</td><td class="p-2">Balanço Patrimonial + Índices (SG, LC, ILG)</td><td class="p-2">Exercício Fechado</td><td class="p-2 text-opp-green font-bold">Pronto</td></tr>
+                    <tr><td class="p-2 font-bold">5. Declarações</td><td class="p-2">Modelos de Declaração exigidos no Edital</td><td class="p-2">Data da Proposta/Sessão</td><td class="p-2 text-prov-yellow font-bold">Conferir</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="cap6" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">6</span>
+            Habilitação Jurídica e Representação (Caps 6 e 7)
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">Verifique ato constitutivo, estatuto, contrato social consolidado, alterações e comprovante de representação por procuração com poderes específicos. Certifique-se de que o objeto social é plenamente compatível com o objeto da licitação.</p>
+        <div class="bg-alert-red-bg text-red-900 p-4 rounded text-xs font-bold">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i> Não basta possuir a senha do sistema. O representante legal ou procurador precisa estar formalmente autorizado e com instrumento válido na data da sessão.
+        </div>
+    </section>
+
+    <section id="cap8" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">8</span>
+            Regularidade Fiscal, Trabalhista e Social (Caps 8 e 9)
+        </h2>
+        <p class="text-sm mb-4">Mantenha painel de controle ativo para CND Federal, FGTS (CRF), CNDT (Trabalhista), Certidões Estaduais e Municipais. Confira validade e autenticidade antes do protocolo.</p>
+    </section>
+
+    <section id="cap10" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">10</span>
+            Qualificação Técnica e Atestados (Caps 10, 11, 12 e 13)
+        </h2>
+        <p class="text-sm mb-4">Audite detalhadamente os atestados de capacidade técnico-operacional e técnico-profissional exigidos. Não confunda experiência da empresa com experiência do profissional indicado. Valide quantitativos, características do objeto e registros em conselhos profissionais (CREA, CAU, CRA, etc.).</p>
+        <div class="bg-white p-4 rounded border text-xs font-medium text-imperial">
+            <i class="fa-solid fa-lightbulb text-bronze mr-1"></i> Passo a passo do Atestado: Ler exigência &rarr; Comparar atestado &rarr; Conferir contratante, objeto, prazos e quantitativos &rarr; Identificar lacunas &rarr; Acionar equipe técnica se necessário.
+        </div>
+    </section>
+
+    <section id="cap14" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">14</span>
+            Qualificação Econômico-Financeira e Balanço (Caps 14, 15, 16, 17 e 18)
+        </h2>
+        <p class="text-sm mb-4">Analise o Balanço Patrimonial e Demonstrações Contábeis exigidas, conferindo a correta aplicação dos índices contábeis (SG, LC, ILG) conforme regras do edital. Revise declarações obrigatórias e utilize cadastros públicos (SICAF) como apoio, sabendo que certidões e balanços locais exigidos no edital devem ser rigorosamente anexados quando não supridos pelo sistema.</p>
+    </section>
+
+    <section id="cap19" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">19</span>
+            Tratamento de Documentos Vencidos, Ausentes e Saneamento (Caps 19, 20, 21, 22, 23, 24 e 25)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-4 rounded border"><strong>DOCUMENTO VENCIDO:</strong> Identifique imediatamente, busque emissão atualizada ou valide se há prerrogativa de regularização (ex: LC 123).</div>
+            <div class="bg-white p-4 rounded border"><strong>DOCUMENTO AUSENTE:</strong> Verifique se é essencial pelo edital e se há previsão legal de diligência/saneamento sem ferir a isonomia.</div>
+            <div class="bg-white p-4 rounded border"><strong>DUPLA CONFERÊNCIA:</strong> Nenhum dossiê de habilitação é enviado sem revisão cruzada por dois colaboradores.</div>
+        </div>
+    </section>
+
+    <section id="cap26" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">26</span>
+            Envio, Sistema, Riscos e Eventual Recurso (Caps 26 a 32)
+        </h2>
+        <p class="text-sm mb-4">Prossiga com o upload dentro do prazo estipulado, salve os recibos de envio e mantenha monitoramento rígido contra falhas de sistema ou quedas de internet. Documente absolutamente tudo para embasar eventual defesa ou recurso.</p>
+    </section>
+
+    <section id="cap33" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-2 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6">33 a 35. GO / NO-GO, CRM e Dossiê de Habilitação</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-center mb-6">
+            <div class="bg-opp-green text-imperial p-4 rounded font-bold">GO: Documentação 100% íntegra e sem pendências.</div>
+            <div class="bg-prov-yellow text-imperial p-4 rounded font-bold">GO CONDICIONADO: Pendência controlável com prazo hábil.</div>
+            <div class="bg-alert-red text-white p-4 rounded font-bold">NO-GO: Falha insanável em documento crítico.</div>
+        </div>
+        <p class="text-xs text-gray-300 text-center">Atualize imediatamente o CRM e estruture o Dossiê de Habilitação contendo todos os comprovantes de envio e recibos oficiais.</p>
+    </section>
+
+    <section id="cap36" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            36. O Que Não Fazer na Habilitação
+        </h2>
+        <ul class="space-y-2 text-sm text-red-900">
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não deixe a documentação para preparar após a convocação.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não envie documento vencido ou ilegível.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não assine declarações sem ler o seu conteúdo integral.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não perca os comprovantes de envio e recibos oficiais do sistema.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não espere o último minuto para realizar o protocolo.</li>
+        </ul>
+    </section>
+
+    <section id="cap37" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center">
+            37 a 39. Checklists Completos — Fase 05 (Pré, Pós-Convocação e Pós-Envio)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs checklist-item">
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">PRÉ-CONVOCAÇÃO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Pasta atualizada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Certidões monitoradas</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Atestados organizados</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">PÓS-CONVOCAÇÃO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Prazo registrado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Documentos mapeados</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Dupla conferência feita</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">PÓS-ENVIO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Comprovante salvo</label>
+                <label class="flex items-center py-1"><input type="checkbox"> CRM atualizado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Próxima etapa pronta</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap46" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 text-center">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">46 a 50. Resultado Esperado & Encerramento da Fase</h2>
+        <p class="text-sm mb-6 text-gray-300">Habilitação não é uma etapa para improvisar. É uma etapa para executar um processo documental previamente preparado. Uma licitação pode ser perdida não porque a empresa tinha a pior proposta, mas porque não conseguiu provar documentalmente que estava apta a contratar.</p>
+        <div class="bg-bronze text-imperial font-cinzel text-2xl font-bold py-3 px-6 rounded inline-block shadow">
+            FASE 05 — HABILITAÇÃO CONCLUÍDA
+        </div>
+        <p class="text-xs text-gray-400 mt-4">Deseja prosseguir para a FASE 06 — RECURSOS?</p>
+    </section>
+
+    <!-- Footer Sign-off -->
+    <footer class="text-center py-12 mt-4 border-t border-gray-300">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Icon" class="h-16 mx-auto mb-6 opacity-75">
+        <p class="text-imperial font-bold text-2xl font-cinzel">Material Confidencial para uso Interno</p>
+        <p class="text-gray-500 mt-2 font-medium">Atenção, sua divulgação fere o contrato de sigilo que você assinou com a  empresa.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

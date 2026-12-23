@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .perfil-header {
+        margin-bottom: 24px;
+    }
+    .perfil-header h2 {
+        font-family: 'Cinzel', serif;
+        color: #0B2B22;
+        border-bottom: 2px solid #C2A263;
+        padding-bottom: 10px;
+        display: inline-block;
+        font-size: 1.5rem;
+    }
+    .perfil-header p {
+        color: #52606D;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+    .perfil-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .perfil-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .perfil-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        border: 1px solid #E2E8F0;
+    }
+    .perfil-card h3 {
+        color: #0B2B22;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .perfil-card h3 i {
+        color: #C2A263;
+    }
+
+    .info-group {
+        margin-bottom: 16px;
+    }
+    .info-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #52606D;
+        margin-bottom: 6px;
+    }
+    .info-value {
+        padding: 12px 14px;
+        background: #f8fafc;
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        color: #0A131C;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .form-control-perfil {
+        width: 100%;
+        padding: 12px 40px 12px 14px; /* Espaço à direita para o ícone do olho */
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s;
+        font-family: inherit;
+    }
+    .form-control-perfil:focus {
+        border-color: #0B2B22;
+    }
+
+    /* Estilos para o contentor do input de senha com botão de ver/ocultar */
+    .password-container {
+        position: relative;
+    }
+    .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #52606D;
+        font-size: 0.95rem;
+        padding: 0;
+    }
+    .toggle-password:hover {
+        color: #0B2B22;
+    }
+
+    .btn-atualizar {
+        background: #0B2B22;
+        color: #fff;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 4px 10px rgba(11, 43, 34, 0.15);
+        margin-top: 8px;
+    }
+    .btn-atualizar:hover {
+        background: #123d30;
+    }
+
+    .alerta-info {
+        margin-top: 24px;
+        padding: 16px;
+        background: rgba(194, 162, 99, 0.1);
+        border-left: 3px solid #C2A263;
+        border-radius: 4px;
+    }
+    .alerta-info p {
+        font-size: 0.82rem;
+        color: #0B2B22;
+        margin: 0;
+        line-height: 1.4;
+    }
+    
+    .status-drive {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+    .status-drive.conectado {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+    .status-drive.desconectado {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+</style>
+
+<div class="perfil-header">
+    <h2>Meu Perfil</h2>
+    <p>Gerencie suas informações pessoais e credenciais de acesso ao CRM.</p>
+</div>
+
+<div class="perfil-grid">
+    
+    <!-- Card de Informações Cadastrais e Status Google -->
+    <div class="perfil-card">
+        <h3><i class="fa-solid fa-address-card"></i> Dados da Conta</h3>
+        
+        <div class="info-group">
+            <label>Nome Completo</label>
+            <div class="info-value"><i class="fa-regular fa-user" style="color: #C2A263; margin-right: 8px;"></i> {{ user.nome }}</div>
+        </div>
+        
+        <div class="info-group">
+            <label>E-mail de Acesso (Login)</label>
+            <div class="info-value"><i class="fa-regular fa-envelope" style="color: #C2A263; margin-right: 8px;"></i> {{ user.email }}</div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #E2E8F0; margin: 24px 0;">
+
+        <h3><i class="fa-brands fa-google-drive"></i> Integração com Google</h3>
+        <div class="info-group" style="margin-bottom: 0;">
+            <label>Status do Armazenamento (Drive)</label>
+            {% if drive_conectado %}
+                <div class="status-drive conectado">
+                    <i class="fa-solid fa-circle-check"></i> Conectado como {{ conta_email }}
+                </div>
+            {% else %}
+                <div class="status-drive desconectado">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Não Conectado
+                </div>
+                <a href="{{ url_for('auth_conectar') }}" style="display: block; margin-top: 12px; font-size: 0.85rem; color: #0B2B22; font-weight: 600;">
+                    <i class="fa-solid fa-link" style="color: #C2A263;"></i> Vincular conta agora
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="alerta-info">
+            <p><i class="fa-solid fa-circle-info" style="color: #C2A263;"></i> Para alterar o seu e-mail principal ou o nome cadastrado na plataforma, é necessário abrir um chamado com o administrador do sistema.</p>
+        </div>
+    </div>
+
+    <!-- Card de Alteração de Senha -->
+    <div class="perfil-card">
+        <h3><i class="fa-solid fa-shield-halved"></i> Segurança e Senha</h3>
+        
+        <form action="{{ url_for('perfil') }}" method="POST" onsubmit="return validarSenhas()">
+            <div class="info-group">
+                <label>Senha Atual</label>
+                <div class="password-container">
+                    <input type="password" name="senha_atual" id="senha_atual" class="form-control-perfil" required placeholder="Digite sua senha atual para autorizar">
+                    <button type="button" class="toggle-password" onclick="togglePassword('senha_atual', 'icone_atual')">
+                        <i id="icone_atual" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <label>Nova Senha</label>
+                <div class="password-container">
+                    <input type="password" name="nova_senha" id="nova_senha" class="form-control-perfil" required minlength="6" placeholder="Mínimo de 6 caracteres">
+                    <button type="button" class="toggle-password" onclick="togglePassword('nova_senha', 'icone_nova')">
+                        <i id="icone_nova" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <label>Confirme a Nova Senha</label>
+                <div class="password-container">
+                    <input type="password" id="confirma_senha" class="form-control-perfil" required minlength="6" placeholder="Repita a nova senha">
+                    <button type="button" class="toggle-password" onclick="togglePassword('confirma_senha', 'icone_confirma')">
+                        <i id="icone_confirma" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <small id="erro-senha" style="color: #e74c3c; font-size: 0.78rem; display: none; margin-top: 6px; font-weight: 500;">
+                    <i class="fa-solid fa-circle-xmark"></i> As senhas não coincidem.
+                </small>
+            </div>
+
+            <button type="submit" class="btn-atualizar">
+                <i class="fa-solid fa-key" style="margin-right: 6px; color: #C2A263;"></i> Atualizar Senha Segura
+            </button>
+        </form>
+    </div>
+    
+</div>
+
+<!-- Script de Validação Visual de Senha e Alternância de Visibilidade -->
+<script>
+    function togglePassword(idInput, idIcone) {
+        var input = document.getElementById(idInput);
+        var icone = document.getElementById(idIcone);
+        
+        if (input.type === "password") {
+            input.type = "text";
+            icone.classList.remove("fa-eye");
+            icone.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icone.classList.remove("fa-eye-slash");
+            icone.classList.add("fa-eye");
+        }
+    }
+
+    function validarSenhas() {
+        var nova = document.getElementById('nova_senha').value;
+        var conf = document.getElementById('confirma_senha').value;
+        var erro = document.getElementById('erro-senha');
+        
+        if (nova !== conf) {
+            erro.style.display = 'block';
+            document.getElementById('confirma_senha').style.borderColor = '#e74c3c';
+            return false; // Impede o envio do formulário
+        }
+        
+        erro.style.display = 'none';
+        document.getElementById('confirma_senha').style.borderColor = '#E2E8F0';
+        return true; // Permite o envio
+    }
+</script>
+
+{% endblock %}

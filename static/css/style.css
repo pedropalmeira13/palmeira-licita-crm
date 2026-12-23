@@ -1,0 +1,296 @@
+/* Paleta de Cores Institucional - Palmeira Licita */
+:root {
+    --verde-imperial: #0B2B22;
+    --bronze-ouro: #C2A263;
+    --azul-noite: #0A131C;
+    --ivory: #F8F6F0;
+    --cinza-fundo: #F4F6F8;
+    --cinza-texto: #4B5563;
+    --borda-cinza: #E5E7EB;
+    --branco: #FFFFFF;
+    
+    /* Cores de Alerta e Status */
+    --sucesso: #10B981;
+    --atencao: #F59E0B;
+    --perigo: #EF4444;
+    --info: #3B82F6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--cinza-fundo);
+    color: var(--azul-noite);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Layout Geral & Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--verde-imperial);
+    color: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    border-right: 4px solid var(--bronze-ouro);
+    z-index: 100;
+}
+
+.sidebar-brand {
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(194, 162, 99, 0.2);
+}
+
+.sidebar-brand h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--bronze-ouro);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand p {
+    font-size: 0.7rem;
+    color: #9CA3AF;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu li a i {
+    margin-right: 12px;
+    color: var(--bronze-ouro);
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-menu li a:hover, .sidebar-menu li.active a {
+    background-color: var(--bronze-ouro);
+    color: var(--verde-imperial);
+    font-weight: 600;
+}
+
+.sidebar-menu li a:hover i, .sidebar-menu li.active a i {
+    color: var(--verde-imperial);
+}
+
+/* Conteúdo Principal */
+.main-content {
+    margin-left: 260px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-header {
+    background-color: var(--branco);
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--borda-cinza);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.top-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: var(--verde-imperial);
+    font-weight: 700;
+}
+
+.content-body {
+    padding: 32px;
+    flex-grow: 1;
+}
+
+/* Painéis e Cards */
+.panel-section {
+    background-color: var(--branco);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid var(--borda-cinza);
+    margin-bottom: 24px;
+}
+
+.card-metric {
+    background-color: var(--branco);
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid var(--bronze-ouro);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-metric h4 {
+    font-size: 0.85rem;
+    color: var(--cinza-texto);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.card-metric .value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--verde-imperial);
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+}
+
+/* Tabelas */
+.table-container {
+    overflow-x: auto;
+}
+
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.table-custom th {
+    background-color: var(--verde-imperial);
+    color: var(--bronze-ouro);
+    padding: 12px 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.table-custom td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--borda-cinza);
+    color: var(--azul-noite);
+}
+
+.table-custom tr:hover {
+    background-color: rgba(194, 162, 99, 0.05);
+}
+
+/* Botões e Badges */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--verde-imperial);
+    color: var(--bronze-ouro);
+    border: 1px solid var(--bronze-ouro);
+}
+
+.btn-primary:hover {
+    background-color: var(--bronze-ouro);
+    color: var(--verde-imperial);
+}
+
+.btn-secondary {
+    background-color: var(--branco);
+    color: var(--verde-imperial);
+    border: 1px solid var(--verde-imperial);
+}
+
+.btn-secondary:hover {
+    background-color: var(--verde-imperial);
+    color: var(--branco);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-verde { background-color: var(--opp-green-bg, #dcfce7); color: #166534; }
+.badge-amarelo { background-color: var(--prov-yellow-bg, #fef08a); color: #854d0e; }
+.badge-azul { background-color: var(--monitor-blue-bg, #dbeafe); color: #1e40af; }
+.badge-vermelho { background-color: var(--alert-red-bg, #fee2e2); color: #991b1b; }
+
+/* Mensagens Flash */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    border-left: 4px solid;
+}
+
+.alert-success { background-color: #d1fae5; color: #065f46; border-color: #10b981; }
+.alert-error { background-color: #fee2e2; color: #991b1b; border-color: #ef4444; }
+
+/* Formulários */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--azul-noite);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--borda-cinza);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--azul-noite);
+    background-color: var(--branco);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--bronze-ouro);
+    box-shadow: 0 0 0 3px rgba(194, 162, 99, 0.15);
+}

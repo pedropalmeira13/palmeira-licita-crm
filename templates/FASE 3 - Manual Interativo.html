@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operacional - Fase 03 | Palmeira Licita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial': '#0B2B22',
+                        'bronze': '#C2A263',
+                        'night': '#0A131C',
+                        'ivory': '#F8F6F0',
+                        // Alert Colors
+                        'alert-red': '#f87171',
+                        'alert-red-bg': '#fee2e2',
+                        'opp-green': '#4ade80',
+                        'opp-green-bg': '#dcfce7',
+                        'monitor-blue': '#60a5fa',
+                        'monitor-blue-bg': '#dbeafe',
+                        'prov-yellow': '#facc15',
+                        'prov-yellow-bg': '#fef08a'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles to augment Tailwind */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: #0A131C;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+            .shadow-lg { box-shadow: none !important; }
+            .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+        }
+
+        .checklist-item input[type="checkbox"] {
+            accent-color: #C2A263;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2A263; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B2B22; }
+
+        .table-custom th {
+            background-color: #0B2B22;
+            color: #C2A263;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .table-custom tr:nth-child(even) { background-color: #F8F6F0; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation Sidebar -->
+<nav class="fixed left-0 top-0 h-full w-72 bg-imperial text-ivory p-6 overflow-y-auto hidden lg:block border-r-4 border-bronze z-20">
+    <div class="mb-8">
+        <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-16 mx-auto mb-4">
+        <h2 class="text-center font-cinzel text-ivory font-semibold text-sm tracking-wider">MANUAL OPERACIONAL</h2>
+        <p class="text-center text-xs text-bronze mt-1">FASE 03 - PROPOSTAS E DISPUTA</p>
+    </div>
+    
+    <ul class="space-y-1 text-xs font-medium">
+        <li><a href="#cap1" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">1. Visão Geral da Fase 03</a></li>
+        <li><a href="#cap2" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">2. Preparação da Proposta Inicial</a></li>
+        <li><a href="#cap3" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">3. O Preço Limite e Exequibilidade</a></li>
+        <li><a href="#cap4" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">4. Cadastro e Envio no Sistema</a></li>
+        <li><a href="#cap5" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">5. Conferência de Lances e Horários</a></li>
+        <li><a href="#cap6" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">6. Modos de Disputa (Aberto/Fechado)</a></li>
+        <li><a href="#cap7" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">7. Comportamento na Sala de Disputa</a></li>
+        <li><a href="#cap8" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">8. Gestão de Lances e Emoção</a></li>
+        <li><a href="#cap9" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">9. Quando Parar de Ofertar Lances</a></li>
+        <li><a href="#cap10" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">10. Negociação com o Pregoeiro</a></li>
+        <li><a href="#cap11" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">11. Tratamento Favorecido MEI/ME/EPP</a></li>
+        <li><a href="#cap12" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">12. Registro de Ocorrências e Chat</a></li>
+        <li><a href="#cap13" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">13. Preservação de Evidências</a></li>
+        <li><a href="#cap14" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">14. Instabilidade Operacional</a></li>
+        <li><a href="#cap15" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">15. Quando Acionar o Jurídico</a></li>
+        <li><a href="#cap16" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">16. Consolidação e Ajuste de Proposta</a></li>
+        <li><a href="#cap17" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">17. Diferenças Entre os Regimes</a></li>
+        <li><a href="#cap18" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">18. O Que Não Fazer na Fase 03</a></li>
+        <li><a href="#cap19" class="block py-1.5 px-3 rounded bg-bronze text-imperial font-bold mt-2">19. Checklist Final da Fase 03</a></li>
+        <li><a href="#cap20" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">20. Resultado Esperado</a></li>
+    </ul>
+</nav>
+
+<!-- Main Content Area -->
+<div class="lg:ml-72 p-4 md:p-8 max-w-6xl mx-auto">
+    
+    <!-- Cover -->
+    <header class="bg-ivory rounded-xl shadow-lg p-10 mb-12 border-t-8 border-bronze relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 opacity-5">
+            <i class="fa-solid fa-chess-queen text-9xl"></i>
+        </div>
+        
+        <div class="flex justify-between items-start mb-16 relative z-10">
+            <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Logo" class="h-12">
+            <span class="bg-imperial text-bronze px-4 py-1 rounded-full text-xs font-bold tracking-widest font-cinzel">USO INTERNO</span>
+        </div>
+        
+        <h3 class="text-imperial font-bold tracking-widest mb-2 text-sm">PROCEDIMENTO OPERACIONAL PADRÃO</h3>
+        <h1 class="font-cinzel text-5xl md:text-6xl text-bronze font-bold leading-tight mb-6">
+            INTELIGÊNCIA EM LICITAÇÕES
+        </h1>
+        <h2 class="text-3xl text-imperial font-bold mb-8">FASE 03 — PROPOSTAS E DISPUTA DE LANCES</h2>
+        
+        <div class="bg-imperial text-ivory p-6 rounded-lg border-l-4 border-bronze mb-8">
+            <h4 class="font-bold text-bronze font-cinzel mb-2 text-lg">PRINCÍPIO CENTRAL DA FASE 03</h4>
+            <p class="text-sm">“NA DISPUTA, PREÇO NÃO É A ÚNICA VARIÁVEL.” A atuação deve considerar simultaneamente: preço, margem, custos, capacidade operacional, logística, tributos, risco, concorrência, modo de disputa, comportamento do mercado, possibilidade de negociação, limites previamente definidos, risco de inexequibilidade e risco de erro operacional.</p>
+            
+            <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold text-imperial">
+                <span class="bg-bronze px-2 py-1 rounded">ANALISAR</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">ESTRATÉGIA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">PREPARAR</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CADASTRAR</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONFERIR</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-opp-green px-2 py-1 rounded">DISPUTAR</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Legenda Operacional -->
+    <section class="bg-white rounded-xl shadow-sm p-8 mb-12 border border-gray-200">
+        <h3 class="font-cinzel text-xl text-imperial font-bold mb-4 border-b pb-2">Legenda de Sinais Operacionais</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div class="bg-alert-red-bg p-3 rounded border border-alert-red flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-triangle-exclamation text-alert-red text-xl mb-1"></i>
+                <span class="font-bold text-red-900">ATENÇÃO</span>
+            </div>
+            <div class="bg-opp-green-bg p-3 rounded border border-opp-green flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-lightbulb text-green-600 text-xl mb-1"></i>
+                <span class="font-bold text-green-900">OPORTUNIDADE</span>
+            </div>
+            <div class="bg-monitor-blue-bg p-3 rounded border border-monitor-blue flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-magnifying-glass text-blue-600 text-xl mb-1"></i>
+                <span class="font-bold text-blue-900">MONITORAR</span>
+            </div>
+            <div class="bg-prov-yellow-bg p-3 rounded border border-prov-yellow flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-check-double text-yellow-700 text-xl mb-1"></i>
+                <span class="font-bold text-yellow-900">PROVIDÊNCIA</span>
+            </div>
+            <div class="bg-gray-100 p-3 rounded border border-gray-400 flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-scale-balanced text-gray-700 text-xl mb-1"></i>
+                <span class="font-bold text-gray-900">ESCALAR JURÍDICO</span>
+            </div>
+            <div class="bg-imperial p-3 rounded border border-bronze flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-gavel text-bronze text-xl mb-1"></i>
+                <span class="font-bold text-ivory">DISPUTA SEGURA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 1 -->
+    <section id="cap1" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-t-4 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">1</span>
+            Visão Geral da Fase 03 (Propostas e Disputa)
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">A Fase 03 é o momento em que toda a inteligência e o planejamento das Fases 01 e 02 se transformam em <strong>ação competitiva</strong>. É a arena onde a proposta comercial é cadastrada, conferida, defendida em tempo real no pregão ou licitação eletrônica, negociada e consolidada.</p>
+
+        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-6">
+            <h4 class="font-bold text-imperial mb-4">O Fluxo Completo da Fase 03</h4>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs font-medium gap-2">
+                <div class="bg-imperial text-ivory p-3 rounded shadow text-center w-full md:w-auto">Analisar Edital</div>
+                <i class="fa-solid fa-arrow-right text-bronze hidden md:block"></i><i class="fa-solid fa-arrow-down text-bronze md:hidden"></i>
+                
+                <div class="bg-white border-2 border-imperial text-imperial p-3 rounded shadow text-center w-full md:w-auto">Definir Estratégia</div>
+                <i class="fa-solid fa-arrow-right text-bronze hidden md:block"></i><i class="fa-solid fa-arrow-down text-bronze md:hidden"></i>
+                
+                <div class="bg-white border-2 border-imperial text-imperial p-3 rounded shadow text-center w-full md:w-auto">Preparar Proposta</div>
+                <i class="fa-solid fa-arrow-right text-bronze hidden md:block"></i><i class="fa-solid fa-arrow-down text-bronze md:hidden"></i>
+                
+                <div class="bg-white border-2 border-imperial text-imperial p-3 rounded shadow text-center w-full md:w-auto">Cadastrar no Sistema</div>
+                <i class="fa-solid fa-arrow-right text-bronze hidden md:block"></i><i class="fa-solid fa-arrow-down text-bronze md:hidden"></i>
+                
+                <div class="bg-white border-2 border-imperial text-imperial p-3 rounded shadow text-center w-full md:w-auto">Disputar (Lances)</div>
+                <i class="fa-solid fa-arrow-right text-bronze hidden md:block"></i><i class="fa-solid fa-arrow-down text-bronze md:hidden"></i>
+                
+                <div class="bg-bronze text-imperial p-3 rounded shadow text-center w-full md:w-auto font-bold">Consolidar & Julgar</div>
+            </div>
+        </div>
+
+        <div class="bg-alert-red-bg p-5 rounded border border-alert-red text-red-900 text-sm">
+            <strong>ALERTA OPERACIONAL:</strong> Uma empresa pode ter a melhor tecnologia, atestados perfeitos e preço competitivo. Ainda assim, perderá a licitação e o contrato se cometer um erro de digitação de centavos no cadastro, se perder o horário limite de envio ou se perder o controle emocional durante a disputa de lances.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 2 -->
+    <section id="cap2" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">2</span>
+            Preparação da Proposta Inicial
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">A proposta inicial cadastrada no sistema eletrônico não é um rascunho; ela vincula a empresa. Qualquer divergência entre o que foi cadastrado e o edital pode gerar desclassificação imediata.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-3 border-b pb-2"><i class="fa-solid fa-file-pen text-bronze mr-2"></i> ELEMENTOS ESSENCIAIS</h4>
+                <ul class="text-xs space-y-2 text-gray-700">
+                    <li>• Descrição clara do objeto ofertado (marca, modelo, fabricante, quando exigido).</li>
+                    <li>• Preços unitários e globais expressos em moeda corrente nacional, com até duas casas decimais.</li>
+                    <li>• Inclusão implícita de todos os custos diretos, indiretos, impostos, taxas, fretes e encargos sociais.</li>
+                    <li>• Validade da proposta em conformidade com o edital (ex: 60 ou 90 dias).</li>
+                    <li>• Declaração de atendimento integral aos requisitos de habilitação.</li>
+                </ul>
+            </div>
+            
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow">
+                <h4 class="font-bold text-yellow-900 mb-3 border-b border-yellow-300 pb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ERROS QUE ELIMINAM NA PROPOSTA</h4>
+                <ul class="text-xs space-y-2 text-yellow-900 font-medium">
+                    <li>• Identificação da empresa na proposta comercial antes da etapa de lances (quando o pregão exige sigilo).</li>
+                    <li>• Erro grosseiro de digitação em centavos ou inversão de valores unitários e totais.</li>
+                    <li>• Omissão de declarações obrigatórias exigidas no corpo do sistema ou edital.</li>
+                    <li>• Proposta acima do valor estimado ou preço teto fixado pela Administração.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 3 -->
+    <section id="cap3" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3</span>
+            O Preço Limite, Preço Mínimo Viável e Exequibilidade
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">Antes de entrar na sala de disputa, a diretoria e o operador precisam ter clareza absoluta sobre os números da operação. Nunca entre em uma disputa sem balizamento financeiro.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
+                <h4 class="font-bold text-imperial mb-2 text-sm border-b pb-1">1. Preço Teto (Estimado)</h4>
+                <p class="text-xs text-gray-600">O valor máximo que o órgão aceita pagar com base na pesquisa de mercado.</p>
+            </div>
+            <div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
+                <h4 class="font-bold text-imperial mb-2 text-sm border-b pb-1">2. Preço Alvo</h4>
+                <p class="text-xs text-gray-600">A faixa de preço competitiva onde estimamos fechar o lote com excelente rentabilidade.</p>
+            </div>
+            <div class="bg-white p-5 rounded border-2 border-alert-red shadow-sm bg-alert-red-bg/20">
+                <h4 class="font-bold text-alert-red mb-2 text-sm border-b pb-1">3. Preço Limite (Mínimo Viável)</h4>
+                <p class="text-xs text-gray-800">O menor preço absoluto que a empresa pode ofertar sem gerar prejuízo ou correr risco de inexequibilidade.</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded border border-gray-300 text-xs text-gray-700">
+            <strong>AVALIAÇÃO DE EXEQUIBILIDADE (LEI 14.133/21):</strong> Se o lance for considerado manifestamente inexequível (abaixo de 75% do valor orçado, por exemplo, ou conforme critérios do edital), a Administração intimará a empresa a comprovar a viabilidade dos preços por meio de planilha de custos detalhada. <em>Nunca oferte preços abaixo do seu limite viável apenas para "ganhar e ver depois".</em>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 4 -->
+    <section id="cap4" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">4</span>
+            Cadastro e Envio Correto no Sistema Eletrônico
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">O cadastro da proposta nos portais (Compras.gov.br, Licitações-e, BLL, portais próprios de estatais) exige rigor absoluto e antecedência.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-sm">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-3"><i class="fa-solid fa-laptop text-bronze mr-2"></i> REQUISITOS DE AMBIENTE</h4>
+                <ul class="text-xs space-y-2 text-gray-700">
+                    <li>• Certificado Digital (e-CPF ou e-CNPJ A1 ou A3) testado e válido.</li>
+                    <li>• Navegador atualizado com limpeza de cache realizada para evitar travamentos de scripts.</li>
+                    <li>• Conexão de internet estável (recomenda-se link redundante ou 4G/5G de backup).</li>
+                </ul>
+            </div>
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-3"><i class="fa-solid fa-clock text-bronze mr-2"></i> REGRA DE OURO: ENVIO EM D-1</h4>
+                <p class="text-xs text-gray-700 mb-2">Nunca cadastre a proposta nos últimos 15 minutos do prazo limite.</p>
+                <p class="text-xs text-gray-700">O sistema pode sofrer lentidão generalizada devido ao volume de acessos simultâneos de centenas de licitantes. Cadastre e protocole com antecedência mínima de 24 horas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 5 -->
+    <section id="cap5" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">5</span>
+            Conferência de Lances, Prazos e Horários de Abertura
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">O operador designado deve realizar a auditoria operacional pré-sessão utilizando o painel de controle:</p>
+
+        <div class="bg-white p-6 rounded-lg border border-gray-300 checklist-item text-xs space-y-2">
+            <label class="flex items-center"><input type="checkbox"> A data e o horário oficial de brasília para abertura da sessão foram anotados na agenda?</label>
+            <label class="flex items-center"><input type="checkbox"> O operador logou no sistema com 30 minutos de antecedência da sessão?</label>
+            <label class="flex items-center"><input type="checkbox"> A proposta inicial cadastrada está exata e confere com a planilha aprovada pela diretoria?</label>
+            <label class="flex items-center"><input type="checkbox"> Os documentos de habilitação pré-dispensa ou anexos iniciais estão salvos na área de trabalho para envio imediato?</label>
+            <label class="flex items-center"><input type="checkbox"> O canal de chat do sistema está aberto e visível para acompanhar mensagens do pregoeiro?</label>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 6 -->
+    <section id="cap6" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">6</span>
+            Interpretação dos Modos de Disputa (Aberto e Fechado)
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">A dinâmica da disputa varia conforme o modo definido no edital, exigindo táticas específicas para cada formato:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-arrows-split-up-and-left text-bronze mr-2"></i> MODO ABERTO</h4>
+                <p class="text-xs text-gray-700 mb-2">Os licitantes apresentam lances públicos e sucessivos, com prorrogações automáticas (tempo randômico).</p>
+                <p class="text-xs font-bold text-imperial">Tática: Manter cautela no início, monitorar o comportamento dos concorrentes e guardar fôlego para a reta final da prorrogação.</p>
+            </div>
+            
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-lock text-bronze mr-2"></i> MODO ABERTO E FECHADO</h4>
+                <p class="text-xs text-gray-700 mb-2">Etapa aberta de lances seguida por uma etapa final fechada, onde cada licitante apresenta apenas um lance sigiloso final.</p>
+                <p class="text-xs font-bold text-imperial">Tática: Na etapa fechada, não há margem para erro. O lance enviado é definitivo e define a classificação final.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 7 -->
+    <section id="cap7" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 flex items-center">
+            <span class="bg-ivory text-imperial w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">7</span>
+            Comportamento Profissional na Sala de Disputa
+        </h2>
+        
+        <p class="text-sm mb-6 font-light">A sala de disputa eletrônica é um ambiente corporativo formal. O operador da Palmeira Licita atua com sobriedade institucional.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white/10 p-4 rounded border border-bronze/30">
+                <h4 class="font-bold text-bronze mb-2">1. POSTURA NO CHAT</h4>
+                <p class="text-gray-300">Utilize linguagem estritamente técnica, respeitosa e formal ao se dirigir ao pregoeiro ou agente de contratação. Evite discussões infrutíferas com concorrentes.</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/30">
+                <h4 class="font-bold text-bronze mb-2">2. FOCO TOTAL</h4>
+                <p class="text-gray-300">Durante a sessão de lances, o operador deve isolar-se de interrupções externas, chamadas telefônicas irrelevantes ou outras tarefas paralelas.</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/30">
+                <h4 class="font-bold text-bronze mb-2">3. ATENÇÃO AOS AVISOS</h4>
+                <p class="text-gray-300">Monitore constantemente o chat para eventuais convocações de envio de documentos complementares ou avisos de suspensão da sessão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 8 -->
+    <section id="cap8" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">8</span>
+            Gestão de Lances e Controle Emocional
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">O maior inimigo de uma licitação lucrativa não é o concorrente; é a emoção do operador (efeito leilão emocional).</p>
+
+        <div class="bg-ivory p-6 rounded-lg border border-bronze/30 mb-6">
+            <h4 class="font-bold text-imperial mb-3">REGRAS DE OURO CONTRA O PREGÃO EMOCIONAL:</h4>
+            <ul class="text-xs space-y-2 text-gray-700">
+                <li>• <strong>Nunca cubra lances por impulso:</strong> Cada redução de centavos ou reais deve ser calculada contra a matriz de custo e o Preço Limite estabelecido no planejamento.</li>
+                <li>• <strong>Não entre em guerras de chat:</strong> Concorrentes provocam no chat para desestabilizar ou induzir o adversário a ofertar preços inexequíveis. Ignore provocações.</li>
+                <li>• <strong>Siga o script pré-definido:</strong> A estratégia de lances (quando acelerar, quando cadenciar, quando parar) foi desenhada na Fase 02. O operador executa o plano, não improvisa.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 9 -->
+    <section id="cap9" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-hand"></i></span>
+            Quando Parar de Ofertar Lances (O Preço Mínimo Viável)
+        </h2>
+        
+        <p class="text-sm text-red-800 mb-4 font-bold">A CORAGEM DE PARAR É MAIS LUCRATIVA DO QUE A INSISTÊNCIA EM PREJUÍZO.</p>
+        
+        <div class="bg-white p-5 rounded border border-red-200 text-sm space-y-3 text-gray-800">
+            <p>O operador tem a obrigação contratual e ética de <strong>parar de cobrir lances</strong> assim que o preço atingir o <strong>Preço Limite (Mínimo Viável)</strong> calculated pela engenharia financeira da empresa.</p>
+            <p>Vencer uma licitação abaixo do custo para "faturar faturamento" ou "bater meta" gera passivos operacionais gravíssimos, risco de rescisão contratual, multas por inadimplemento e aplicação de sanções administrativas (impedimento de licitar).</p>
+            <p class="font-bold text-imperial">Se o mercado derrubou o preço abaixo do limiar de sustentabilidade, encerre os lances com serenidade. O próximo lote inteligente está logo adiante.</p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 10 -->
+    <section id="cap10" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">10</span>
+            Negociação com o Pregoeiro (Agente de Contratação)
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">Encerrada a etapa de lances, o pregoeiro abrirá o canal de negociação com o primeiro colocado para tentar reduzir ainda mais o valor global ou unitário.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-ivory p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-comments-dollar text-bronze mr-2"></i> COMO CONDUZIR A NEGOCIAÇÃO</h4>
+                <p class="text-xs text-gray-700 mb-2">Demonstre transparência, firmeza e cortesia. Se houver margem técnica milimétrica negociada no planejamento, avalie conceder pequeno desconto adicional.</p>
+                <p class="text-xs text-gray-700">Se o preço já estiver no limite absoluto, argumente com base na planilha de custos que o valor ofertado representa a exequibilidade técnica e o rigor com a qualidade do objeto.</p>
+            </div>
+            
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow">
+                <h4 class="font-bold text-yellow-900 mb-2"><i class="fa-solid fa-triangle-exclamation text-yellow-700 mr-2"></i> LIMITE DA CONCESSÃO</h4>
+                <p class="text-xs text-yellow-800">Jamais aceite reduções drásticas exigidas pelo pregoeiro sob a promessa verbal de "compensar em aditivos futuros". Promessas verbais da Administração não vinculam contratos públicos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 11 -->
+    <section id="cap11" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 flex items-center">
+            <span class="bg-ivory text-imperial w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">11</span>
+            Tratamento Favorecido a MEI, ME e EPP na Disputa
+        </h2>
+        
+        <p class="text-sm mb-4 font-light">Se a empresa assessorada for Microempresa ou Empresa de Pequeno Porte (LC 123/06), o operador deve dominar o exercício dos direitos na sala de disputa:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-night">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h4 class="font-bold text-imperial mb-2 border-b pb-1">1. EMPATE FICTO</h4>
+                <p class="text-gray-700">Garante o direito de cobrir a melhor proposta apresentada por empresa de grande porte (até 5% em pregões; até 10% em concorrências/convites).</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h4 class="font-bold text-imperial mb-2 border-b pb-1">2. EXERCÍCIO DA PREFERÊNCIA</h4>
+                <p class="text-gray-700">O sistema abrirá prazo automático para que a ME/EPP situada no empate ficto apresente novo lance inferior ao líder para arrematar o lote.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h4 class="font-bold text-imperial mb-2 border-b pb-1">3. REGULARIZAÇÃO TARDIA</h4>
+                <p class="text-gray-700">Caso haja restrição na regularidade fiscal, a ME/EPP vencedora tem prazo legal (geralmente 5 dias úteis prorrogáveis) para regularizar a certidão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 12 -->
+    <section id="cap12" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">12</span>
+            Registro de Ocorrências no Chat e Atas
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">Tudo o que acontece na sessão de disputa pública precisa constar na ata ou no chat oficial do sistema.</p>
+
+        <div class="bg-ivory p-5 rounded border border-gray-200 text-xs space-y-2 text-gray-700">
+            <p>• <strong>Manifestação tempestiva:</strong> Se houver qualquer irregularidade na condução do pregão (ex: desclassificação indevida de concorrente ou aceitação de proposta inexequível), manifeste-se imediatamente no chat.</p>
+            <p>• <strong>Resumo de intenção:</strong> O operador deve manter um bloco de notas aberto para registrar horários, números de protocolo de mensagens e intercorrências relevantes para eventual recurso futuro.</p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 13 -->
+    <section id="cap13" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">13</span>
+            Preservação de Evidências (Prints e Atas)
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">A sessão terminou? O trabalho de salvaguarda probatória está apenas começando.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-white p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-camera text-bronze mr-2"></i> CAPTURA DE TELA (PRINTS)</h4>
+                <p class="text-xs text-gray-600">Salve capturas de tela do ranking final, do chat da sessão, da proposta cadastrada e de qualquer instabilidade do sistema que tenha ocorrido durante os lances.</p>
+            </div>
+            
+            <div class="bg-white p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-file-arrow-down text-bronze mr-2"></i> DOWNLOAD DA ATA</h4>
+                <p class="text-xs text-gray-600">Baixe e arquive a Ata da Sessão Pública e o relatório detalhado de lances assim que o pregoeiro os disponibilizar no portal. Arquive tudo na pasta do cliente na rede.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 14 -->
+    <section id="cap14" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            Instabilidade Operacional e Queda de Sistema
+        </h2>
+        
+        <p class="text-sm text-red-800 mb-4 font-bold">O QUE FAZER SE O SISTEMA CAIR DURANTE A DISPUTA?</p>
+        
+        <div class="bg-white p-5 rounded border border-red-200 text-xs space-y-2 text-gray-800">
+            <p>1. <strong>Mantenha a calma:</strong> Quedas generalizadas de portais públicos suspendem automaticamente a contagem de tempo da disputa.</p>
+            <p>2. <strong>Gere evidências imediatas:</strong> Tire prints da tela de erro exibindo o horário do computador e a URL do portal inacessível.</p>
+            <p>3. <strong>Comunique o pregoeiro por canal alternativo:</strong> Envie e-mail institucional ou ligue para a comissão de licitação registrando a instabilidade.</p>
+            <p>4. <strong>Aguarde a retomada oficial:</strong> O pregoeiro publicará aviso de reabertura da sessão com nova data/horário.</p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 15 -->
+    <section id="cap15" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-gray-700 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-scale-balanced"></i></span>
+            Quando Acionar o Jurídico na Fase 03
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">Identificou irregularidades graves na condução da disputa? Escale imediatamente ao departamento jurídico:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-ivory p-3 rounded border border-gray-300 flex items-center"><i class="fa-solid fa-chevron-right text-bronze mr-2"></i> Desclassificação arbitrária e sem fundamentação legal da proposta Palmeira Licita.</div>
+            <div class="bg-ivory p-3 rounded border border-gray-300 flex items-center"><i class="fa-solid fa-chevron-right text-bronze mr-2"></i> Aceitação de proposta de concorrente manifestamente inexequível.</div>
+            <div class="bg-ivory p-3 rounded border border-gray-300 flex items-center"><i class="fa-solid fa-chevron-right text-bronze mr-2"></i> Habilitação de concorrente sem a comprovação dos atestados exigidos no edital.</div>
+            <div class="bg-ivory p-3 rounded border border-gray-300 flex items-center"><i class="fa-solid fa-chevron-right text-bronze mr-2"></i> Inobservância de regras de empate ficto ME/EPP.</div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 16 -->
+    <section id="cap16" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">16</span>
+            Consolidação e Ajuste da Proposta Final (Readequação de Preços)
+        </h2>
+        
+        <p class="text-sm mb-4 text-gray-700">Concluída a disputa e a negociação, o pregoeiro solicitará o envio da <strong>Proposta Comercial Ajustada ao Lance Final</strong>.</p>
+
+        <div class="bg-white p-5 rounded border border-gray-300 text-xs space-y-2 text-gray-700">
+            <p>• <strong>Proporcionalidade matemática:</strong> Todos os preços unitários da planilha devem ser reduzidos proporcionalmente ao desconto global obtido nos lances, evitando distorções unitárias que possam ser contestadas.</p>
+            <p>• <strong>Revisão de duas pessoas (Peer Review):</strong> A planilha ajustada deve ser rigorosamente conferida por um segundo colaborador antes da assinatura e protocolo no sistema, eliminando qualquer risco de erro de digitação de última hora.</p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 17 -->
+    <section id="cap17" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">17</span>
+            Diferenças Entre os Regimes na Fase 03
+        </h2>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                    <tr class="bg-imperial text-ivory font-bold">
+                        <th class="p-3 border">Regime Legal</th>
+                        <th class="p-3 border">Dinâmica da Disputa (Fase 03)</th>
+                        <th class="p-3 border">Peculiaridade Operacional</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial bg-gray-50">Lei 14.133/2021<br><span class="text-xs font-normal text-gray-500">(Geral)</span></td>
+                        <td class="p-3 border text-xs">Modos de disputa padronizados (Aberto ou Aberto e Fechado). Inversão de fases é a regra (julgamento das propostas antes da habilitação).</td>
+                        <td class="p-3 border text-xs">Rigidez nos prazos de reenvio de propostas ajustadas (geralmente 2 horas ou prazo definido em edital).</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial">Lei 13.303/2016<br><span class="text-xs font-normal text-gray-500">(Estatais)</span></td>
+                        <td class="p-3 border text-xs">Regida pelo Regulamento Interno da Estatal (RILC). Disputa muitas vezes realizada em portais próprios (ex: Petronect, Banco do Brasil).</td>
+                        <td class="p-3 border text-xs text-alert-red font-bold">Orçamento sigiloso exige estratégia refinada: o primeiro lance é dado "às cegas", baseado unicamente no estudo de mercado da Fase 01.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial bg-gray-50">LC 123/2006<br><span class="text-xs font-normal text-gray-500">(ME / EPP)</span></td>
+                        <td class="p-3 border text-xs">Aplicação ativa do direito de preferência (empate ficto) logo após o encerramento dos lances públicos.</td>
+                        <td class="p-3 border text-xs">A ME/EPP deve estar com o enquadramento ativo no sistema antes da abertura da sessão para não perder o benefício.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 18 -->
+    <section id="cap18" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            O Que Não Fazer na Fase 03 (Erros Proibidos)
+        </h2>
+        
+        <ul class="space-y-2 text-sm text-red-900">
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não deixe para cadastrar a proposta nos últimos minutos</strong> do prazo limite.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não entre na disputa sem conhecer o Preço Limite</strong> (mínimo viável) da empresa.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não caia no leilão emocional</strong> cobrindo lances abaixo do custo operacional.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não utilize linguagem ofensiva no chat</strong> do sistema com pregoeiros ou concorrentes.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não envie proposta ajustada sem revisão cruzada</strong> (Peer Review).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não perca os prazos de manifestação</strong> de intenção de recurso ou envio de anexos.</li>
+        </ul>
+    </section>
+
+    <!-- CAPÍTULO 19 -->
+    <section id="cap19" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center border-b border-bronze/30 pb-4">
+            19. CHECKLIST FINAL DA FASE 03
+        </h2>
+        
+        <p class="text-center mb-8 text-sm">Certifique-se de que todos os controles operacionais da Fase 03 foram executados:</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs checklist-item bg-white/10 p-6 rounded border border-bronze/20">
+            <label class="flex items-center"><input type="checkbox"> Proposta inicial cadastrada em D-1?</label>
+            <label class="flex items-center"><input type="checkbox"> Valores e especificações conferidos?</label>
+            <label class="flex items-center"><input type="checkbox"> Certificado digital testado e operacional?</label>
+            <label class="flex items-center"><input type="checkbox"> Operador conectado com 30min de antecedência?</label>
+            <label class="flex items-center"><input type="checkbox"> Preço Limite (Mínimo Viável) definido?</label>
+            <label class="flex items-center"><input type="checkbox"> Modo de disputa compreendido?</label>
+            <label class="flex items-center"><input type="checkbox"> Emoção controlada (Adesão ao plano)?</label>
+            <label class="flex items-center"><input type="checkbox"> Parada de lances executada no limite?</label>
+            <label class="flex items-center"><input type="checkbox"> Negociação conduzida com exequibilidade?</label>
+            <label class="flex items-center"><input type="checkbox"> Tratamento ME/EPP aplicado (se cabível)?</label>
+            <label class="flex items-center"><input type="checkbox"> Ocorrências registradas no chat/ata?</label>
+            <label class="flex items-center"><input type="checkbox"> Prints e evidências salvos na rede?</label>
+            <label class="flex items-center"><input type="checkbox"> Proposta ajustada revisada por 2ª pessoa?</label>
+            <label class="flex items-center"><input type="checkbox"> Documentos finais protocolados no prazo?</label>
+            <label class="flex items-center text-opp-green font-bold"><input type="checkbox"> Fase 03 concluída com segurança?</label>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 20 -->
+    <section id="cap20" class="bg-white rounded-xl shadow-sm p-8 mb-10 border-t-8 border-bronze">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 text-center">20. Resultado Esperado</h2>
+        <p class="text-sm text-center mb-8">Ao concluir esta Fase, a empresa transita com segurança da disputa para o julgamento final de habilitação:</p>
+        
+        <div class="flex flex-col items-center space-y-2 text-xs font-bold text-imperial max-w-lg mx-auto">
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">PREPARAR PROPOSTA</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">CADASTRAR EM D-1</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">ENTRAR NA SESSÃO PÚBLICA</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">DISPUTAR LANCES (COM PREÇO LIMITE)</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">CONDUZIR NEGOCIAÇÃO COM O PREGOEIRO</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">SALVAR EVIDÊNCIAS E PRINTS</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">REAJUSTAR PLANILHA (PEER REVIEW)</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-bronze text-imperial px-6 py-2 rounded-full w-full text-center font-cinzel text-lg">AGUARDAR JULGAMENTO DA HABILITAÇÃO</div>
+            <i class="fa-solid fa-arrow-down text-bronze text-xl mt-4 mb-2"></i>
+        </div>
+    </section>
+
+    <!-- Footer Sign-off -->
+    <footer class="text-center py-12 mt-4 border-t border-gray-300">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Icon" class="h-16 mx-auto mb-6 opacity-75">
+        <p class="text-imperial font-bold text-2xl font-cinzel">Material Confidencial para uso Interno</p>
+        <p class="text-gray-500 mt-2 font-medium">Atenção, sua divulgação fere o contrato de sigilo que você assinou com a empresa.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

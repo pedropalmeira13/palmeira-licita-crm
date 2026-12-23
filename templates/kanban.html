@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="kanban-container" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    
+    <!-- Cabeçalho Principal -->
+    <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.5rem; margin-bottom: 4px;">
+                <i class="fa-solid fa-columns" style="color: var(--bronze-ouro); margin-right: 8px;"></i> Quadro Kanban — Fases de Licitações
+            </h2>
+            <p style="color: var(--cinza-texto); font-size: 0.9rem;">Acompanhe o fluxo de andamento de cada pregão e licitação em tempo real.</p>
+        </div>
+        <a href="{{ url_for('clientes.listar_clientes') }}" class="btn btn-primary">
+            <i class="fa-solid fa-users"></i> Gerenciar Clientes
+        </a>
+    </div>
+
+    <!-- Container Kanban em Grade Inteligente -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; padding-bottom: 24px;">
+        {% for fase in fases %}
+        <div style="background-color: var(--branco); border-radius: 8px; border: 1px solid var(--borda-cinza); display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            
+            <!-- Cabeçalho da Coluna -->
+            <div style="padding: 14px 16px; background-color: var(--verde-imperial); color: var(--bronze-ouro); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom: 3px solid var(--bronze-ouro); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; line-height: 1.3; margin: 0; color: #fff;">{{ fase }}</h3>
+                <span style="font-size: 0.75rem; background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 12px; color: var(--bronze-ouro); font-weight: bold;">
+                    {{ colunas[fase]|length }}
+                </span>
+            </div>
+
+            <!-- Corpo dos Cards -->
+            <div style="padding: 14px; flex-grow: 1; max-height: 580px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background-color: #FAFAFA;">
+                
+                {% for contrato in colunas[fase] %}
+                <div style="background-color: var(--branco); border: 1px solid var(--borda-cinza); border-radius: 6px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); border-left: 4px solid var(--bronze-ouro); transition: transform 0.2s ease;">
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                        <span style="font-size: 0.7rem; font-weight: bold; color: var(--bronze-ouro); text-transform: uppercase;">
+                            {{ contrato.cliente_name or contrato.cliente_nome }}
+                        </span>
+                    </div>
+
+                    <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--azul-noite); margin-bottom: 6px;">
+                        <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=contrato.cliente_id) }}" style="text-decoration: none; color: inherit;" title="Ver detalhes do cliente">
+                            {{ contrato.numero_pregao }}
+                        </a>
+                    </h4>
+
+                    <p style="font-size: 0.8rem; color: var(--cinza-texto); margin-bottom: 10px; line-height: 1.3;" title="{{ contrato.objeto }}">
+                        {{ contrato.objeto[:65] }}{% if contrato.objeto|length > 65 %}...{% endif %}
+                    </p>
+
+                    <!-- Informações de Valor e Data (Com espaçamento adequado) -->
+                    <div style="font-size: 0.75rem; color: var(--azul-noite); margin-bottom: 12px; border-bottom: 1px solid var(--borda-cinza); padding-bottom: 8px; display: flex; flex-direction: column; gap: 6px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Valor:</strong> R$ {{ "%.2f"|format(contrato.valor or 0) }}</span>
+                        </div>
+                        
+                        <!-- Lógica de Exibição de Data conforme a Fase -->
+                        {% set fase_lower = fase.lower() %}
+                        {% if 'fase 05' in fase_lower or 'fase 06' in fase_lower or 'fase 07' in fase_lower %}
+                            {% if contrato.data_disputa %}
+                            <div style="color: #2980b9; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                                <i class="fa-solid fa-gavel"></i> 
+                                <span>Disputa: 
+                                    {% if 'T' in contrato.data_disputa %}
+                                        {% set partes = contrato.data_disputa.split('T') %}
+                                        {% set d = partes[0].split('-') %}
+                                        {{ d[2] }}/{{ d[1] }}/{{ d[0] }} às {{ partes[1][:5] }}
+                                    {% else %}
+                                        {{ contrato.data_disputa }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% endif %}
+                        {% else %}
+                            {% if contrato.prazo_fatal %}
+                            <div style="color: #e74c3c; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                                <i class="fa-solid fa-calendar-days"></i> 
+                                <span>Prazo: 
+                                    {% if 'T' in contrato.prazo_fatal %}
+                                        {% set partes = contrato.prazo_fatal.split('T') %}
+                                        {% set d = partes[0].split('-') %}
+                                        {{ d[2] }}/{{ d[1] }}/{{ d[0] }} às {{ partes[1][:5] }}
+                                    {% else %}
+                                        {{ contrato.prazo_fatal }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Ações Rápidas / Mudar Fase -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                        <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=contrato.cliente_id) }}" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.7rem;">
+                            <i class="fa-solid fa-folder-open"></i> Abrir
+                        </a>
+                        
+                        <form action="{{ url_for('kanban.mover_kanban', contrato_id=contrato.id) }}" method="POST" style="display: inline-block; flex-grow: 1; margin: 0;">
+                            <select name="novo_status" onchange="this.form.submit()" style="font-size: 0.7rem; padding: 4px; border-radius: 4px; border: 1px solid var(--borda-cinza); background-color: var(--ivory); cursor: pointer; width: 100%; color: var(--verde-imperial);">
+                                <option value="" disabled selected>Mover fase...</option>
+                                {% for f in fases %}
+                                    {% if f != fase %}
+                                    <option value="{{ f }}">{{ f }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                                <option value="Assinado">🟢 Ganho / Assinado</option>
+                                <option value="Perdido">🔴 Perdido</option>
+                            </select>
+                        </form>
+                    </div>
+
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 24px 12px; color: var(--cinza-texto); font-size: 0.85rem; font-style: italic;">
+                    Nenhuma licitação nesta fase.
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,797 @@
+Contratação
+Consultas de Contratações
+
+
+
+GET
+/v1/orgaos/{cnpj}/compras/{ano}/{sequencial}
+Consultar Contratação
+
+Parameters
+Try it out
+Name	Description
+cnpj *
+string
+(path)
+cnpj
+ano *
+integer($int32)
+(path)
+ano
+sequencial *
+integer($int32)
+(path)
+sequencial
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "valorTotalEstimado": 0,
+  "valorTotalHomologado": 0,
+  "orcamentoSigilosoCodigo": 0,
+  "orcamentoSigilosoDescricao": "string",
+  "numeroControlePNCP": "string",
+  "linkSistemaOrigem": "string",
+  "linkProcessoEletronico": "string",
+  "anoCompra": 0,
+  "sequencialCompra": 0,
+  "numeroCompra": "string",
+  "processo": "string",
+  "orgaoEntidade": {
+    "cnpj": "string",
+    "razaoSocial": "string",
+    "poderId": "string",
+    "esferaId": "string"
+  },
+  "unidadeOrgao": {
+    "ufNome": "string",
+    "ufSigla": "string",
+    "municipioNome": "string",
+    "codigoIbge": "string",
+    "codigoUnidade": "string",
+    "nomeUnidade": "string"
+  },
+  "orgaoSubRogado": {
+    "cnpj": "string",
+    "razaoSocial": "string",
+    "poderId": "string",
+    "esferaId": "string"
+  },
+  "unidadeSubRogada": {
+    "ufNome": "string",
+    "ufSigla": "string",
+    "municipioNome": "string",
+    "codigoIbge": "string",
+    "codigoUnidade": "string",
+    "nomeUnidade": "string"
+  },
+  "modalidadeId": 0,
+  "modalidadeNome": "string",
+  "justificativaPresencial": "string",
+  "modoDisputaId": 0,
+  "modoDisputaNome": "string",
+  "tipoInstrumentoConvocatorioCodigo": 0,
+  "tipoInstrumentoConvocatorioNome": "string",
+  "amparoLegal": {
+    "nome": "string",
+    "descricao": "string",
+    "codigo": 0
+  },
+  "objetoCompra": "string",
+  "informacaoComplementar": "string",
+  "srp": true,
+  "fontesOrcamentarias": [
+    {
+      "codigo": 0,
+      "nome": "string",
+      "descricao": "string",
+      "dataInclusao": "2026-11-30T13:27:30.561Z"
+    }
+  ],
+  "emendaParlamentar": true,
+  "dataPublicacaoPncp": "2026-11-30T13:27:30.561Z",
+  "dataAberturaProposta": "2026-11-30T13:27:30.561Z",
+  "dataEncerramentoProposta": "2026-11-30T13:27:30.561Z",
+  "situacaoCompraId": 1,
+  "situacaoCompraNome": "string",
+  "existeResultado": true,
+  "dataInclusao": "2026-11-30T13:27:30.561Z",
+  "dataAtualizacao": "2026-11-30T13:27:30.561Z",
+  "dataAtualizacaoGlobal": "2026-11-30T13:27:30.561Z",
+  "usuarioNome": "string"
+}
+
+
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+
+GET
+/v1/contratacoes/publicacao
+Consultar Contratações por Data de Publicação
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+codigoModalidadeContratacao *
+integer($int64)
+(query)
+codigoModalidadeContratacao
+codigoModoDisputa
+integer($int32)
+(query)
+codigoModoDisputa
+uf
+string
+(query)
+uf
+codigoMunicipioIbge
+string
+(query)
+codigoMunicipioIbge
+cnpj
+string
+(query)
+cnpj
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+idUsuario
+integer($int64)
+(query)
+idUsuario
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+{
+
+{
+  "data": [
+    {
+      "orgaoEntidade": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "valorTotalHomologado": 0,
+      "dataInclusao": "2026-11-30T13:28:15.940Z",
+      "dataAtualizacao": "2026-11-30T13:28:15.940Z",
+      "sequencialCompra": 0,
+      "anoCompra": 0,
+      "dataPublicacaoPncp": "2026-11-30T13:28:15.940Z",
+      "dataAtualizacaoGlobal": "2026-11-30T13:28:15.940Z",
+      "srp": true,
+      "emendaParlamentar": true,
+      "numeroCompra": "string",
+      "processo": "string",
+      "objetoCompra": "string",
+      "informacaoComplementar": "string",
+      "dataAberturaProposta": "2026-11-30T13:28:15.940Z",
+      "dataEncerramentoProposta": "2026-11-30T13:28:15.940Z",
+      "unidadeOrgao": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "orgaoSubRogado": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "unidadeSubRogada": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "amparoLegal": {
+        "nome": "string",
+        "descricao": "string",
+        "codigo": 0
+      },
+      "linkSistemaOrigem": "string",
+      "linkProcessoEletronico": "string",
+      "justificativaPresencial": "string",
+      "numeroControlePNCP": "string",
+      "valorTotalEstimado": 0,
+      "modalidadeId": 0,
+      "modalidadeNome": "string",
+      "modoDisputaId": 0,
+      "modoDisputaNome": "string",
+      "tipoInstrumentoConvocatorioCodigo": 0,
+      "tipoInstrumentoConvocatorioNome": "string",
+      "fontesOrcamentarias": [
+        {
+          "codigo": 0,
+          "nome": "string",
+          "descricao": "string",
+          "dataInclusao": "2026-11-30T13:28:15.940Z"
+        }
+      ],
+      "situacaoCompraId": 1,
+      "situacaoCompraNome": "string",
+      "usuarioNome": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+
+GET
+/v1/contratacoes/proposta
+Consultar Contratações com Recebimento de Propostas Aberto
+
+Parameters
+Try it out
+Name	Description
+dataFinal *
+string
+(query)
+dataFinal
+codigoModalidadeContratacao
+integer($int64)
+(query)
+codigoModalidadeContratacao
+uf
+string
+(query)
+uf
+codigoMunicipioIbge
+string
+(query)
+codigoMunicipioIbge
+cnpj
+string
+(query)
+cnpj
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+idUsuario
+integer($int64)
+(query)
+idUsuario
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "orgaoEntidade": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "valorTotalHomologado": 0,
+      "dataInclusao": "2026-11-30T13:28:48.757Z",
+      "dataAtualizacao": "2026-11-30T13:28:48.757Z",
+      "sequencialCompra": 0,
+      "anoCompra": 0,
+      "dataPublicacaoPncp": "2026-11-30T13:28:48.757Z",
+      "dataAtualizacaoGlobal": "2026-11-30T13:28:48.757Z",
+      "srp": true,
+      "emendaParlamentar": true,
+      "numeroCompra": "string",
+      "processo": "string",
+      "objetoCompra": "string",
+      "informacaoComplementar": "string",
+      "dataAberturaProposta": "2026-11-30T13:28:48.757Z",
+      "dataEncerramentoProposta": "2026-11-30T13:28:48.757Z",
+      "unidadeOrgao": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "orgaoSubRogado": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "unidadeSubRogada": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "amparoLegal": {
+        "nome": "string",
+        "descricao": "string",
+        "codigo": 0
+      },
+      "linkSistemaOrigem": "string",
+      "linkProcessoEletronico": "string",
+      "justificativaPresencial": "string",
+      "numeroControlePNCP": "string",
+      "valorTotalEstimado": 0,
+      "modalidadeId": 0,
+      "modalidadeNome": "string",
+      "modoDisputaId": 0,
+      "modoDisputaNome": "string",
+      "tipoInstrumentoConvocatorioCodigo": 0,
+      "tipoInstrumentoConvocatorioNome": "string",
+      "fontesOrcamentarias": [
+        {
+          "codigo": 0,
+          "nome": "string",
+          "descricao": "string",
+          "dataInclusao": "2026-11-30T13:28:48.757Z"
+        }
+      ],
+      "situacaoCompraId": 1,
+      "situacaoCompraNome": "string",
+      "usuarioNome": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+
+GET
+/v1/contratacoes/atualizacao
+Consultar Contratações por Data de Atualização Global
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+codigoModalidadeContratacao *
+integer($int64)
+(query)
+codigoModalidadeContratacao
+codigoModoDisputa
+integer($int32)
+(query)
+codigoModoDisputa
+uf
+string
+(query)
+uf
+codigoMunicipioIbge
+string
+(query)
+codigoMunicipioIbge
+cnpj
+string
+(query)
+cnpj
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+idUsuario
+integer($int64)
+(query)
+idUsuario
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "orgaoEntidade": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "valorTotalHomologado": 0,
+      "dataInclusao": "2026-11-30T13:29:17.966Z",
+      "dataAtualizacao": "2026-11-30T13:29:17.966Z",
+      "sequencialCompra": 0,
+      "anoCompra": 0,
+      "dataPublicacaoPncp": "2026-11-30T13:29:17.966Z",
+      "dataAtualizacaoGlobal": "2026-11-30T13:29:17.966Z",
+      "srp": true,
+      "emendaParlamentar": true,
+      "numeroCompra": "string",
+      "processo": "string",
+      "objetoCompra": "string",
+      "informacaoComplementar": "string",
+      "dataAberturaProposta": "2026-11-30T13:29:17.966Z",
+      "dataEncerramentoProposta": "2026-11-30T13:29:17.966Z",
+      "unidadeOrgao": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "orgaoSubRogado": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "unidadeSubRogada": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "amparoLegal": {
+        "nome": "string",
+        "descricao": "string",
+        "codigo": 0
+      },
+      "linkSistemaOrigem": "string",
+      "linkProcessoEletronico": "string",
+      "justificativaPresencial": "string",
+      "numeroControlePNCP": "string",
+      "valorTotalEstimado": 0,
+      "modalidadeId": 0,
+      "modalidadeNome": "string",
+      "modoDisputaId": 0,
+      "modoDisputaNome": "string",
+      "tipoInstrumentoConvocatorioCodigo": 0,
+      "tipoInstrumentoConvocatorioNome": "string",
+      "fontesOrcamentarias": [
+        {
+          "codigo": 0,
+          "nome": "string",
+          "descricao": "string",
+          "dataInclusao": "2026-11-30T13:29:17.966Z"
+        }
+      ],
+      "situacaoCompraId": 1,
+      "situacaoCompraNome": "string",
+      "usuarioNome": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+No links
+204	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string

@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operacional - Fase 02 | Palmeira Licita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial': '#0B2B22',
+                        'bronze': '#C2A263',
+                        'night': '#0A131C',
+                        'ivory': '#F8F6F0',
+                        // Alert Colors
+                        'alert-red': '#f87171',
+                        'alert-red-bg': '#fee2e2',
+                        'opp-green': '#4ade80',
+                        'opp-green-bg': '#dcfce7',
+                        'monitor-blue': '#60a5fa',
+                        'monitor-blue-bg': '#dbeafe',
+                        'prov-yellow': '#facc15',
+                        'prov-yellow-bg': '#fef08a'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles to augment Tailwind */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: #0A131C;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Print styles to make it look like a manual when printed */
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+            .shadow-lg { box-shadow: none !important; }
+            .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+        }
+
+        /* Checkbox styling */
+        .checklist-item input[type="checkbox"] {
+            accent-color: #C2A263;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2A263; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B2B22; }
+
+        .table-custom th {
+            background-color: #0B2B22;
+            color: #C2A263;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .table-custom tr:nth-child(even) { background-color: #F8F6F0; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation Sidebar -->
+<nav class="fixed left-0 top-0 h-full w-64 bg-imperial text-ivory p-6 overflow-y-auto hidden lg:block border-r-4 border-bronze z-20">
+    <div class="mb-8">
+        <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-16 mx-auto mb-4">
+        <h2 class="text-center font-cinzel text-bronze font-bold text-xl tracking-wider">MANUAL<br>OPERACIONAL</h2>
+        <p class="text-center text-xs text-gray-400 mt-2">FASE 02 - DIVULGAÇÃO DO EDITAL</p>
+    </div>
+    
+    <ul class="space-y-2 text-sm font-medium">
+        <li><a href="#cap1" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">1. Publicação do Edital</a></li>
+        <li><a href="#cap2" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">2. Raio-X do Edital</a></li>
+        <li><a href="#cap3" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">3. Gestão de Prazos</a></li>
+        <li><a href="#cap3-1" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors text-bronze font-bold">3.1. Prazos por Regime</a></li>
+        <li><a href="#cap4" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">4. Mapa de Prazos Fatais</a></li>
+        <li><a href="#cap5" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">5. Leitura Inteligente</a></li>
+        <li><a href="#cap6" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">6. Análise do Objeto</a></li>
+        <li><a href="#cap7" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">7. Itens e Lotes</a></li>
+        <li><a href="#cap8" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">8. Habilitação</a></li>
+        <li><a href="#cap9" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">9. MEI, ME e EPP</a></li>
+        <li><a href="#cap10" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">10. Análise Comercial</a></li>
+        <li><a href="#cap11" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">11. Análise Técnica</a></li>
+        <li><a href="#cap12" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">12. Inconsistências</a></li>
+        <li><a href="#cap13" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">13. Esclarecimento</a></li>
+        <li><a href="#cap14" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">14. Impugnação</a></li>
+        <li><a href="#cap15" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">15. Árvore de Decisão</a></li>
+        <li><a href="#cap16" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">16. Distribuição Interna</a></li>
+        <li><a href="#cap17" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">17. Plano de Ação</a></li>
+        <li><a href="#cap18" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">18. Matriz GO / NO-GO</a></li>
+        <li><a href="#cap19" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">19. Registro no CRM</a></li>
+        <li><a href="#cap20" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">20. Dossiê de Análise</a></li>
+        <li><a href="#cap21" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">21. Checklist Envio</a></li>
+        <li><a href="#cap22" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">22. Riscos Operacionais</a></li>
+        <li><a href="#cap23" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">23. Regra dos 3 Controles</a></li>
+        <li><a href="#cap24" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">24. Diferenças Regimes</a></li>
+        <li><a href="#cap25" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">25. Base Legal</a></li>
+        <li><a href="#cap26" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">26. Postura</a></li>
+        <li><a href="#cap27" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">27. Entregáveis</a></li>
+        <li><a href="#cap28" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">28. O Que Não Fazer</a></li>
+        <li><a href="#cap29" class="block py-2 px-3 rounded bg-bronze text-imperial font-bold hover:bg-ivory transition-colors mt-4">29. Checklist Final</a></li>
+        <li><a href="#cap30" class="block py-2 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">30. Resultado Esperado</a></li>
+    </ul>
+</nav>
+
+<!-- Main Content Area -->
+<div class="lg:ml-64 p-4 md:p-8 max-w-5xl mx-auto">
+    
+    <!-- Cover -->
+    <header class="bg-ivory rounded-xl shadow-lg p-10 mb-12 border-t-8 border-bronze relative overflow-hidden">
+        <!-- Background decorative element -->
+        <div class="absolute -right-20 -top-20 opacity-5">
+            <i class="fa-solid fa-gavel text-9xl"></i>
+        </div>
+        
+        <div class="flex justify-between items-start mb-16">
+            <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Logo" class="h-12">
+            <span class="bg-imperial text-bronze px-4 py-1 rounded-full text-xs font-bold tracking-widest font-cinzel">USO INTERNO</span>
+        </div>
+        
+        <h3 class="text-imperial font-bold tracking-widest mb-2 text-sm">PROCEDIMENTO OPERACIONAL PADRÃO</h3>
+        <h1 class="font-cinzel text-5xl md:text-6xl text-bronze font-bold leading-tight mb-6">
+            INTELIGÊNCIA EM LICITAÇÕES
+        </h1>
+        <h2 class="text-3xl text-imperial font-bold mb-8">FASE 02 — DIVULGAÇÃO DO EDITAL</h2>
+        
+        <div class="bg-imperial text-ivory p-6 rounded-lg border-l-4 border-bronze mb-8">
+            <h4 class="font-bold text-bronze font-cinzel mb-2 text-lg">PRINCÍPIO CENTRAL DA FASE 02</h4>
+            <p class="text-sm">A Fase 01 preparou a empresa. A Fase 02 transforma o planejamento em <strong>execução controlada</strong>. A partir deste momento, você não deve simplesmente "ler o edital". Sua missão é <strong>AUDITAR</strong> o edital.</p>
+            
+            <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold text-imperial">
+                <span class="bg-bronze px-2 py-1 rounded">PUBLICOU</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CAPTURE</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">LEIA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">EXTRAIA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CLASSIFIQUE</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">DISTRIBUA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONTROLE</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-opp-green px-2 py-1 rounded">EXECUTE</span>
+            </div>
+        </div>
+        
+        <div class="mt-12 flex gap-4 text-sm text-gray-500">
+            <span><i class="fa-solid fa-code-branch mr-2"></i>Versão: 1.0</span>
+            <span><i class="fa-regular fa-calendar mr-2"></i>Atualização: 2026</span>
+        </div>
+    </header>
+
+    <!-- Legenda Operacional -->
+    <section class="bg-white rounded-xl shadow-sm p-8 mb-12 border border-gray-200">
+        <h3 class="font-cinzel text-xl text-imperial font-bold mb-6 border-b pb-2">Legenda de Sinais Operacionais</h3>
+        <p class="text-sm text-gray-600 mb-6">Identifique estes sinais ao longo do manual para orientar sua ação imediata:</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-alert-red-bg p-4 rounded-lg border border-alert-red">
+                <span class="font-bold text-red-800 flex items-center mb-1"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ATENÇÃO</span>
+                <p class="text-xs text-red-900">Riscos importantes que exigem cuidado extra na análise.</p>
+            </div>
+            
+            <div class="bg-opp-green-bg p-4 rounded-lg border border-opp-green">
+                <span class="font-bold text-green-800 flex items-center mb-1"><i class="fa-solid fa-lightbulb mr-2 text-yellow-500"></i> OPORTUNIDADE</span>
+                <p class="text-xs text-green-900">Situações favoráveis para preparação ou atuação estratégica.</p>
+            </div>
+            
+            <div class="bg-monitor-blue-bg p-4 rounded-lg border border-monitor-blue">
+                <span class="font-bold text-blue-800 flex items-center mb-1"><i class="fa-solid fa-magnifying-glass mr-2"></i> MONITORAR</span>
+                <p class="text-xs text-blue-900">Informações que precisam ser acompanhadas continuamente.</p>
+            </div>
+            
+            <div class="bg-prov-yellow-bg p-4 rounded-lg border border-prov-yellow">
+                <span class="font-bold text-yellow-800 flex items-center mb-1"><i class="fa-solid fa-check mr-2"></i> PROVIDÊNCIA</span>
+                <p class="text-xs text-yellow-900">Ação prática que você deve executar ou delegar.</p>
+            </div>
+            
+            <div class="bg-gray-100 p-4 rounded-lg border border-gray-400">
+                <span class="font-bold text-gray-800 flex items-center mb-1"><i class="fa-solid fa-scale-balanced mr-2"></i> ESCALAR JURÍDICO</span>
+                <p class="text-xs text-gray-900">Situações que demandam análise de um especialista legal.</p>
+            </div>
+            
+            <div class="bg-imperial p-4 rounded-lg border border-bronze">
+                <span class="font-bold text-bronze flex items-center mb-1"><i class="fa-solid fa-calendar-xmark mr-2"></i> PRAZO FATAL</span>
+                <p class="text-xs text-ivory">Datas limites que não podem ser perdidas sob hipótese alguma.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 1 -->
+    <section id="cap1" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 page-break">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">1</span>
+            Publicação do Edital: O Início
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">A entrada na Fase Externa ocorre com a <strong>publicação oficial do edital</strong>. A partir deste segundo, os prazos começam a correr contra você. Nunca trabalhe com versões não oficiais ou PDFs encaminhados por terceiros no WhatsApp sem validação.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial text-sm border-b pb-2 mb-3"><i class="fa-solid fa-magnifying-glass mr-2 text-bronze"></i> O QUE FAZER / COMO FAZER</h4>
+                <ul class="text-xs space-y-2 text-gray-700">
+                    <li><strong>1. Verifique a fonte oficial:</strong> PNCP, Compras.gov.br, Diário Oficial ou portal da própria Estatal.</li>
+                    <li><strong>2. Confirme a versão:</strong> É o edital original ou há "Avisos de Retificação"? Trabalhe sempre com a última versão consolidada.</li>
+                    <li><strong>3. Identifique anexos:</strong> O edital não é só o PDF principal. TR, Estudos, Minuta, Planilhas e Projetos são parte indissociável.</li>
+                </ul>
+            </div>
+            
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow">
+                <h4 class="font-bold text-yellow-900 text-sm border-b border-yellow-300 pb-2 mb-3"><i class="fa-solid fa-bolt mr-2"></i> PROVIDÊNCIA IMEDIATA</h4>
+                <div class="text-xs space-y-1 text-yellow-800 font-medium">
+                    <p>Assim que identificar a publicação, <strong>antes de ler</strong>, você deve:</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>Baixar o edital e <strong>TODOS os anexos</strong> em pasta na rede.</li>
+                        <li>Registrar o link oficial de acesso.</li>
+                        <li>Registrar data e hora da publicação.</li>
+                        <li>Registrar o sistema da disputa (Ex: Compras.gov, Licitações-e).</li>
+                        <li>Abrir imediatamente o controle de prazos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 2 -->
+    <section id="cap2" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">2</span>
+            Raio-X do Edital (Ficha de Captura)
+        </h2>
+        
+        <p class="text-sm mb-4">Preencha esta ficha nos primeiros 15 minutos após o download. Ela será o coração do seu briefing para a equipe.</p>
+
+        <div class="bg-ivory p-6 rounded-lg border border-bronze/30 font-mono text-xs grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            <div>
+                <p class="mb-2"><strong class="text-imperial">Órgão:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Processo / UASG:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Modalidade/Procedimento:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Regime (14.133 / Estatais):</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Objeto Resumido:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Total Itens/Lotes:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Critério (Preço, Técnica):</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Modo de Disputa (A/F, F/A):</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+            </div>
+            <div>
+                <p class="mb-2"><strong class="text-imperial">Valor Estimado:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Sistema Eletrônico:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2 text-alert-red font-bold"><strong class="text-imperial">Data da Sessão:</strong> <span class="border-b border-alert-red w-full inline-block mt-1"></span></p>
+                <p class="mb-2 text-alert-red font-bold"><strong class="text-imperial">Horário da Sessão:</strong> <span class="border-b border-alert-red w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Prazo Limite Propostas:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Prazo Esclarecimento:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Prazo Impugnação:</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+                <p class="mb-2"><strong class="text-imperial">Prazo Recursais (estimado):</strong> <span class="border-b border-gray-400 w-full inline-block mt-1"></span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 3 -->
+    <section id="cap3" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze relative">
+        <div class="absolute -top-4 right-8 bg-alert-red text-white px-4 py-1 rounded font-bold text-sm tracking-wider shadow animate-pulse">ALTO RISCO OPERACIONAL</div>
+        
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 flex items-center">
+            <span class="bg-ivory text-imperial w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3</span>
+            Gestão de Prazos Curtos e Fatais
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-300">Prazo de licitação não fica na memória, fica no painel de controle. <strong>Todo prazo relevante deve ser: identificado, calculado, conferido, registrado, atribuído a um responsável e acompanhado.</strong></p>
+
+        <div class="bg-ivory text-night rounded-lg overflow-hidden shadow mb-8">
+            <table class="w-full text-left text-sm table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-3">Evento Legal</th>
+                        <th class="p-3">Data Limite</th>
+                        <th class="p-3">Horário</th>
+                        <th class="p-3">Responsável</th>
+                        <th class="p-3 text-center">Status</th>
+                        <th class="p-3 text-center">Conferido?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="p-3 font-bold">Esclarecimento</td>
+                        <td class="p-3 bg-gray-50 border-r">___/___/___</td>
+                        <td class="p-3 bg-gray-50 border-r">__:__</td>
+                        <td class="p-3 bg-gray-50 border-r"></td>
+                        <td class="p-3 bg-gray-50 border-r"></td>
+                        <td class="p-3 text-center"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="p-3 font-bold">Impugnação</td>
+                        <td class="p-3 border-r">___/___/___</td>
+                        <td class="p-3 border-r">__:__</td>
+                        <td class="p-3 border-r"></td>
+                        <td class="p-3 border-r"></td>
+                        <td class="p-3 text-center"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="p-3 font-bold">Envio da Proposta/Docs</td>
+                        <td class="p-3 bg-gray-50 border-r text-alert-red font-bold">___/___/___</td>
+                        <td class="p-3 bg-gray-50 border-r text-alert-red font-bold">__:__</td>
+                        <td class="p-3 bg-gray-50 border-r"></td>
+                        <td class="p-3 bg-gray-50 border-r"></td>
+                        <td class="p-3 text-center"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="p-3 font-bold">Sessão Pública (Abertura)</td>
+                        <td class="p-3 border-r">___/___/___</td>
+                        <td class="p-3 border-r">__:__</td>
+                        <td class="p-3 border-r"></td>
+                        <td class="p-3 border-r"></td>
+                        <td class="p-3 text-center"><input type="checkbox"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-alert-red-bg p-5 rounded border border-alert-red text-red-900 text-sm">
+            <h4 class="font-bold flex items-center mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ATENÇÃO: CONTAGEM DE PRAZOS</h4>
+            <p class="mb-2">Confira o edital e a lei para identificar a <strong>forma de contagem</strong> (dias úteis ou corridos). Não invente prazos e não use números universais da sua cabeça.</p>
+            <p><strong>PROCEDIMENTO DE SEGURANÇA:</strong> Prazo identificado → calcular → conferir → registrar → criar alerta antecipado → confirmar execução → guardar comprovante. <span class="font-bold underline">Nunca deixe providência crítica para o último dia.</span></p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 3.1 -->
+    <section id="cap3-1" class="bg-white rounded-xl shadow-sm p-8 mb-10 border-l-8 border-bronze">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3.1</span>
+            Prazos Padrão por Regime Legal (Leis 14.133, 13.303 e LC 123)
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">Utilize esta matriz como referência rápida para o cálculo e validação dos prazos legais limite de cada ato processual de acordo com a legislação aplicável ao certame:</p>
+
+        <div class="overflow-x-auto rounded border border-gray-200 shadow-sm mb-6">
+            <table class="w-full text-left text-xs table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-3 w-1/4">Ato / Evento Processual</th>
+                        <th class="p-3 w-1/4">Lei nº 14.133/2021 (Geral)</th>
+                        <th class="p-3 w-1/4">Lei nº 13.303/2016 (Estatais)</th>
+                        <th class="p-3 w-1/4">LC nº 123/2006 (ME/EPP) / Outros</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white text-gray-800">
+                    <tr class="border-b">
+                        <td class="p-3 font-bold border-r">Pedido de Esclarecimento</td>
+                        <td class="p-3 border-r">Até <strong>3 dias úteis</strong> antes da data da abertura da sessão.</td>
+                        <td class="p-3 border-r">Conforme Regulamento Interno (RILC) da Estatal (geralmente de 2 a 5 dias úteis).</td>
+                        <td class="p-3">Aplicam-se os prazos gerais da lei de regência da licitação.</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="p-3 font-bold border-r">Impugnação ao Edital</td>
+                        <td class="p-3 border-r">Até <strong>3 dias úteis</strong> antes da data da abertura da sessão (resposta em até 3 dias úteis).</td>
+                        <td class="p-3 border-r">Conforme RILC da Estatal (comum de 2 a 5 dias úteis antes do certame).</td>
+                        <td class="p-3">Prazo específico para impugnar regras restritivas a ME/EPP.</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="p-3 font-bold border-r">Intenção de Recurso</td>
+                        <td class="p-3 border-r">Imediatamente após a declaração do vencedor, em campo próprio do sistema.</td>
+                        <td class="p-3 border-r">Conforme regras do edital e RILC (geralmente manifesto no ato ou prazo de 1 a 3 dias úteis).</td>
+                        <td class="p-3">Prazo comum aplicável a todos os licitantes na fase recursal.</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="p-3 font-bold border-r">Regularização Fiscal Tardia (ME/EPP)</td>
+                        <td class="p-3 border-r">Prazo de <strong>5 dias úteis</strong>, prorrogável por igual período a critério da administração (Art. 42, § 1º).</td>
+                        <td class="p-3 border-r">Aplicável subsidiariamente ou conforme regulamento interno da respectiva Estatal.</td>
+                        <td class="p-3 bg-ivory font-bold text-imperial">Prazo legal de 5 dias úteis para certidões com restrição (Art. 43, § 1º da LC 123/06).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-prov-yellow-bg p-4 rounded border border-prov-yellow text-xs text-yellow-900 font-medium">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i> <strong>REGRA DE OURO:</strong> Sempre verifique o preâmbulo e as disposições finais do Edital que você está auditando. Algumas leis estaduais, municipais ou regulamentos internos de Estatais (Lei 13.303) podem ajustar prazos específicos de impugnação ou recursos. Em caso de divergência, prevalece o edital, salvo se houver ilegalidade flagrante passível de impugnação.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 4 -->
+    <section id="cap4" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">4</span>
+            Mapa de Prazos do Certame (Gestão Interna)
+        </h2>
+        
+        <p class="text-sm mb-6 text-gray-700">Estas classificações são internas da Palmeira Licita para gestão, não categorias jurídicas.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-sm">
+            <div class="bg-black text-white p-4 rounded text-center border-b-4 border-alert-red">
+                <i class="fa-solid fa-skull-crossbones text-2xl mb-2 text-alert-red"></i>
+                <h4 class="font-bold">FATAL</h4>
+                <p class="text-xs text-gray-300 mt-1">Perda impede a prática do ato (ex: Envio de proposta).</p>
+            </div>
+            <div class="bg-alert-red-bg text-red-900 p-4 rounded text-center border-b-4 border-alert-red">
+                <i class="fa-solid fa-clock text-2xl mb-2 text-alert-red"></i>
+                <h4 class="font-bold">CRÍTICO</h4>
+                <p class="text-xs text-red-700 mt-1">Prazo muito curto ou de altíssimo impacto (ex: Impugnação).</p>
+            </div>
+            <div class="bg-prov-yellow-bg text-yellow-900 p-4 rounded text-center border-b-4 border-prov-yellow">
+                <i class="fa-solid fa-calendar-day text-2xl mb-2 text-yellow-600"></i>
+                <h4 class="font-bold">IMPORTANTE</h4>
+                <p class="text-xs text-yellow-700 mt-1">Precisa ser antecipado para revisão (ex: Esclarecimento).</p>
+            </div>
+            <div class="bg-opp-green-bg text-green-900 p-4 rounded text-center border-b-4 border-opp-green">
+                <i class="fa-solid fa-shield text-2xl mb-2 text-green-600"></i>
+                <h4 class="font-bold">INTERNO</h4>
+                <p class="text-xs text-green-700 mt-1">Definido pela equipe para garantir entrega segura (D-1).</p>
+            </div>
+        </div>
+
+        <!-- Timeline Visual -->
+        <div class="relative py-4">
+            <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-300 -translate-y-1/2 z-0"></div>
+            <div class="relative z-10 flex justify-between items-center text-xs font-bold text-center">
+                <div class="w-24"><div class="w-4 h-4 bg-imperial rounded-full mx-auto mb-2 border-2 border-white shadow"></div>Edital Publicado</div>
+                <div class="w-24"><div class="w-4 h-4 bg-green-500 rounded-full mx-auto mb-2 border-2 border-white shadow"></div>Análise Concluída</div>
+                <div class="w-24"><div class="w-4 h-4 bg-yellow-500 rounded-full mx-auto mb-2 border-2 border-white shadow"></div>Prazo Impugnação</div>
+                <div class="w-24"><div class="w-4 h-4 bg-green-500 rounded-full mx-auto mb-2 border-2 border-white shadow"></div>Revisão Interna</div>
+                <div class="w-24"><div class="w-4 h-4 bg-black rounded-full mx-auto mb-2 border-2 border-alert-red shadow"></div>Envio Proposta (Fatal)</div>
+                <div class="w-24"><div class="w-4 h-4 bg-imperial rounded-full mx-auto mb-2 border-2 border-white shadow"></div>Sessão</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 5 -->
+    <section id="cap5" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">5</span>
+            Leitura Inteligente em 3 Camadas
+        </h2>
+        
+        <p class="text-sm mb-6">Não leia o edital da primeira à última página de forma linear. Faça uma leitura estruturada:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div class="bg-white p-5 rounded-lg border-t-4 border-imperial shadow-sm">
+                <h4 class="font-bold text-imperial mb-2">1ª LEITURA: Visão Geral</h4>
+                <ul class="space-y-1 text-gray-600 list-disc pl-4">
+                    <li>Objeto e Valor</li>
+                    <li>Itens / Lotes</li>
+                    <li>Critério de Julgamento</li>
+                    <li>Modo de Disputa</li>
+                    <li>Data e Sistema Eletrônico</li>
+                </ul>
+            </div>
+            
+            <div class="bg-alert-red-bg p-5 rounded-lg border-t-4 border-alert-red shadow-sm">
+                <h4 class="font-bold text-red-900 mb-2">2ª LEITURA: Riscos</h4>
+                <ul class="space-y-1 text-red-800 list-disc pl-4">
+                    <li>Exigências Técnicas / Atestados</li>
+                    <li>Habilitação / Certificações</li>
+                    <li>Prazos de Execução</li>
+                    <li>Garantias e Multas</li>
+                    <li>Condições de Pagamento</li>
+                </ul>
+            </div>
+            
+            <div class="bg-opp-green-bg p-5 rounded-lg border-t-4 border-opp-green shadow-sm">
+                <h4 class="font-bold text-green-900 mb-2">3ª LEITURA: Oportunidades</h4>
+                <ul class="space-y-1 text-green-800 list-disc pl-4">
+                    <li>Benefícios ME/EPP</li>
+                    <li>Itens/Cotas Exclusivas</li>
+                    <li>Condições Estratégicas Favoráveis</li>
+                    <li>Permissão para Consórcio</li>
+                    <li>Regras que inabilitam a concorrência amadora</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 6 -->
+    <section id="cap6" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">6</span>
+            Análise Estrutural do Objeto
+        </h2>
+        
+        <div class="flex flex-col lg:flex-row gap-6">
+            <div class="flex-1">
+                <p class="text-sm mb-4 text-gray-700">Responda objetivamente durante a leitura do TR e Anexos:</p>
+                <div class="bg-gray-50 p-4 rounded border border-gray-200 text-sm space-y-2 font-medium text-imperial">
+                    <p><i class="fa-solid fa-angle-right text-bronze mr-2"></i> O que exatamente será contratado?</p>
+                    <p><i class="fa-solid fa-angle-right text-bronze mr-2"></i> Qual a quantidade e unidade de fornecimento?</p>
+                    <p><i class="fa-solid fa-angle-right text-bronze mr-2"></i> Existem exigências técnicas super específicas?</p>
+                    <p><i class="fa-solid fa-angle-right text-bronze mr-2"></i> A empresa consegue atender integralmente?</p>
+                </div>
+            </div>
+            
+            <div class="flex-1 bg-alert-red-bg p-5 rounded border border-alert-red">
+                <h4 class="font-bold text-red-900 text-sm mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ATENÇÃO (CONFLITOS)</h4>
+                <p class="text-xs text-red-800 mb-2">Compare o Edital com o TR, Minuta e Planilhas. <strong>Identifique divergências.</strong> Exemplo: Edital fala em prazo de 30 dias, TR fala em 15 dias.</p>
+                <p class="text-xs text-red-800 font-bold bg-white/50 p-2 rounded">Identificou conflito? Gere pedido de esclarecimento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 7 -->
+    <section id="cap7" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">7</span>
+            Análise dos Itens e Lotes (Barreiras)
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-white p-5 rounded shadow-sm border border-gray-200">
+                <h4 class="font-bold text-imperial mb-3 border-b pb-1"><i class="fa-solid fa-box mr-2 text-bronze"></i> ANÁLISE POR ITEM</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>Confira: Quantidade, Unidade, Especificação.</li>
+                    <li>O Valor referencial por item faz sentido?</li>
+                    <li>O Prazo e Local de entrega são viáveis?</li>
+                    <li>Qual o critério de julgamento do item?</li>
+                </ul>
+            </div>
+            
+            <div class="bg-white p-5 rounded shadow-sm border border-gray-200">
+                <h4 class="font-bold text-imperial mb-3 border-b pb-1"><i class="fa-solid fa-cubes mr-2 text-bronze"></i> ANÁLISE POR LOTE (Grupo)</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>O agrupamento de itens é tecnicamente justificável?</li>
+                    <li>Este agrupamento <strong>impede a sua participação</strong>?</li>
+                    <li>Reúne produtos/serviços que exigem capacidades muito diferentes (Súmula 247 TCU)?</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-4 bg-imperial text-ivory p-4 rounded text-sm font-bold flex items-center">
+            <i class="fa-solid fa-scale-balanced mr-3 text-bronze text-xl"></i>
+            Se o Lote cria barreira desnecessária à competição: REGISTRE → FUNDAMENTE → ESCALONE (JURÍDICO) → AVALIE IMPUGNAÇÃO.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 8 -->
+    <section id="cap8" class="bg-white rounded-xl shadow-sm p-8 mb-10 border-l-8 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">8</span>
+            Checklist de Habilitação
+        </h2>
+        
+        <p class="text-sm mb-4">Verifique linha a linha o que está sendo exigido. Uma certidão vencida derruba a melhor proposta técnica do mundo.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 checklist-item text-xs">
+            <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2 border-b border-gray-300 pb-1">JURÍDICA</h4>
+                <label class="flex items-start py-1"><input type="checkbox"> Contrato Social / Estatuto</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Documentos dos Sócios</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Declarações Iniciais</label>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2 border-b border-gray-300 pb-1">FISCAL E TRABALHISTA</h4>
+                <label class="flex items-start py-1"><input type="checkbox"> Receita Federal / INSS</label>
+                <label class="flex items-start py-1"><input type="checkbox"> FGTS (CRF)</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Trabalhista (CNDT)</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Estadual / Municipal</label>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2 border-b border-gray-300 pb-1">ECONÔMICO-FINANCEIRA</h4>
+                <label class="flex items-start py-1"><input type="checkbox"> Balanço Patrimonial</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Índices (SG, LC, ILG)</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Patrimônio Líquido/Capital</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Certidão Neg. de Falência</label>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2 border-b border-gray-300 pb-1">QUALIFICAÇÃO TÉCNICA</h4>
+                <label class="flex items-start py-1"><input type="checkbox"> Atestados (Quantitativos OK?)</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Registro Profissional (CREA/CRA)</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Certificações / ISO</label>
+                <label class="flex items-start py-1"><input type="checkbox"> Instalações/Equipamentos</label>
+            </div>
+        </div>
+        
+        <div class="mt-6 bg-alert-red-bg p-4 rounded border border-alert-red text-sm text-red-900">
+            <strong>ATENÇÃO:</strong> Não conclua que uma exigência é ilegal simplesmente porque parece elevada. Compare a exigência com o objeto, a justificativa e a jurisprudência. Se parecer desproporcional à complexidade do bem/serviço, <strong>ESCALE PARA O JURÍDICO</strong>.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 9 -->
+    <section id="cap9" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 flex items-center">
+            <span class="bg-ivory text-imperial w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">9</span>
+            Auditoria MEI, ME e EPP (LC 123/2006)
+        </h2>
+        
+        <p class="text-sm mb-4 font-light">Não presuma percentuais ou limites sem verificar a hipótese legal concreta e a regulamentação do órgão.</p>
+        
+        <div class="bg-white text-night p-6 rounded-lg checklist-item text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+                <label class="flex items-center"><input type="checkbox"> A empresa está enquadrada corretamente?</label>
+                <label class="flex items-center"><input type="checkbox"> O benefício é aplicável a esta contratação?</label>
+                <label class="flex items-center"><input type="checkbox"> O edital reconheceu o benefício legal?</label>
+                <label class="flex items-center text-imperial font-bold"><input type="checkbox"> Há algum Lote/Item Exclusivo (até limite legal)?</label>
+                <label class="flex items-center text-imperial font-bold"><input type="checkbox"> Há Cota Reservada (até 25%) em bens divisíveis?</label>
+                <label class="flex items-center"><input type="checkbox"> Regras de empate/preferência estão claras?</label>
+                <label class="flex items-center"><input type="checkbox"> Regularização fiscal tardia está prevista?</label>
+                <label class="flex items-center"><input type="checkbox"> Se houve afastamento do benefício, há justificativa expressa?</label>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 10 -->
+    <section id="cap10" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">10</span>
+            Análise Comercial e Financeira
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-white p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-brazilian-real-sign text-bronze mr-2"></i> PREÇO</h4>
+                <p class="text-xs text-gray-600 mb-1">Qual o valor máximo aceito?</p>
+                <p class="text-xs text-gray-600 mb-1">O cálculo interno cobriu custos, impostos, logística e BDI (lucro)?</p>
+                <p class="text-xs text-gray-600">A margem compensa o risco?</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-money-bill-transfer text-bronze mr-2"></i> PAGAMENTO E GARANTIAS</h4>
+                <p class="text-xs text-gray-600 mb-1">Qual o prazo e condição de pagamento?</p>
+                <p class="text-xs text-gray-600 mb-1">Como é a rotina de medição e aceite?</p>
+                <p class="text-xs text-gray-600">Exige garantia da proposta ou contratual? Avalie o impacto no caixa.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded border-t-4 border-alert-red">
+                <h4 class="font-bold text-alert-red mb-2"><i class="fa-solid fa-gavel text-alert-red mr-2"></i> PENALIDADES</h4>
+                <p class="text-xs text-gray-600 mb-1">Quais as hipóteses de multa?</p>
+                <p class="text-xs text-gray-600 mb-1">Os percentuais são confiscatórios?</p>
+                <p class="text-xs text-gray-600 font-bold text-imperial">Decisão: A empresa consegue executar com margem e segurança?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 11 -->
+    <section id="cap11" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">11</span>
+            Análise Técnica (Checklist de Capacidade)
+        </h2>
+        
+        <div class="columns-1 md:columns-2 gap-8 checklist-item text-sm">
+            <label class="flex items-center mb-2"><input type="checkbox"> Atendemos integralmente à especificação?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Existe requisito que nossa solução NÃO atende?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Existe necessidade de adaptação de produto?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Temos os atestados quantitativamente?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Temos as certificações técnicas válidas?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Conseguimos comprovar TUDO via documento?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Temos equipe e equipamentos mobilizáveis?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Conseguimos cumprir os prazos e SLAs de entrega?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> O local de execução/logística é viável?</label>
+            <label class="flex items-center mb-2"><input type="checkbox"> Existem riscos técnicos ocultos (ex: solo instável em obra)?</label>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 12 -->
+    <section id="cap12" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-magnifying-glass"></i></span>
+            Auditoria de Consistência (Inconsistências)
+        </h2>
+        
+        <p class="text-sm text-red-800 mb-4 font-bold">CRUZAMENTO DE DOCUMENTOS: Edital × TR × ETP × Anexos × Minuta × Planilhas × Sistema.</p>
+        
+        <div class="bg-white p-5 rounded border border-red-200 mb-4 text-sm">
+            <h4 class="font-bold text-imperial mb-2">O QUE PROCURAR (Exemplos Comuns):</h4>
+            <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                <li>Edital pede 30 dias de validade da proposta; Sistema eletrônico exige 60 dias.</li>
+                <li>TR exige atestado de 500 unidades; Edital exige 1000 unidades.</li>
+                <li>Critérios contraditórios entre lotes e itens gerais.</li>
+                <li>Exigência bizarra não relacionada ao objeto (erro de "copia e cola" do órgão).</li>
+            </ul>
+        </div>
+        
+        <div class="bg-prov-yellow p-3 rounded text-sm text-yellow-900 font-bold">
+            <i class="fa-solid fa-pen-to-square mr-2"></i> PROVIDÊNCIA: Registre (Documento + Item + Trecho + Problema + Impacto). Avalie Esclarecimento.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 13 E 14 -->
+    <section class="mb-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div id="cap13" class="bg-ivory rounded-xl shadow-sm p-6 border-t-4 border-monitor-blue">
+            <h2 class="font-cinzel text-xl text-blue-900 font-bold mb-4">13. Pedido de Esclarecimento</h2>
+            <p class="text-xs text-gray-600 mb-4">Evite transformar todo questionamento em acusação de ilegalidade. Use para obter clareza.</p>
+            
+            <h4 class="font-bold text-sm text-imperial mb-2">UTILIZE QUANDO HOUVER:</h4>
+            <ul class="text-xs space-y-1 mb-4 list-disc pl-4">
+                <li>Dúvida objetiva ou ambiguidade.</li>
+                <li>Informação contraditória ou erro material.</li>
+                <li>Necessidade de interpretação segura de um requisito.</li>
+            </ul>
+            
+            <h4 class="font-bold text-sm text-imperial mb-2">ESTRUTURA DO PEDIDO:</h4>
+            <ol class="text-xs space-y-1 list-decimal pl-4 bg-white p-3 rounded border border-gray-200">
+                <li>Identifique o ponto (Documento e Página).</li>
+                <li>Cite o item exato.</li>
+                <li>Explique a dúvida de forma cortês.</li>
+                <li>Formule pergunta objetiva (Sim/Não ou Como).</li>
+                <li><strong>Protocole e Monitore a resposta (Data no Painel).</strong></li>
+            </ol>
+        </div>
+        
+        <div id="cap14" class="bg-ivory rounded-xl shadow-sm p-6 border-t-4 border-alert-red">
+            <h2 class="font-cinzel text-xl text-red-900 font-bold mb-4">14. Impugnação Estratégica</h2>
+            <p class="text-xs text-gray-600 mb-4">Medida jurídica séria. Requer análise fundamentada baseada no regime do órgão.</p>
+            
+            <h4 class="font-bold text-sm text-imperial mb-2">AVALIE QUANDO HOUVER INDÍCIOS DE:</h4>
+            <ul class="text-xs space-y-1 mb-4 list-disc pl-4 text-red-800">
+                <li>Restrição injustificada à competitividade (Ilegalidade).</li>
+                <li>Violação à isonomia ou exigência desproporcional.</li>
+                <li>Tratamento inadequado à LC 123/2006 (ME/EPP).</li>
+                <li>Regra que comprometa a execução do contrato.</li>
+            </ul>
+            
+            <h4 class="font-bold text-sm text-imperial mb-2">FLUXO DE AÇÃO:</h4>
+            <div class="text-[10px] sm:text-xs font-mono bg-white p-3 rounded border border-gray-200">
+                Identificou problema &rarr; Confirme texto &rarr; Registre fundamento &rarr; <span class="bg-gray-200 px-1 font-bold">Acione Jurídico</span> &rarr; Verifique Prazo &rarr; Defina Estratégia &rarr; Protocole &rarr; Guarde Comprovante.
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 15 -->
+    <section id="cap15" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 flex flex-col items-center">
+        <h2 class="font-cinzel text-2xl text-bronze font-bold mb-6 text-center">15. Árvore de Decisão: Esclarecimento ou Impugnação?</h2>
+        
+        <div class="w-full max-w-3xl space-y-3 font-medium text-sm">
+            <div class="flex items-center justify-between bg-white/10 p-3 rounded border border-bronze/30">
+                <span>É apenas uma dúvida de interpretação de leitura?</span>
+                <span class="bg-monitor-blue text-white px-3 py-1 rounded shadow">ESCLARECIMENTO</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/10 p-3 rounded border border-bronze/30">
+                <span>Há contradição de datas, valores ou erro material de digitação?</span>
+                <span class="bg-monitor-blue text-white px-3 py-1 rounded shadow">ESCLARECIMENTO / CORREÇÃO</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/10 p-3 rounded border border-bronze/30">
+                <span>Existe possível irregularidade ou quebra da isonomia legal?</span>
+                <span class="bg-gray-300 text-gray-900 px-3 py-1 rounded shadow font-bold">ESCALAR JURÍDICO</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/10 p-3 rounded border border-alert-red/50">
+                <span>Existe possível restrição injustificada impedindo você de competir?</span>
+                <span class="bg-alert-red text-white px-3 py-1 rounded shadow">ANÁLISE JUR. + IMPUGNAÇÃO</span>
+            </div>
+        </div>
+        <p class="text-xs text-gray-400 mt-4 text-center">* O problema pode afetar a participação da empresa? TRATE COMO PRIORIDADE. O prazo está vencendo? ESCALAMENTO IMEDIATO.</p>
+    </section>
+
+    <!-- CAPÍTULO 16 -->
+    <section id="cap16" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">16</span>
+            Distribuição Interna da Análise
+        </h2>
+        
+        <p class="text-sm mb-4">A inteligência de licitação não opera em silos. Distribua a análise criticamente:</p>
+        
+        <div class="overflow-x-auto rounded border border-gray-200 shadow-sm">
+            <table class="w-full text-left text-sm table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-3 w-1/3">Área (Departamento)</th>
+                        <th class="p-3 w-2/3">Foco da Análise / O que deve responder</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Comercial / Consultor</td><td class="p-3">Estratégia, concorrência, atratividade da oportunidade.</td></tr>
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Técnico / Engenharia</td><td class="p-3">Objeto, especificações, capacidade de entrega, SLAs.</td></tr>
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Financeiro / Precificação</td><td class="p-3">Preço referencial, margem, custos operacionais, garantias, impostos.</td></tr>
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Jurídico / Compliance</td><td class="p-3">Legalidade, formulação de impugnação, riscos contratuais.</td></tr>
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Operacional / Logística</td><td class="p-3">Prazos de entrega, frete, viabilidade do local de execução.</td></tr>
+                    <tr class="border-b"><td class="p-3 font-bold border-r">Documental</td><td class="p-3">Habilitação fiscal, emissão de certidões, cadastro no sistema.</td></tr>
+                    <tr><td class="p-3 font-bold border-r bg-imperial text-bronze">Gestão (Key Account)</td><td class="p-3 bg-imperial text-ivory font-bold">Consolida respostas e define GO / NO-GO.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 17 -->
+    <section id="cap17" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">17</span>
+            Plano de Ação Após Publicação
+        </h2>
+        
+        <p class="text-sm mb-4">Utilize este quadro para monitorar o andamento das tarefas de preparação da proposta.</p>
+        
+        <div class="overflow-x-auto rounded border border-gray-300">
+            <table class="w-full text-left text-xs font-medium">
+                <thead class="bg-gray-100 text-imperial">
+                    <tr>
+                        <th class="p-2 border-b">Ação a Executar</th>
+                        <th class="p-2 border-b">Responsável</th>
+                        <th class="p-2 border-b">Prazo Interno</th>
+                        <th class="p-2 border-b">Prazo Oficial</th>
+                        <th class="p-2 border-b text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Baixar edital e anexos</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Analisar requisitos técnicos</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Analisar jurídico/multas</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Conferir enquadramento ME/EPP</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Auditar Habilitação Fiscal/Téc.</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Formação de Preço (BDI)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b bg-ivory"><td class="p-2 font-bold text-imperial">Decidir GO / NO-GO</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2 text-blue-800">Enviar Pedido Esclarecimento</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2 text-red-800">Protocolar Impugnação</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Preparar Proposta (Documento)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="border-b hover:bg-gray-50"><td class="p-2">Revisar Proposta (2ª Pessoa)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                    <tr class="hover:bg-alert-red-bg"><td class="p-2 font-bold text-alert-red">Enviar Proposta Sistema (Fatal)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 text-center text-gray-300"><i class="fa-solid fa-circle"></i></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 18 -->
+    <section id="cap18" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-2 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 flex items-center">
+            <span class="bg-ivory text-imperial w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">18</span>
+            GO / NO-GO da Fase 02
+        </h2>
+        
+        <p class="text-sm mb-6">Após as análises, a decisão tática não pode ser subjetiva. Responda:</p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs mb-8 text-gray-300">
+            <div><strong class="text-white">OBJETO:</strong> Atendemos?</div>
+            <div><strong class="text-white">TÉCNICO:</strong> Comprovamos?</div>
+            <div><strong class="text-white">DOCS:</strong> Habilitados?</div>
+            <div><strong class="text-white">PREÇO:</strong> Existe margem?</div>
+            <div><strong class="text-white">OPERAÇÃO:</strong> Executamos?</div>
+            <div><strong class="text-white">JURÍDICO:</strong> Risco aceitável?</div>
+            <div><strong class="text-white">PRAZOS:</strong> Cumprimos?</div>
+            <div><strong class="text-white">ME/EPP:</strong> Há benefício?</div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-4 justify-center items-stretch">
+            <div class="flex-1 bg-opp-green text-imperial p-4 rounded text-center border-4 border-green-600">
+                <h3 class="font-cinzel text-2xl font-bold mb-2">GO</h3>
+                <p class="text-xs font-medium">Condições ideais. Mobilizar força total para preparar a proposta e documentação.</p>
+            </div>
+            
+            <div class="flex-1 bg-prov-yellow text-imperial p-4 rounded text-center border-4 border-yellow-600">
+                <h3 class="font-cinzel text-2xl font-bold mb-2">GO CONDICIONADO</h3>
+                <p class="text-xs font-medium">Avança SOMENTE SE pendências forem resolvidas no prazo (ex: certidão sair a tempo, resposta de impugnação favorável).</p>
+            </div>
+            
+            <div class="flex-1 bg-alert-red text-white p-4 rounded text-center border-4 border-red-900">
+                <h3 class="font-cinzel text-2xl font-bold mb-2">NO-GO</h3>
+                <p class="text-xs font-medium">Risco elevado ou margem predatória. Abortar participação para poupar recursos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 19 -->
+    <section id="cap19" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">19</span>
+            Registro Obrigatório no CRM
+        </h2>
+        
+        <p class="text-sm mb-4">Se não está no CRM, a oportunidade não existe para a gestão. O consultor responsável DEVE preencher:</p>
+        
+        <div class="bg-white p-6 rounded border border-gray-300 font-mono text-[11px] sm:text-xs grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-8">
+            <p>Órgão: ____________________</p>
+            <p>Valor Estimado: ____________</p>
+            <p>Processo: __________________</p>
+            <p>Itens/Lotes: _______________</p>
+            <p>Objeto: ____________________</p>
+            <p>Critério: __________________</p>
+            <p>Edital nº: _________________</p>
+            <p>Modo Disputa: ______________</p>
+            <p>Link Oficial: ______________</p>
+            <p>Regime Jurídico: ___________</p>
+            <p>Data de Publ.: ___/___/___</p>
+            <p>Prazo Esclarec.: ___/___/___</p>
+            <p>Sistema: ___________________</p>
+            <p>Prazo Impugnaç.: ___/___/___</p>
+            <p class="text-alert-red font-bold">Sessão/Proposta: ___/___/___</p>
+            <p>ME/EPP: Cota/Exc/Geral ____</p>
+            <p class="mt-4 col-span-full border-t border-dashed border-gray-300 pt-2"></p>
+            <p>Principais Riscos: ____________________________________________________</p>
+            <p>Principais Oportunidades: _____________________________________________</p>
+            <p>Pendências Téc/Doc: ___________________________________________________</p>
+            <p>Pendências Fin/Jur: ___________________________________________________</p>
+            <p class="font-bold text-imperial mt-2">GO/NO-GO: [  ] GO   [  ] NO-GO   [  ] CONDICIONADO</p>
+            <p class="font-bold text-imperial mt-2">Responsável: _________________ Próxima Ação: ___/___/___</p>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 20 -->
+    <section id="cap20" class="bg-white rounded-xl shadow-sm p-8 mb-10 border-t-8 border-bronze">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">20</span>
+            Dossiê de Análise do Edital (Entregável)
+        </h2>
+        
+        <p class="text-sm mb-4">Ao concluir a auditoria do edital, o colaborador DEVE entregar o <strong>Dossiê de Inteligência — Fase 02</strong> estruturado. Este é o documento oficial que atesta a sua análise e apoia a decisão da Diretoria ou Cliente.</p>
+        
+        <div class="bg-gray-50 p-6 rounded border border-gray-200 columns-1 sm:columns-2 gap-8 text-xs text-imperial font-medium">
+            <ul class="list-disc pl-4 space-y-2 mb-4 break-inside-avoid">
+                <li>Identificação do certame</li>
+                <li>Resumo executivo</li>
+                <li>Mapa de prazos fatais</li>
+                <li>Análise do objeto e exigências</li>
+                <li>Análise dos itens/lotes</li>
+                <li>Análise técnica (capacidade)</li>
+                <li>Análise documental (habilitação)</li>
+                <li>Análise econômico-financeira</li>
+                <li>Análise tática ME/EPP</li>
+            </ul>
+            <ul class="list-disc pl-4 space-y-2 break-inside-avoid">
+                <li class="text-alert-red">Riscos contratuais e logísticos</li>
+                <li class="text-opp-green">Oportunidades de negócio</li>
+                <li>Erros e inconsistências do edital</li>
+                <li>Esclarecimentos recomendados</li>
+                <li>Fundamentos p/ possível impugnação</li>
+                <li class="text-bronze">Pendências (O que falta providenciar?)</li>
+                <li>Responsáveis e Prazos internos</li>
+                <li class="text-lg font-cinzel font-bold mt-2">RECOMENDAÇÃO: GO/NO-GO</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 21 -->
+    <section id="cap21" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center border-b border-bronze/30 pb-4">
+            21. CHECKLIST FINAL: ANTES DO ENVIO DA PROPOSTA
+        </h2>
+        
+        <p class="text-center mb-8 text-sm">Realize dupla conferência (peer review). Um erro aqui desclassifica a empresa e joga todo o trabalho da Fase 01 e 02 no lixo.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs checklist-item bg-white/10 p-6 rounded border border-bronze/20">
+            <label class="flex items-center"><input type="checkbox"> Edital e anexos conferidos?</label>
+            <label class="flex items-center"><input type="checkbox"> Houve aditamento ou retificação?</label>
+            <label class="flex items-center"><input type="checkbox"> Prazos fatais conferidos?</label>
+            <label class="flex items-center"><input type="checkbox"> Esclarecimentos do Órgão lidos?</label>
+            <label class="flex items-center"><input type="checkbox"> Respostas de impugnação conferidas?</label>
+            <label class="flex items-center"><input type="checkbox"> Proposta atende 100% ao edital?</label>
+            <label class="flex items-center text-bronze font-bold"><input type="checkbox"> Quantitativos de itens conferidos?</label>
+            <label class="flex items-center text-bronze font-bold"><input type="checkbox"> Preços unitários e totais conferidos?</label>
+            <label class="flex items-center text-bronze font-bold"><input type="checkbox"> Impostos e margem revisados?</label>
+            <label class="flex items-center"><input type="checkbox"> Validade da proposta (ex: 60 dias) OK?</label>
+            <label class="flex items-center"><input type="checkbox"> Toda documentação de habilitação OK?</label>
+            <label class="flex items-center"><input type="checkbox"> Certidões válidas até o dia da sessão?</label>
+            <label class="flex items-center"><input type="checkbox"> Opção ME/EPP marcada corretamente?</label>
+            <label class="flex items-center"><input type="checkbox"> Declarações do sistema assinaladas?</label>
+            <label class="flex items-center"><input type="checkbox"> Assinaturas digitais/físicas conferidas?</label>
+            <label class="flex items-center"><input type="checkbox"> Arquivo (PDF) gerado no formato correto?</label>
+            <label class="flex items-center"><input type="checkbox"> Tamanho do arquivo dentro do limite?</label>
+            <label class="flex items-center text-opp-green font-bold"><input type="checkbox"> Envio finalizado no sistema no prazo?</label>
+            <label class="flex items-center text-opp-green font-bold"><input type="checkbox"> Comprovante de recibo de envio salvo?</label>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 22 -->
+    <section id="cap22" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-2xl text-red-900 font-bold mb-6 text-center">22. NÃO PERCA A LICITAÇÃO POR ERRO OPERACIONAL</h2>
+        <p class="text-sm text-center text-red-800 mb-6">Gestão de Risco: Os erros mais comuns que dizimam a competitividade da empresa.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 PRAZO NÃO REGISTRADO</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> Perder esclarecimento, impugnação ou envio.<br><strong>Prevenção:</strong> Registrar <em>imediatamente</em> no controle.</p>
+            </div>
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 EDITAL DESATUALIZADO</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> Preparar proposta com regra que foi alterada ontem.<br><strong>Prevenção:</strong> Conferir versão e avisos no dia D-1.</p>
+            </div>
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 ANEXO NÃO ANALISADO</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> Requisito caro escondido em um "Anexo III".<br><strong>Prevenção:</strong> Checklist forçado de download de anexos.</p>
+            </div>
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 RESPOSTA DO ÓRGÃO IGNORADA</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> O órgão alterou uma especificação via Esclarecimento e você não viu.<br><strong>Prevenção:</strong> Revisar portal horas antes do envio.</p>
+            </div>
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 DOCUMENTAÇÃO VENCIDA</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> Inabilitação sumária no momento da sessão.<br><strong>Prevenção:</strong> Conferir validade na data de abertura do certame.</p>
+            </div>
+            <div class="bg-white p-4 rounded border border-red-200">
+                <span class="font-bold text-red-700 block mb-1">🚨 ÚLTIMO MINUTO</span>
+                <p class="text-xs text-gray-700"><strong>Risco:</strong> Indisponibilidade do Gov.br, queda de internet.<br><strong>Prevenção:</strong> Envio protocolado D-1 (um dia antes do limite).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 23 -->
+    <section id="cap23" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-l-8 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-4 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">23</span>
+            A Regra dos 3 Controles
+        </h2>
+        <p class="text-sm text-gray-700 mb-6">Uma atividade crítica na Fase 02 só é considerada "CONCLUÍDA" se passar por estes três controles de verificação:</p>
+        
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+            <div class="bg-white p-5 rounded-lg border-2 border-bronze text-center w-full md:w-1/3 shadow">
+                <i class="fa-solid fa-clock text-3xl text-imperial mb-2"></i>
+                <h4 class="font-bold text-imperial">CONTROLE 1: PRAZO</h4>
+                <p class="text-xs text-gray-600 mt-2">Quando exatamente precisa ser feito? (Data e Hora parametrizadas).</p>
+            </div>
+            <i class="fa-solid fa-plus text-2xl text-bronze hidden md:block"></i>
+            <div class="bg-white p-5 rounded-lg border-2 border-bronze text-center w-full md:w-1/3 shadow">
+                <i class="fa-solid fa-user-check text-3xl text-imperial mb-2"></i>
+                <h4 class="font-bold text-imperial">CONTROLE 2: RESPONSÁVEL</h4>
+                <p class="text-xs text-gray-600 mt-2">Quem pessoa física (nome) tem a posse e obrigação de executar a tarefa?</p>
+            </div>
+            <i class="fa-solid fa-plus text-2xl text-bronze hidden md:block"></i>
+            <div class="bg-white p-5 rounded-lg border-2 border-opp-green text-center w-full md:w-1/3 shadow">
+                <i class="fa-solid fa-file-circle-check text-3xl text-green-700 mb-2"></i>
+                <h4 class="font-bold text-green-800">CONTROLE 3: COMPROVANTE</h4>
+                <p class="text-xs text-gray-600 mt-2">Como provar que foi feito? (Ex: PDF do recibo de envio salvo na rede).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 24 -->
+    <section id="cap24" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">24</span>
+            Diferenças Entre os Regimes na Fase 02
+        </h2>
+        
+        <p class="text-sm mb-4">Atenção exclusiva às nuances que alteram a rotina de análise do edital.</p>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                    <tr class="bg-imperial text-ivory font-bold">
+                        <th class="p-3 border">Regime Legal</th>
+                        <th class="p-3 border">O que muda na Análise da Fase 02?</th>
+                        <th class="p-3 border">Cuidados Operacionais</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial bg-gray-50">Lei 14.133/2021<br><span class="text-xs font-normal text-gray-500">(Geral)</span></td>
+                        <td class="p-3 border text-xs">Prazos de resposta de impugnação (3 dias úteis), rito procedimental claro. O portal PNCP é mandatório.</td>
+                        <td class="p-3 border text-xs">Atenção redobrada aos novos institutos (ex: diálogo competitivo, lances abertos e fechados combinados).</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial">Lei 13.303/2016<br><span class="text-xs font-normal text-gray-500">(Estatais)</span></td>
+                        <td class="p-3 border text-xs"><strong>Regulamento Interno.</strong> A lei é um esqueleto. Cada Estatal tem seu RILC. Muitas vezes o orçamento é sigiloso.</td>
+                        <td class="p-3 border text-xs text-alert-red font-bold">Nunca presuma a regra. Leia o Regulamento daquela Estatal específica e entenda o portal que ela usa (ex: Petronect).</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 border font-bold text-imperial bg-gray-50">LC 123/2006<br><span class="text-xs font-normal text-gray-500">(ME / EPP)</span></td>
+                        <td class="p-3 border text-xs">Dita regras de exclusividade, cotas e preferência, mas não sobrepõe regras técnicas de habilitação (exceto regularidade fiscal tardia).</td>
+                        <td class="p-3 border text-xs">Verifique a <em>aplicação concreta</em>. O órgão justificou não usar a cota exclusiva? Se não, escale jurídico.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 25 -->
+    <section id="cap25" class="bg-ivory rounded-xl shadow-sm p-6 mb-10 border border-gray-300">
+        <h2 class="font-cinzel text-xl text-imperial font-bold mb-3"><i class="fa-solid fa-book-bookmark text-bronze mr-2"></i> 25. Base Legal Estratégica</h2>
+        <p class="text-sm text-gray-700 mb-2">Utilize como fundamentação primordial:</p>
+        <ul class="text-xs text-gray-600 list-disc pl-5 space-y-1">
+            <li>Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos).</li>
+            <li>Lei nº 13.303/2016 (Lei das Estatais) + Regulamentos Internos das Estatais aplicáveis.</li>
+            <li>Lei Complementar nº 123/2006 (Estatuto da Microempresa).</li>
+            <li>Regulamentações, Decretos locais e Portarias (Verifique a normatização específica aplicável ao órgão).</li>
+        </ul>
+        <div class="mt-4 bg-gray-100 p-3 border border-gray-400 rounded text-xs text-gray-800 font-medium">
+            <i class="fa-solid fa-scale-balanced mr-2"></i> <strong>IMPORTANTE:</strong> Não invente artigos, prazos ou regras universais. Quando a regra depender da regulamentação, consulte expressamente o edital e o decreto regulamentador local. Na dúvida, <strong>"Escalar para análise jurídica"</strong>.
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 26 -->
+    <section id="cap26" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-2xl text-bronze font-bold mb-4">26. Comunicação e Postura do Consultor</h2>
+        <p class="text-sm mb-4">Este manual e sua atuação diária seguem uma filosofia clara de comunicação corporativa orientada a ação. Mantenha essa postura ao falar com clientes e equipe.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-medium">
+            <div class="bg-alert-red/20 border border-alert-red/50 p-4 rounded text-red-200">
+                <span class="font-bold text-alert-red block mb-2"><i class="fa-solid fa-xmark mr-1"></i> NÃO UTILIZE (Burocrático/Passivo):</span>
+                "O licitante deverá..."<br>
+                "O consultor deverá observar..."<br>
+                "A lei diz que..."
+            </div>
+            <div class="bg-opp-green/20 border border-opp-green/50 p-4 rounded text-green-100">
+                <span class="font-bold text-opp-green block mb-2"><i class="fa-solid fa-check mr-1"></i> UTILIZE (Direto/Operacional):</span>
+                "Você deve..."<br>
+                "Ao analisar o edital, verifique..."<br>
+                "Analise, Confira, Compare, Registre, Escalione."
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 27 -->
+    <section id="cap27" class="bg-white rounded-xl shadow-sm p-6 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-xl text-imperial font-bold mb-3">27. Padrão de Entregáveis Visuais</h2>
+        <p class="text-sm text-gray-700 mb-2">Nossos relatórios, planilhas e dossiês (como este POP) não são documentos decorativos nem teses jurídicas. Eles mantêm a identidade da Palmeira Licita utilizando:</p>
+        <ul class="text-xs text-gray-600 flex flex-wrap gap-2 mt-3">
+            <li class="bg-gray-100 px-2 py-1 rounded border"><i class="fa-solid fa-check text-bronze mr-1"></i> Checklists</li>
+            <li class="bg-gray-100 px-2 py-1 rounded border"><i class="fa-solid fa-check text-bronze mr-1"></i> Fluxogramas</li>
+            <li class="bg-gray-100 px-2 py-1 rounded border"><i class="fa-solid fa-check text-bronze mr-1"></i> Tabelas de prazos</li>
+            <li class="bg-gray-100 px-2 py-1 rounded border"><i class="fa-solid fa-check text-bronze mr-1"></i> Árvores de decisão</li>
+            <li class="bg-gray-100 px-2 py-1 rounded border"><i class="fa-solid fa-check text-bronze mr-1"></i> Diretivas de "Faça" e "Escale"</li>
+        </ul>
+    </section>
+
+    <!-- CAPÍTULO 28 -->
+    <section id="cap28" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            O Que Não Fazer
+        </h2>
+        <p class="text-sm font-bold text-red-800 mb-4">ERROS OPERACIONAIS QUE VOCÊ NÃO DEVE COMETER:</p>
+        
+        <ul class="space-y-2 text-sm text-red-900">
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não trabalhe com edital sem confirmar a versão</strong> (evite aditivos surpresa).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não ignore anexos</strong> (o "pulo do gato" costuma estar na aba especificações técnicas).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não deixe prazo sem responsável</strong> (se é de todos, não é de ninguém).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não espere o último dia</strong> para uma providência crítica de sistema (certificado digital trava, sistema cai).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não envie proposta sem revisão</strong> (de preferência, revisão cruzada com colega).</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não presuma que a regra é igual</strong> à de outro edital da mesma prefeitura.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não ignore respostas aos esclarecimentos</strong> feitos por outras empresas. O órgão pode mudar o escopo ali.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não trate uma suspeita como ilegalidade</strong> sem antes fazer uma análise embasada.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não protocole impugnação sem avaliação jurídica</strong> nas matérias que exijam.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não deixe o CRM desatualizado.</strong> A informação presa na sua cabeça não salva o negócio.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> <strong>Não considere uma tarefa concluída sem ter o comprovante</strong> (recibo salvo na pasta do cliente).</li>
+        </ul>
+    </section>
+
+    <!-- CAPÍTULO 29 -->
+    <section id="cap29" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center border-b border-bronze/30 pb-4">
+            29. CHECKLIST FINAL DA FASE 02
+        </h2>
+        
+        <p class="text-center mb-8 text-sm">Antes de considerar o planejamento concluído e focar apenas na disputa, certifique-se:</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs checklist-item">
+            <label class="flex items-center"><input type="checkbox"> Localizei a publicação oficial?</label>
+            <label class="flex items-center"><input type="checkbox"> Baixei o edital e TODOS os anexos?</label>
+            <label class="flex items-center"><input type="checkbox"> Confirmei a versão vigente?</label>
+            <label class="flex items-center"><input type="checkbox"> Registrei a oportunidade no CRM?</label>
+            <label class="flex items-center"><input type="checkbox"> Identifiquei o regime jurídico?</label>
+            <label class="flex items-center"><input type="checkbox"> Identifiquei modalidade/procedimento?</label>
+            <label class="flex items-center"><input type="checkbox"> Identifiquei critério de julgamento?</label>
+            <label class="flex items-center"><input type="checkbox"> Identifiquei modo de disputa?</label>
+            <label class="flex items-center text-bronze font-bold"><input type="checkbox"> Registrei todos os prazos?</label>
+            <label class="flex items-center"><input type="checkbox"> Conferi a forma de contagem (Dias/Úteis)?</label>
+            <label class="flex items-center"><input type="checkbox"> Analisei objeto e itens?</label>
+            <label class="flex items-center"><input type="checkbox"> Analisei requisitos técnicos e habilitação?</label>
+            <label class="flex items-center"><input type="checkbox"> Analisei condições financeiras, multas e garantias?</label>
+            <label class="flex items-center"><input type="checkbox"> Analisei MEI/ME/EPP?</label>
+            <label class="flex items-center"><input type="checkbox"> Identifiquei erros ou inconsistências?</label>
+            <label class="flex items-center"><input type="checkbox"> Avaliei necessidade de esclarecimento/impugnação?</label>
+            <label class="flex items-center"><input type="checkbox"> Acionei o jurídico quando necessário?</label>
+            <label class="flex items-center"><input type="checkbox"> Distribuí as tarefas c/ responsáveis e prazos?</label>
+            <label class="flex items-center"><input type="checkbox"> Preparei a proposta e a documentação?</label>
+            <label class="flex items-center"><input type="checkbox"> Realizei revisão cruzada?</label>
+            <label class="flex items-center"><input type="checkbox"> Registrei os comprovantes de envio?</label>
+            <label class="flex items-center text-opp-green font-bold"><input type="checkbox"> A empresa está pronta para a sessão?</label>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 30 -->
+    <section id="cap30" class="bg-white rounded-xl shadow-sm p-8 mb-10 border-t-8 border-bronze">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 text-center">30. Resultado Esperado</h2>
+        <p class="text-sm text-center mb-8">Ao concluir esta Fase, você deverá ter transformado o calhamaço do Edital em um plano operacional tático de participação. Este é o fluxo do seu sucesso:</p>
+        
+        <div class="flex flex-col items-center space-y-2 text-xs font-bold text-imperial max-w-lg mx-auto">
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">EDITAL PUBLICADO</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">CAPTURAR DOCUMENTOS</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">MAPEAR PRAZOS</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">ANALISAR EDITAL (VISÃO GERAL)</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-alert-red-bg text-red-900 px-6 py-2 rounded-full w-full text-center border border-alert-red">IDENTIFICAR RISCOS</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-opp-green-bg text-green-900 px-6 py-2 rounded-full w-full text-center border border-opp-green">IDENTIFICAR OPORTUNIDADES</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">VERIFICAR MEI/ME/EPP</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-prov-yellow-bg text-yellow-900 px-6 py-2 rounded-full w-full text-center border border-prov-yellow">ANALISAR ESCLARECIMENTOS / IMPUGNAÇÃO</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">DISTRIBUIR TAREFAS INTERNAS</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">PREPARAR PROPOSTA E HABILITAÇÃO</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-gray-100 px-6 py-2 rounded-full w-full text-center border border-gray-300">REVISAR (PEER REVIEW)</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-imperial text-ivory px-6 py-2 rounded-full w-full text-center border border-bronze">CONTROLAR ENVIO</div>
+            <i class="fa-solid fa-arrow-down text-bronze"></i>
+            <div class="bg-bronze text-imperial px-6 py-2 rounded-full w-full text-center font-cinzel text-lg">ENTRAR NA SESSÃO</div>
+            <i class="fa-solid fa-arrow-down text-bronze text-xl mt-4 mb-2"></i>
+        </div>
+    </section>
+
+    <!-- Footer Sign-off -->
+    <footer class="text-center py-12 mt-4 border-t border-gray-300">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Icon" class="h-16 mx-auto mb-6 opacity-75">
+        <p class="text-imperial font-bold text-2xl font-cinzel">Material Confidencial para uso Interno</p>
+        <p class="text-gray-500 mt-2 font-medium">Atenção, sua divulgação fere o sigilo interno da empresa.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

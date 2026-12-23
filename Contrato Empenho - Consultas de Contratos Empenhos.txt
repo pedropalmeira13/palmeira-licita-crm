@@ -1,0 +1,392 @@
+Contrato/Empenho
+GET
+/v1/contratos
+Consultar Contratos por Data de Publicação
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+cnpjOrgao
+string
+(query)
+cnpjOrgao
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+usuarioId
+integer($int64)
+(query)
+usuarioId
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "numeroControlePncpAta": "string",
+      "numeroControlePncpCompra": "string",
+      "codigoPaisFornecedor": "string",
+      "orgaoEntidade": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "anoContrato": 0,
+      "sequencialContrato": 0,
+      "dataAtualizacao": "2026-11-27T15:06:55.024Z",
+      "dataAssinatura": "2026-11-27",
+      "dataVigenciaInicio": "2026-11-27",
+      "dataVigenciaFim": "2026-11-27",
+      "dataPublicacaoPncp": "2026-11-27T15:06:55.024Z",
+      "dataAtualizacaoGlobal": "2026-11-27T15:06:55.024Z",
+      "emendaParlamentar": true,
+      "processo": "string",
+      "informacaoComplementar": "string",
+      "unidadeOrgao": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "orgaoSubRogado": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "unidadeSubRogada": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "numeroControlePNCP": "string",
+      "tipoPessoa": "PJ",
+      "niFornecedor": "string",
+      "nomeRazaoSocialFornecedor": "string",
+      "receita": true,
+      "numeroParcelas": 0,
+      "numeroRetificacao": 0,
+      "temRemanejamento": true,
+      "frutoAdesao": true,
+      "tipoContrato": {
+        "id": 0,
+        "nome": "string"
+      },
+      "numeroContratoEmpenho": "string",
+      "categoriaProcesso": {
+        "id": 0,
+        "nome": "string"
+      },
+      "tipoPessoaSubContratada": "PJ",
+      "niFornecedorSubContratado": "string",
+      "nomeFornecedorSubContratado": "string",
+      "objetoContrato": "string",
+      "valorInicial": 0,
+      "valorParcela": 0,
+      "valorGlobal": 0,
+      "valorAcumulado": 0,
+      "identificadorCipi": "string",
+      "urlCipi": "string",
+      "usuarioNome": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+
+GET
+/v1/contratos/atualizacao
+Consultar Contratos/Empenhos por Data de Atualização Global
+
+Parameters
+Try it out
+Name	Description
+dataInicial *
+string
+(query)
+Formato: yyyyMMdd
+
+dataInicial
+dataFinal *
+string
+(query)
+Formato: yyyyMMdd
+
+dataFinal
+cnpjOrgao
+string
+(query)
+cnpjOrgao
+codigoUnidadeAdministrativa
+string
+(query)
+codigoUnidadeAdministrativa
+usuarioId
+integer($int64)
+(query)
+usuarioId
+pagina *
+integer($int32)
+(query)
+pagina
+tamanhoPagina
+integer($int32)
+(query)
+tamanhoPagina
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+*/*
+Controls Accept header.
+Example Value
+Schema
+
+{
+  "data": [
+    {
+      "numeroControlePncpAta": "string",
+      "numeroControlePncpCompra": "string",
+      "codigoPaisFornecedor": "string",
+      "orgaoEntidade": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "anoContrato": 0,
+      "sequencialContrato": 0,
+      "dataAtualizacao": "2026-11-27T15:07:40.168Z",
+      "dataAssinatura": "2026-11-27",
+      "dataVigenciaInicio": "2026-11-27",
+      "dataVigenciaFim": "2026-11-27",
+      "dataPublicacaoPncp": "2026-11-27T15:07:40.168Z",
+      "dataAtualizacaoGlobal": "2026-11-27T15:07:40.168Z",
+      "emendaParlamentar": true,
+      "processo": "string",
+      "informacaoComplementar": "string",
+      "unidadeOrgao": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "orgaoSubRogado": {
+        "cnpj": "string",
+        "razaoSocial": "string",
+        "poderId": "string",
+        "esferaId": "string"
+      },
+      "unidadeSubRogada": {
+        "ufNome": "string",
+        "ufSigla": "string",
+        "municipioNome": "string",
+        "codigoIbge": "string",
+        "codigoUnidade": "string",
+        "nomeUnidade": "string"
+      },
+      "numeroControlePNCP": "string",
+      "tipoPessoa": "PJ",
+      "niFornecedor": "string",
+      "nomeRazaoSocialFornecedor": "string",
+      "receita": true,
+      "numeroParcelas": 0,
+      "numeroRetificacao": 0,
+      "temRemanejamento": true,
+      "frutoAdesao": true,
+      "tipoContrato": {
+        "id": 0,
+        "nome": "string"
+      },
+      "numeroContratoEmpenho": "string",
+      "categoriaProcesso": {
+        "id": 0,
+        "nome": "string"
+      },
+      "tipoPessoaSubContratada": "PJ",
+      "niFornecedorSubContratado": "string",
+      "nomeFornecedorSubContratado": "string",
+      "objetoContrato": "string",
+      "valorInicial": 0,
+      "valorParcela": 0,
+      "valorGlobal": 0,
+      "valorAcumulado": 0,
+      "identificadorCipi": "string",
+      "urlCipi": "string",
+      "usuarioNome": "string"
+    }
+  ],
+  "totalRegistros": 0,
+  "totalPaginas": 0,
+  "numeroPagina": 0,
+  "paginasRestantes": 0,
+  "empty": true
+}
+
+	
+No Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+400	
+Bad Request
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+401	
+Unauthorized
+
+Media type
+
+*/*
+Example Value
+Schema
+string
+No links
+422	
+Unprocessable Content
+
+Media type
+
+*/*
+Example Value
+Schema
+{
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+No links
+500	
+Internal Server Error
+
+Media type
+
+*/*
+Example Value
+Schema
+string

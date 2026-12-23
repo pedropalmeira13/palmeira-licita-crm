@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container" style="padding: 20px; max-width: 1400px; margin: 0 auto;">
+    
+    <!-- Cabeçalho Executivo -->
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.6rem; margin-bottom: 4px;">
+            📊 Visão Geral & Painel de Controle
+        </h2>
+        <p style="color: var(--cinza-texto); font-size: 0.9rem;">
+            Acompanhamento centralizado de indicadores, inteligência de mercado e prazos da Palmeira Licita.
+        </p>
+    </div>
+
+    <!-- Cartões de Métricas Executivas -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px;">
+        <div class="card-metric">
+            <h4>Total de Clientes</h4>
+            <div class="value">{{ total_clientes }}</div>
+        </div>
+        <div class="card-metric" style="border-left-color: var(--info);">
+            <h4>Licitações em Disputa</h4>
+            <div class="value" style="color: var(--info);">{{ contratos_disputando }}</div>
+        </div>
+        <div class="card-metric" style="border-left-color: #d68910;">
+            <h4>Alertas do Pregoeiro</h4>
+            <div class="value" style="color: #d68910;">{{ total_alertas_chat|default('0') }}</div>
+        </div>
+        <div class="card-metric" style="border-left-color: var(--sucesso);">
+            <h4>Contratos Assinados</h4>
+            <div class="value" style="color: var(--sucesso);">{{ contratos_assinados }}</div>
+        </div>
+        <div class="card-metric" style="border-left-color: #e74c3c;">
+            <h4>Prazos Pendentes</h4>
+            <div class="value" style="color: #e74c3c;">{{ tarefas_pendentes }}</div>
+        </div>
+    </div>
+
+    <!-- BLOCO 1: MONITORES DE INTELIGÊNCIA (NOVO) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+        
+        <!-- Mensagens do Pregoeiro -->
+        <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-bell" style="margin-right: 8px; color: #d68910;"></i> Mensagens do Pregoeiro (Radar PNCP)
+            </h3>
+            <div class="table-container" style="overflow-x: auto; max-height: 250px;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px; width: 30%;">Pregão / Cliente</th>
+                            <th style="padding: 8px; width: 55%;">Mensagem</th>
+                            <th style="padding: 8px; text-align: center; width: 15%;">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for msg in alertas_chat %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza); background: #fffcf0;">
+                            <td style="padding: 8px;">
+                                <strong style="color: #d68910;">{{ msg.numero_pregao }}</strong><br>
+                                <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=msg.cliente_id) }}" style="color: var(--verde-imperial); text-decoration: underline; font-size: 0.75rem;">
+                                    {{ msg.cliente_nome }}
+                                </a>
+                            </td>
+                            <td style="padding: 8px;">
+                                <div style="font-size: 0.75rem; color: #666; margin-bottom: 3px;">
+                                    <i class="fa-regular fa-clock"></i> {{ msg.data_hora | replace('T', ' ') }} | <strong>{{ msg.remetente }}</strong>
+                                </div>
+                                <div style="color: #333; line-height: 1.3;">{{ msg.mensagem }}</div>
+                            </td>
+                            <td style="padding: 8px; text-align: center;">
+                                <form method="POST" action="{{ url_for('dashboard.marcar_mensagem_lida', msg_id=msg.id) }}">
+                                    <button type="submit" class="btn btn-secondary" style="font-size: 0.7rem; padding: 4px 8px;" title="Marcar como lida e retirar do painel">
+                                        <i class="fa-solid fa-check"></i> Limpar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--cinza-texto); padding: 25px;">
+                                <i class="fa-solid fa-check-double" style="font-size: 1.5rem; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
+                                Nenhuma nova mensagem de pregoeiro interceptada.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Contratos a Vencer -->
+        <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin: 0;">
+                    <i class="fa-solid fa-file-signature" style="margin-right: 8px; color: var(--bronze-ouro);"></i> Concorrência a Vencer (90 dias)
+                </h3>
+            </div>
+            <div class="table-container" style="overflow-x: auto; max-height: 250px;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px; width: 45%;">Órgão / Vencimento</th>
+                            <th style="padding: 8px; width: 40%;">Fornecedor / Valor</th>
+                            <th style="padding: 8px; text-align: center; width: 15%;">Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cv in contratos_vencendo %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza);">
+                            <td style="padding: 8px;">
+                                <strong style="color: var(--verde-imperial);" title="{{ cv.orgao }}">{{ cv.orgao[:35] }}...</strong><br>
+                                <span class="badge badge-vermelho" style="font-size: 0.7rem; margin-top: 3px; display: inline-block;">
+                                    Vence em: {{ cv.data_fim.split('-')[2] }}/{{ cv.data_fim.split('-')[1] }}/{{ cv.data_fim.split('-')[0] }}
+                                </span>
+                            </td>
+                            <td style="padding: 8px;">
+                                <div style="font-size: 0.75rem; color: #666; margin-bottom: 3px;" title="{{ cv.empresa_fornecedora }}">
+                                    <i class="fa-solid fa-truck"></i> {{ cv.empresa_fornecedora[:25] }}...
+                                </div>
+                                <strong style="color: #27ae60;">R$ {{ "{:,.2f}".format(cv.valor_contrato).replace(',', 'X').replace('.', ',').replace('X', '.') }}</strong>
+                            </td>
+                            <td style="padding: 8px; text-align: center;">
+                                <a href="{{ cv.link_pncp }}" target="_blank" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px;" title="Ver no PNCP">
+                                    <i class="fa-solid fa-eye"></i> Portal
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--cinza-texto); padding: 25px;">
+                                <i class="fa-solid fa-satellite-dish" style="font-size: 1.5rem; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
+                                O radar ainda não capturou contratos da concorrência próximos do vencimento.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BLOCO 2: SEÇÕES DE LISTAGEM RÁPIDA (ANTIGAS) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        
+        <!-- Clientes Recentes -->
+        <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <i class="fa-solid fa-users" style="margin-right: 8px; color: var(--bronze-ouro);"></i> Clientes Recentes
+            </h3>
+            <div class="table-container" style="overflow-x: auto;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px;">Nome / Empresa</th>
+                            <th style="padding: 8px; width: 220px;">Região de Atuação</th>
+                            <th style="padding: 8px; text-align: right;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cliente in clientes_recentes %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza);">
+                            <td style="padding: 8px;">
+                                <strong>{{ cliente.nome }}</strong>
+                                {% if cliente.empresa %}<br><small style="color: var(--cinza-texto);">{{ cliente.empresa }}</small>{% endif %}
+                            </td>
+                            <!-- Exibição Compacta Otimizada (Sem Rolagem) -->
+                            <td style="padding: 8px;">
+                                <div style="padding: 6px; background: #fff; border: 1px dashed var(--borda-cinza); border-radius: 4px; font-size: 0.75rem;">
+                                    {% set valor_regiao = cliente.status_kanban or cliente.regioes_atuacao or 'Todo o Brasil' %}
+                                    {% if 'Todo o Brasil' in valor_regiao %}
+                                        <span class="badge badge-verde" style="display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; font-size: 0.7rem;">
+                                            🌍 Todo o Brasil
+                                        </span>
+                                    {% elif ' | ' in valor_regiao %}
+                                        {% set blocos = valor_regiao.split(' | ') %}
+                                        {% for bloco in blocos[:2] %}
+                                            {% set partes = bloco.split(':') %}
+                                            <div style="margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                <strong style="color: black;">{{ partes[0].strip() }}:</strong> 
+                                                {% set detalhe = partes[1] if partes|length > 1 else partes[0] %}
+                                                {% if 'Todo o' in detalhe %}
+                                                    <span class="badge badge-verde" style="padding: 1px 4px; font-size: 0.65rem;">{{ detalhe.strip() }}</span>
+                                                {% else %}
+                                                    {% set cidades = detalhe.split(',') %}
+                                                    {% for cid in cidades[:2] %}
+                                                        <span class="badge badge-azul" style="padding: 1px 3px; font-size: 0.65rem; background-color: #e0f2fe; color: #0369a1; border-radius: 3px;">{{ cid.strip() }}</span>
+                                                    {% endfor %}
+                                                    {% if cidades|length > 2 %}
+                                                        <span style="color: var(--cinza-texto); font-size: 0.65rem; font-style: italic;">+{{ cidades|length - 2 }} mais</span>
+                                                    {% endif %}
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                        {% if blocos|length > 2 %}
+                                            <div style="color: var(--cinza-texto); font-size: 0.65rem; font-style: italic; margin-top: 2px;">
+                                                +{{ blocos|length - 2 }} outros estados...
+                                            </div>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge badge-verde" style="font-size: 0.7rem;">🏛️ {{ valor_regiao }}</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td style="padding: 8px; text-align: right;">
+                                <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=cliente.id) }}" target="_blank" class="btn btn-primary" style="padding: 4px 10px; font-size: 0.75rem;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--cinza-texto); padding: 16px;">Nenhum cliente cadastrado até o momento.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Próximos Compromissos -->
+        <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin: 0;">
+                    <i class="fa-solid fa-calendar-check" style="margin-right: 8px; color: var(--bronze-ouro);"></i> Próximos Prazos & Agenda
+                </h3>
+                <a href="{{ url_for('agenda.listar_agenda') }}" style="font-size: 0.8rem; color: var(--verde-imperial); font-weight: bold; text-decoration: underline;">Ver Agenda →</a>
+            </div>
+            <div class="table-container" style="overflow-x: auto;">
+                <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: var(--cinza-fundo); text-align: left;">
+                            <th style="padding: 8px;">Título / Cliente</th>
+                            <th style="padding: 8px;">Vencimento (BR)</th>
+                            <th style="padding: 8px; text-align: right;">Prioridade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tarefa in proximos_compromissos %}
+                        <tr style="border-bottom: 1px solid var(--borda-cinza);">
+                            <td style="padding: 8px;">
+                                {% if tarefa.cliente_id %}
+                                <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=tarefa.cliente_id) }}" target="_blank" style="color: var(--verde-imperial); font-weight: bold; text-decoration: underline;">
+                                    {{ tarefa.titulo }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                                </a>
+                                {% else %}
+                                <strong>{{ tarefa.titulo }}</strong>
+                                {% endif %}
+                                {% if tarefa.cliente_nome %}<br><small style="color: var(--cinza-texto);">Cliente: {{ tarefa.cliente_nome }}</small>{% endif %}
+                            </td>
+                            <td style="padding: 8px; white-space: nowrap;">
+                                <!-- Formata YYYY-MM-DD para DD/MM/YYYY com ou sem hora -->
+                                {% if 'T' in tarefa.data_vencimento %}
+                                    {{ tarefa.data_vencimento.split('T')[0].split('-')[2] }}/{{ tarefa.data_vencimento.split('T')[0].split('-')[1] }}/{{ tarefa.data_vencimento.split('T')[0].split('-')[0] }} às {{ tarefa.data_vencimento.split('T')[1][:5] }}
+                                {% elif '-' in tarefa.data_vencimento %}
+                                    {{ tarefa.data_vencimento.split('-')[2][:2] }}/{{ tarefa.data_vencimento.split('-')[1] }}/{{ tarefa.data_vencimento.split('-')[0] }}
+                                {% else %}
+                                    {{ tarefa.data_vencimento }}
+                                {% endif %}
+                            </td>
+                            <td style="padding: 8px; text-align: right;">
+                                <span class="badge {% if tarefa.prioridade == 'Alta' %}badge-vermelho{% elif tarefa.prioridade == 'Média' %}badge-amarelo{% else %}badge-verde{% endif %}">
+                                    {{ tarefa.prioridade }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--cinza-texto); padding: 16px;">Nenhuma tarefa pendente na agenda.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

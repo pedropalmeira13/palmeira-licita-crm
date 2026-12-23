@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="calculadora-container" style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+    
+    <!-- Cabeçalho -->
+    <div style="margin-bottom: 24px; border-left: 6px solid var(--verde-imperial); padding-left: 15px;">
+        <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.8rem; margin-bottom: 4px;">
+            <i class="fa-solid fa-calculator" style="color: var(--bronze-ouro);"></i> Calculadora de Preço (BDI - TCU)
+        </h2>
+        <p style="color: var(--cinza-texto); font-size: 0.95rem;">
+            Formação do Preço de Venda para Licitações com base no Acórdão 2.622/2013 do Tribunal de Contas da União.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 24px;">
+        
+        <!-- COLUNA ESQUERDA: INPUTS DE DADOS -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- Bloco 1: Custo Direto -->
+            <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); border: 1px solid var(--borda-cinza);">
+                <h3 style="font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 15px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-box-open" style="color: var(--bronze-ouro); margin-right: 8px;"></i> 1. Custo Direto Estimado
+                </h3>
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Custo Base Total (R$ sem impostos sobre venda) *</label>
+                    <input type="number" step="0.01" id="custo-direto" class="form-control" style="font-size: 1.2rem; font-weight: bold; color: #27ae60;" placeholder="Ex: 50000.00" oninput="calcularBDI()">
+                    <small style="color: #666; font-size: 0.75rem;">Soma dos materiais, equipamentos e mão de obra alocados diretamente na execução.</small>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Despesas Indiretas e Lucro -->
+            <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); border: 1px solid var(--borda-cinza);">
+                <h3 style="font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 15px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--bronze-ouro); margin-right: 8px;"></i> 2. Composição do BDI (%)
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;" title="Administração Central">Administração Central (AC) %</label>
+                        <input type="number" step="0.01" id="perc-ac" class="form-control calc-input" value="4.00" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;" title="Seguros e Garantias">Seguros e Garantias (SG) %</label>
+                        <input type="number" step="0.01" id="perc-sg" class="form-control calc-input" value="0.80" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;" title="Riscos e Imprevistos">Risco Operacional (R) %</label>
+                        <input type="number" step="0.01" id="perc-r" class="form-control calc-input" value="1.27" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;" title="Despesas Financeiras">Despesas Financeiras (DF) %</label>
+                        <input type="number" step="0.01" id="perc-df" class="form-control calc-input" value="1.20" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label style="font-size: 0.85rem; font-weight: bold; color: var(--verde-imperial);" title="Lucro Bruto Esperado">Lucro Líquido Desejado (L) %</label>
+                        <input type="number" step="0.01" id="perc-l" class="form-control calc-input" style="border: 1px solid var(--verde-imperial); background: #f4fcf7;" value="7.40" oninput="calcularBDI()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco 3: Tributos -->
+            <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); border: 1px solid var(--borda-cinza);">
+                <h3 style="font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 15px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-file-invoice-dollar" style="color: var(--bronze-ouro); margin-right: 8px;"></i> 3. Carga Tributária (%)
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">PIS (%)</label>
+                        <input type="number" step="0.01" id="tax-pis" class="form-control calc-input" value="0.65" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">COFINS (%)</label>
+                        <input type="number" step="0.01" id="tax-cofins" class="form-control calc-input" value="3.00" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">ISS ou ICMS (%)</label>
+                        <input type="number" step="0.01" id="tax-iss" class="form-control calc-input" value="5.00" oninput="calcularBDI()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">CPRB (Desoneração) (%)</label>
+                        <input type="number" step="0.01" id="tax-cprb" class="form-control calc-input" value="0.00" oninput="calcularBDI()">
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: right;">
+                <button type="button" class="btn btn-secondary" onclick="resetarCalculadora()" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-rotate-right"></i> Resetar para Valores Padrão (TCU)
+                </button>
+            </div>
+        </div>
+
+        <!-- COLUNA DIREITA: RESULTADO FINAL -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="panel-section" style="background: var(--verde-imperial); color: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); position: sticky; top: 20px;">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--bronze-ouro); margin-bottom: 20px; text-align: center;">
+                    Resultado Final
+                </h3>
+                
+                <!-- Taxa BDI -->
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+                    <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8;">Taxa BDI Calculada</span>
+                    <div id="resultado-bdi-perc" style="font-size: 2rem; font-weight: bold; color: var(--bronze-ouro); margin-top: 5px;">0,00%</div>
+                </div>
+
+                <!-- Preço de Venda -->
+                <div style="background: var(--bronze-ouro); color: var(--verde-imperial); padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
+                    <span style="font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Preço Final de Venda (R$)</span>
+                    <div id="resultado-preco-venda" style="font-size: 2.2rem; font-weight: bold; margin-top: 5px;">R$ 0,00</div>
+                    <small style="font-size: 0.7rem; opacity: 0.8; display: block; margin-top: 5px;">Valor a ser preenchido na proposta</small>
+                </div>
+
+                <!-- Divisão do Dinheiro -->
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
+                        <span style="opacity: 0.8;">Custo Direto:</span>
+                        <strong id="res-custo">R$ 0,00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
+                        <span style="opacity: 0.8;">Total de Tributos:</span>
+                        <strong id="res-tributos" style="color: #fca5a5;">R$ 0,00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 5px;">
+                        <span style="opacity: 0.8;">Lucro Bruto (Aprox):</span>
+                        <strong id="res-lucro" style="color: #86efac;">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.2); margin: 20px 0;">
+
+                <div style="font-size: 0.7rem; opacity: 0.7; text-align: justify; line-height: 1.4;">
+                    <i class="fa-solid fa-info-circle"></i> <strong>Aviso Legal:</strong> Este cálculo utiliza a fórmula padrão de Benefícios e Despesas Indiretas estabelecida pelo Acórdão 2622/2013-TCU. Verifique sempre se o Edital em questão estipula limites máximos para cada rubrica ou se exige BDI diferenciado para materiais/equipamentos.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // FORMULA PADRÃO TCU:
+    // BDI = { [ (1 + (AC + S + R)/100) * (1 + DF/100) * (1 + L/100) ] / (1 - I/100) } - 1
+
+    function getFloatValue(id) {
+        let val = parseFloat(document.getElementById(id).value);
+        return isNaN(val) ? 0 : val;
+    }
+
+    function formatCurrency(value) {
+        return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function calcularBDI() {
+        // 1. Pegar Custo Direto
+        let custoDireto = getFloatValue('custo-direto');
+
+        // 2. Pegar Parâmetros do BDI
+        let ac = getFloatValue('perc-ac'); // Administração Central
+        let sg = getFloatValue('perc-sg'); // Seguro e Garantia
+        let r  = getFloatValue('perc-r');  // Risco
+        let df = getFloatValue('perc-df'); // Despesas Financeiras
+        let l  = getFloatValue('perc-l');  // Lucro
+
+        // 3. Pegar Impostos (I)
+        let pis = getFloatValue('tax-pis');
+        let cofins = getFloatValue('tax-cofins');
+        let iss = getFloatValue('tax-iss');
+        let cprb = getFloatValue('tax-cprb');
+        let i = pis + cofins + iss + cprb;
+
+        // 4. Calcular Termos da Fórmula
+        let termo1 = 1 + ((ac + sg + r) / 100);
+        let termo2 = 1 + (df / 100);
+        let termo3 = 1 + (l / 100);
+        let divisor = 1 - (i / 100);
+
+        // Se a soma dos impostos for >= 100%, zera a fórmula para evitar divisão por zero/negativa
+        if (divisor <= 0) {
+            atualizarTela(0, custoDireto, 0, 0, 0);
+            return;
+        }
+
+        // 5. Cálculo Final do BDI (%)
+        let bdiDecimal = ((termo1 * termo2 * termo3) / divisor) - 1;
+        let bdiPerc = bdiDecimal * 100;
+
+        // 6. Cálculo do Preço de Venda
+        let precoVenda = custoDireto * (1 + bdiDecimal);
+
+        // 7. Cálculos Secundários (Aproximados para visão executiva)
+        let totalTributos = precoVenda * (i / 100);
+        // O lucro em reais é aplicado sobre o faturamento (Preço de Venda), retirando a parte proporcional de custo, embora a rubrica seja aplicada no numerador.
+        // A forma comercial simplificada do lucro:
+        let lucroEmReais = precoVenda * (l / 100); 
+
+        atualizarTela(bdiPerc, precoVenda, custoDireto, totalTributos, lucroEmReais);
+    }
+
+    function atualizarTela(bdi, preco, custo, tributos, lucro) {
+        document.getElementById('resultado-bdi-perc').innerText = bdi.toFixed(2).replace('.', ',') + '%';
+        document.getElementById('resultado-preco-venda').innerText = formatCurrency(preco);
+        
+        document.getElementById('res-custo').innerText = formatCurrency(custo);
+        document.getElementById('res-tributos').innerText = formatCurrency(tributos);
+        document.getElementById('res-lucro').innerText = formatCurrency(lucro);
+    }
+
+    function resetarCalculadora() {
+        document.getElementById('perc-ac').value = 4.00;
+        document.getElementById('perc-sg').value = 0.80;
+        document.getElementById('perc-r').value = 1.27;
+        document.getElementById('perc-df').value = 1.20;
+        document.getElementById('perc-l').value = 7.40;
+        
+        document.getElementById('tax-pis').value = 0.65;
+        document.getElementById('tax-cofins').value = 3.00;
+        document.getElementById('tax-iss').value = 5.00;
+        document.getElementById('tax-cprb').value = 0.00;
+
+        calcularBDI();
+    }
+</script>
+{% endblock %}

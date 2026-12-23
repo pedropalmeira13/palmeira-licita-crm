@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .mon-wrap { padding: 20px; max-width: 1400px; margin: 0 auto; background: #F8F6F0; min-height: 100%; }
+  .mon-hero {
+    background: linear-gradient(135deg, #0B2B22 0%, #144235 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    border-bottom: 3px solid #C2A263;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .mon-hero h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    color: #E5CFA0;
+    margin: 0 0 4px 0;
+    font-size: 1.45rem;
+  }
+  .mon-hero p { margin: 0; color: #e2e8f0; font-size: 0.88rem; }
+  .mon-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .mon-kpi {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0B2B22;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .mon-kpi span { font-size: 0.74rem; text-transform: uppercase; color: #64748b; font-weight: 700; display: block; }
+  .mon-kpi strong { font-family: 'Cinzel', Georgia, serif; font-size: 1.35rem; color: #0B2B22; }
+  .mon-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mon-tab-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0B2B22;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mon-tab-btn.ativo {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+  }
+  .mon-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(11, 43, 34, 0.04);
+  }
+  .alerta-item {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #C2A263;
+    border-radius: 7px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #ffffff;
+  }
+  .alerta-item.nao-lida {
+    border-left-color: #0B2B22;
+    background: #FCFBF7;
+  }
+  .selo {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .selo-novo { background: #0B2B22; color: #E5CFA0; }
+  .selo-lida { background: #e2e8f0; color: #334155; }
+  .selo-imp { background: #dcfce7; color: #166534; }
+  .selo-me { background: #fef3c7; color: #92400e; }
+  .mon-valor-box {
+  min-width: 148px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #F8F6F0;
+  border: 1px solid #C2A263;
+  border-right: 4px solid #0B2B22;
+  text-align: right;
+}
+.mon-valor-box span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+.mon-valor-box strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0B2B22;
+}
+.mon-valor-box.sem-valor {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  border-right-color: #94a3b8;
+}
+.mon-valor-box.sem-valor strong {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+  .btn-ouro {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border: 1px solid #C2A263;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ouro:hover { opacity: 0.93; }
+  .btn-suave {
+    background: #f8fafc;
+    color: #0B2B22;
+    border: 1px solid #cbd5e1;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .grid-2-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .campo-form { margin-bottom: 12px; }
+  .campo-form label { display: block; font-size: 0.8rem; font-weight: 700; color: #0B2B22; margin-bottom: 4px; }
+  .campo-form input[type="text"],
+  .campo-form input[type="password"],
+  .campo-form input[type="number"],
+  .campo-form select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+</style>
+
+<div class="mon-wrap">
+  <div class="mon-hero">
+    <div>
+      <h2><i class="fa-solid fa-tower-observation"></i> Monitoramento por Segmentos</h2>
+      <p>
+        Identifica novidades nos segmentos do cliente respeitando seu recorte geográfico, marca no CRM e envia alertas gratuitos (CRM, E-mail SMTP com CC e Telegram).
+        Rotina programada a cada <strong>{{ config.intervalo_minutos or 60 }} min</strong>
+        ({{ 'Ativa' if config.agendamento_ativo else 'Pausada' }}).
+      </p>
+    </div>
+    <form method="POST" action="{{ url_for('monitoramento.executar_varredura') }}" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      {% if cliente_filtro %}
+      <input type="hidden" name="cliente_id" value="{{ cliente_filtro }}">
+      {% endif %}
+      <button type="submit" class="btn-ouro">
+        <i class="fa-solid fa-rotate"></i> Executar Varredura Agora
+      </button>
+    </form>
+  </div>
+
+  <div class="mon-kpis">
+    <div class="mon-kpi">
+      <span>Novidades Não Lidas</span>
+      <strong>{{ total_nao_lidas }}</strong>
+    </div>
+    <div class="mon-kpi">
+      <span>Clientes Monitorados</span>
+      <strong>{{ clientes | selectattr('monitoramento_ativo') | list | length }} / {{ clientes | length }}</strong>
+    </div>
+    <div class="mon-kpi">
+      <span>Última Execução</span>
+      <strong style="font-size: 0.98rem;">{{ config.ultima_execucao_em or 'Ainda não executada' }}</strong>
+    </div>
+    <div class="mon-kpi">
+      <span>Canais Externos Ativos</span>
+      <strong style="font-size: 0.98rem;">
+        {% set canais = [] %}
+        {% if config.email_ativo %}{% set _ = canais.append('E-mail SMTP') %}{% endif %}
+        {% if config.telegram_ativo %}{% set _ = canais.append('Telegram') %}{% endif %}
+        {{ canais | join(' + ') if canais else 'Apenas CRM' }}
+      </strong>
+    </div>
+  </div>
+
+  <div class="mon-tabs">
+    <button type="button" class="mon-tab-btn {% if aba_ativa == 'novidades' %}ativo{% endif %}" onclick="abrirAbaMon('novidades', this)">
+      <i class="fa-solid fa-bell"></i> Novidades por Cliente
+      {% if total_nao_lidas > 0 %}<span class="selo selo-novo">{{ total_nao_lidas }}</span>{% endif %}
+    </button>
+    <button type="button" class="mon-tab-btn {% if aba_ativa == 'clientes' %}ativo{% endif %}" onclick="abrirAbaMon('clientes', this)">
+      <i class="fa-solid fa-users-gear"></i> Clientes &amp; Cópia (CC)
+    </button>
+    <button type="button" class="mon-tab-btn {% if aba_ativa == 'canais' %}ativo{% endif %}" onclick="abrirAbaMon('canais', this)">
+      <i class="fa-solid fa-sliders"></i> E-mail SMTP, Telegram &amp; Rotina
+    </button>
+  </div>
+
+  <!-- ABA 1: NOVIDADES -->
+  <div id="aba-novidades" {% if aba_ativa != 'novidades' %}hidden{% endif %}>
+    <div class="mon-card">
+      <form method="GET" action="{{ url_for('monitoramento.painel_monitoramento') }}" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end;">
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:#0B2B22; margin-bottom:4px;">Cliente</label>
+            <select name="cliente_id" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;">
+              <option value="">Todos os clientes</option>
+              {% for c in clientes %}
+              <option value="{{ c.id }}" {% if cliente_filtro == c.id|string %}selected{% endif %}>
+                {{ c.nome }}{% if c.nao_lidas > 0 %} ({{ c.nao_lidas }} novas){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:#0B2B22; margin-bottom:4px;">Status</label>
+            <select name="status" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;">
+              <option value="nao_lida" {% if status_filtro == 'nao_lida' %}selected{% endif %}>Não lidas (novidades)</option>
+              <option value="visualizada" {% if status_filtro == 'visualizada' %}selected{% endif %}>Visualizadas</option>
+              <option value="importada" {% if status_filtro == 'importada' %}selected{% endif %}>Importadas manualmente</option>
+              <option value="descartada" {% if status_filtro == 'descartada' %}selected{% endif %}>Descartadas</option>
+              <option value="todas" {% if status_filtro == 'todas' %}selected{% endif %}>Todas</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:#0B2B22; margin-bottom:4px;">Ordenar por</label>
+            <select name="ordenacao" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;">
+              <option value="urgencia" {% if ordenacao == 'urgencia' %}selected{% endif %}>Urgência (prazo encerramento)</option>
+              <option value="maior_valor" {% if ordenacao == 'maior_valor' %}selected{% endif %}>Maior valor estimado</option>
+              <option value="recentes" {% if ordenacao == 'recentes' %}selected{% endif %}>Mais recentes</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:#0B2B22; margin-bottom:4px;">Por página</label>
+            <select name="por_pagina" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;">
+              {% for tam in [15, 25, 50, 100] %}
+              <option value="{{ tam }}" {% if por_pagina == tam %}selected{% endif %}>{{ tam }} por página</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn-suave"><i class="fa-solid fa-filter"></i> Filtrar</button>
+        </div>
+      </form>
+
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span style="font-size: 0.82rem; color: #475569;">
+          Exibindo <strong>{{ alertas | length }}</strong> de <strong>{{ total_filtrados or 0 }}</strong> registro(s). A importação para o cliente só ocorre quando você clicar em <strong>Importar</strong>.
+        </span>
+        <form method="POST" action="{{ url_for('monitoramento.marcar_todas_lidas') }}" style="display:inline;">
+          {% if cliente_filtro %}
+          <input type="hidden" name="cliente_id" value="{{ cliente_filtro }}">
+          {% endif %}
+          <button type="submit" class="btn-suave"><i class="fa-solid fa-check-double"></i> Marcar Novidades como Lidas</button>
+        </form>
+      </div>
+    </div>
+
+    {% if alertas %}
+      {% for a in alertas %}
+      <div class="alerta-item {% if a.status == 'nao_lida' %}nao-lida{% endif %}">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div style="flex: 1; min-width: 280px;">
+            <div style="margin-bottom:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="selo {% if a.status == 'nao_lida' %}selo-novo{% elif a.status == 'importada' %}selo-imp{% else %}selo-lida{% endif %}">
+                {% if a.status == 'nao_lida' %}NOVIDADE NÃO LIDA{% elif a.status == 'importada' %}IMPORTADA{% elif a.status == 'descartada' %}DESCARTADA{% else %}VISUALIZADA{% endif %}
+              </span>
+              <strong style="color:#0B2B22; font-size:0.9rem;">{{ a.cliente_nome }}</strong>
+              {% if a.segmento_nome %}<span class="selo selo-lida">Segmento: {{ a.segmento_nome }}</span>{% endif %}
+              {% if a.termo_match %}<span class="selo selo-lida">Termo: {{ a.termo_match }}</span>{% endif %}
+              {% if a.indicio_me_epp %}<span class="selo selo-me">Indício ME/EPP</span>{% endif %}
+            </div>
+            <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">
+              {{ a.orgao_entidade }}
+              {% if a.municipio or a.uf %}
+              <span style="color:#64748b; font-weight:500;">({{ a.municipio }}{% if a.municipio and a.uf %}/{% endif %}{{ a.uf }})</span>
+              {% endif %}
+            </div>
+            <div style="font-size:0.8rem; color:#475569; margin:4px 0;">
+              {{ a.modalidade or 'Licitação' }}
+              {% if a.numero_compra %} · Nº {{ a.numero_compra }}{% if a.ano_compra %}/{{ a.ano_compra }}{% endif %}{% endif %}
+              {% if a.data_encerramento %} · <span style="color:#b91c1c; font-weight:600;">Encerra: {{ a.data_encerramento[:10] }}</span>{% endif %}
+            </div>
+            <p style="margin:6px 0 0 0; font-size:0.86rem; color:#1e293b; line-height:1.45;">{{ a.objeto }}</p>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
+            <div class="mon-valor-box {% if not (a.valor_estimado and a.valor_estimado > 0) %}sem-valor{% endif %}">
+              <span>Valor Estimado</span>
+              {% if a.valor_estimado and a.valor_estimado > 0 %}
+                <strong>R$ {{ "{:,.2f}".format(a.valor_estimado).replace(",", "X").replace(".", ",").replace("X", ".") }}</strong>
+              {% else %}
+                <strong>Não informado</strong>
+              {% endif %}
+            </div>
+            {% if a.url_pncp %}
+            <a href="{{ a.url_pncp }}" target="_blank" rel="noopener" class="btn-suave">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir PNCP
+            </a>
+            {% endif %}
+
+            {% if a.status != 'importada' %}
+            <form method="POST" action="{{ url_for('monitoramento.importar_alerta_para_cliente', alerta_id=a.id) }}" style="display:inline;">
+              <button type="submit" class="btn-ouro">
+                <i class="fa-solid fa-file-import"></i> Importar
+              </button>
+            </form>
+            {% endif %}
+
+            {% if a.status == 'nao_lida' %}
+            <form method="POST" action="{{ url_for('monitoramento.atualizar_status_alerta', alerta_id=a.id) }}" style="display:inline;">
+              <input type="hidden" name="status" value="visualizada">
+              <button type="submit" class="btn-suave"><i class="fa-solid fa-check"></i> Marcar Lida</button>
+            </form>
+            {% endif %}
+
+            {% if a.status != 'descartada' %}
+            <form method="POST" action="{{ url_for('monitoramento.atualizar_status_alerta', alerta_id=a.id) }}" style="display:inline;">
+              <input type="hidden" name="status" value="descartada">
+              <button type="submit" class="btn-suave" title="Descartar"><i class="fa-solid fa-xmark"></i></button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="mon-card" style="text-align:center; padding:30px; color:#64748b;">
+        Nenhuma oportunidade encontrada para o filtro selecionado. Clique em <strong>Executar Varredura Agora</strong> para buscar novidades no PNCP.
+      </div>
+    {% endif %}
+
+    {% if total_filtrados and total_filtrados > 0 %}
+    <div class="mon-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 18px;">
+      <span style="font-size:0.82rem; color:#475569;">
+        Página <strong>{{ pagina_atual }}</strong> de <strong>{{ total_paginas }}</strong> · Total no filtro: <strong>{{ total_filtrados }}</strong>
+      </span>
+      <div style="display:flex; gap:8px; align-items:center;">
+        {% if pagina_atual > 1 %}
+        <a class="btn-suave" href="{{ url_for('monitoramento.painel_monitoramento', cliente_id=cliente_filtro, status=status_filtro, ordenacao=ordenacao, por_pagina=por_pagina, pagina=pagina_atual - 1) }}">
+          ← Anterior
+        </a>
+        {% endif %}
+        {% if pagina_atual < total_paginas %}
+        <a class="btn-ouro" href="{{ url_for('monitoramento.painel_monitoramento', cliente_id=cliente_filtro, status=status_filtro, ordenacao=ordenacao, por_pagina=por_pagina, pagina=pagina_atual + 1) }}">
+          Próxima →
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- ABA 2: CLIENTES & CÓPIA (CC) -->
+  <div id="aba-clientes" {% if aba_ativa != 'clientes' %}hidden{% endif %}>
+    <div class="mon-card">
+      <h3 style="font-family:'Cinzel', Georgia, serif; color:#0B2B22; margin:0 0 6px 0; font-size:1.1rem;">
+        Controle por Cliente &amp; Pessoas em Cópia (CC) no E-mail
+      </h3>
+      <p style="font-size:0.84rem; color:#475569; margin:0 0 16px 0;">
+        Cadastre os e-mails adicionais do cliente e ative ou desative o envio para as pessoas em cópia (CC) de forma independente por cliente.
+      </p>
+
+      {% for c in clientes %}
+      <form method="POST" action="{{ url_for('monitoramento.salvar_config_cliente_monitoramento', cliente_id=c.id) }}"
+            style="border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; margin-bottom:12px; background:#f8fafc;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <strong style="color:#0B2B22; font-size:0.95rem;">{{ c.nome }}</strong>
+            {% if c.empresa %}<span style="color:#64748b; font-size:0.82rem;"> · {{ c.empresa }}</span>{% endif %}
+            <span class="selo selo-lida" style="margin-left:6px;">{{ c.nao_lidas }} não lida(s)</span>
+            {% if c.regioes_interesse or c.raio_prioritario %}
+            <span class="selo selo-lida" style="margin-left:4px;">Recorte: {{ c.raio_prioritario or c.regioes_interesse }}</span>
+            {% endif %}
+          </div>
+          <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=c.id) }}" class="btn-suave">Abrir Ficha</a>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:center;">
+          <div class="campo-form" style="margin-bottom:0;">
+            <label>E-mails em Cópia (CC) — separados por vírgula</label>
+            <input type="text" name="emails_copia" value="{{ c.emails_copia }}" placeholder="gestor@empresa.com, diretoria@empresa.com">
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:600; color:#0B2B22; cursor:pointer; margin-bottom:6px;">
+              <input type="checkbox" name="monitoramento_ativo" value="1" {% if c.monitoramento_ativo %}checked{% endif %}>
+              Monitoramento automático ativo
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; color:#0B2B22; cursor:pointer;">
+              <input type="checkbox" name="enviar_copia_email" value="1" {% if c.enviar_copia_email %}checked{% endif %}>
+              Enviar notificações para pessoas em cópia (CC) deste cliente
+            </label>
+          </div>
+          <div style="text-align:right;">
+            <button type="submit" class="btn-ouro"><i class="fa-solid fa-floppy-disk"></i> Salvar Cliente</button>
+          </div>
+        </div>
+      </form>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ABA 3: CANAIS & ROTINA -->
+  <div id="aba-canais" {% if aba_ativa != 'canais' %}hidden{% endif %}>
+    <div class="grid-2-col">
+      <div class="mon-card">
+        <h3 style="font-family:'Cinzel', Georgia, serif; color:#0B2B22; margin:0 0 12px 0; font-size:1.1rem;">
+          E-mail SMTP Gratuito &amp; Rotina Programada
+        </h3>
+        <form method="POST" action="{{ url_for('monitoramento.salvar_config_canais') }}">
+          <div class="campo-form">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="agendamento_ativo" value="1" {% if config.agendamento_ativo %}checked{% endif %}>
+              Rotina programada automática ativa
+            </label>
+          </div>
+          <div class="campo-form">
+            <label>Intervalo da rotina automática (minutos — padrão: 60 min)</label>
+            <input type="number" name="intervalo_minutos" min="15" max="1440" value="{{ config.intervalo_minutos or 60 }}">
+          </div>
+
+          <hr style="border:0; border-top:1px solid #e2e8f0; margin:14px 0;">
+
+          <div class="campo-form">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="email_ativo" value="1" {% if config.email_ativo %}checked{% endif %}>
+              Ativar envio de alertas por E-mail (SMTP)
+            </label>
+          </div>
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px;">
+            <div class="campo-form">
+              <label>Servidor SMTP</label>
+              <input type="text" name="smtp_host" value="{{ config.smtp_host or 'smtp.gmail.com' }}">
+            </div>
+            <div class="campo-form">
+              <label>Porta</label>
+              <input type="number" name="smtp_port" value="{{ config.smtp_port or 587 }}">
+            </div>
+          </div>
+          <div class="campo-form">
+            <label>E-mail remetente (ex.: e-mail da conta do CRM / Gmail)</label>
+            <input type="text" name="smtp_user" value="{{ config.smtp_user or '' }}" placeholder="seuemail@gmail.com">
+          </div>
+          <div class="campo-form">
+            <label>Senha de App / Senha SMTP (deixe em branco para manter a atual)</label>
+            <input type="password" name="smtp_password" placeholder="{% if config.smtp_password %}•••••••••••• (configurada){% else %}Cole a Senha de App{% endif %}">
+          </div>
+          <div class="campo-form">
+            <label>E-mail destinatário principal (pode ser o mesmo e-mail remetente)</label>
+            <input type="text" name="email_destino_padrao" value="{{ config.email_destino_padrao or '' }}" placeholder="Se vazio, usa o próprio e-mail remetente">
+          </div>
+          <div class="campo-form">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="smtp_use_tls" value="1" {% if config.smtp_use_tls %}checked{% endif %}>
+              Usar TLS (STARTTLS — recomendado na porta 587)
+            </label>
+          </div>
+
+          <hr style="border:0; border-top:1px solid #e2e8f0; margin:14px 0;">
+
+          <h4 style="font-family:'Cinzel', Georgia, serif; color:#0B2B22; margin:0 0 10px 0; font-size:0.98rem;">
+            Bot do Telegram (API Oficial Gratuita)
+          </h4>
+          <div class="campo-form">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="telegram_ativo" value="1" {% if config.telegram_ativo %}checked{% endif %}>
+              Ativar notificações via Bot do Telegram
+            </label>
+          </div>
+          <div class="campo-form">
+            <label>Bot Token (@BotFather)</label>
+            <input type="password" name="telegram_bot_token" placeholder="{% if config.telegram_bot_token %}•••••••••••• (configurado){% else %}123456789:AA...{% endif %}">
+          </div>
+          <div class="campo-form">
+            <label>Chat ID (seu chat privado ou grupo)</label>
+            <input type="text" name="telegram_chat_id" value="{{ config.telegram_chat_id or '' }}" placeholder="-1001234567890 ou 123456789">
+          </div>
+
+          <button type="submit" class="btn-ouro"><i class="fa-solid fa-floppy-disk"></i> Salvar Configurações</button>
+        </form>
+      </div>
+
+      <div class="mon-card">
+        <h3 style="font-family:'Cinzel', Georgia, serif; color:#0B2B22; margin:0 0 10px 0; font-size:1.1rem;">
+          Validação Real no Seu Ambiente
+        </h3>
+        <p style="font-size:0.84rem; color:#475569; margin:0 0 14px 0;">
+          Envie uma mensagem de teste para confirmar suas credenciais SMTP (e cópia CC de um cliente, se quiser) e do Bot do Telegram.
+        </p>
+
+        <form method="POST" action="{{ url_for('monitoramento.testar_email') }}" style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+          <div class="campo-form">
+            <label>Testar cópia (CC) de qual cliente (opcional)</label>
+            <select name="cliente_teste_id">
+              <option value="">Sem CC de cliente (apenas destinatário principal)</option>
+              {% for c in clientes %}
+              <option value="{{ c.id }}">{{ c.nome }} {% if c.enviar_copia_email and c.emails_copia %}(CC ativo: {{ c.emails_copia }}){% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn-suave"><i class="fa-solid fa-envelope"></i> Enviar E-mail de Teste</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('monitoramento.testar_telegram') }}">
+          <button type="submit" class="btn-suave"><i class="fa-brands fa-telegram"></i> Enviar Teste no Telegram</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function abrirAbaMon(nomeAba, btn) {
+    ['novidades', 'clientes', 'canais'].forEach(function(aba) {
+      var el = document.getElementById('aba-' + aba);
+      if (el) el.hidden = (aba !== nomeAba);
+    });
+    document.querySelectorAll('.mon-tab-btn').forEach(function(b) {
+      b.classList.remove('ativo');
+    });
+    if (btn) btn.classList.add('ativo');
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operacional - Fase 06 | Palmeira Licita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial': '#0B2B22',
+                        'bronze': '#C2A263',
+                        'night': '#0A131C',
+                        'ivory': '#F8F6F0',
+                        'alert-red': '#f87171',
+                        'alert-red-bg': '#fee2e2',
+                        'opp-green': '#4ade80',
+                        'opp-green-bg': '#dcfce7',
+                        'monitor-blue': '#60a5fa',
+                        'monitor-blue-bg': '#dbeafe',
+                        'prov-yellow': '#facc15',
+                        'prov-yellow-bg': '#fef08a'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: #0A131C;
+        }
+        h1, h2, h3, h4, h5, h6, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        .checklist-item input[type="checkbox"] {
+            accent-color: #C2A263;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2A263; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B2B22; }
+        .table-custom th {
+            background-color: #0B2B22;
+            color: #C2A263;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .table-custom tr:nth-child(even) { background-color: #F8F6F0; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation Sidebar -->
+<nav class="fixed left-0 top-0 h-full w-72 bg-imperial text-ivory p-6 overflow-y-auto hidden lg:block border-r-4 border-bronze z-20">
+    <div class="mb-8 text-center">
+        <img src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita Logo" class="h-16 mx-auto mb-4">
+        <h2 class="font-cinzel text-ivory font-semibold text-sm tracking-wider">MANUAL OPERACIONAL</h2>
+        <p class="text-xs text-bronze mt-1">FASE 06 - FASE RECURSAL</p>
+    </div>
+    
+    <ul class="space-y-1 text-xs font-medium">
+        <li><a href="#cap1" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">1. Objetivo da Fase 06</a></li>
+        <li><a href="#cap2" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors text-bronze font-bold">2. Princípio Central</a></li>
+        <li><a href="#cap3" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">3. Posição no Processo</a></li>
+        <li><a href="#cap4" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">4. Abertura da Fase Recursal</a></li>
+        <li><a href="#cap5" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">5. Gestão de Prazos Fatais</a></li>
+        <li><a href="#cap6" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">6. Identificar Decisão Recorribel</a></li>
+        <li><a href="#cap7" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">7. Não Recorra Automaticamente</a></li>
+        <li><a href="#cap8" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">8. GO / NO-GO Recursal</a></li>
+        <li><a href="#cap9" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">9. Intenção de Recorrer</a></li>
+        <li><a href="#cap10" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">10. Razões Recursais</a></li>
+        <li><a href="#cap11" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">11. Estrutura do Dossiê Recursal</a></li>
+        <li><a href="#cap12" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">12. Contrarrazões</a></li>
+        <li><a href="#cap13" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">13. Julgamento do Recurso</a></li>
+        <li><a href="#cap14" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">14. Quando Acionar o Jurídico</a></li>
+        <li><a href="#cap15" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">15. Gestão de Risco</a></li>
+        <li><a href="#cap16" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">16. O Que Não Fazer</a></li>
+        <li><a href="#cap17" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">17. Checklists Fase 06</a></li>
+        <li><a href="#cap18" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">18. Diferenças de Regimes</a></li>
+        <li><a href="#cap19" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">19. Fundamentação Legal</a></li>
+        <li><a href="#cap20" class="block py-1.5 px-3 rounded hover:bg-bronze hover:text-imperial transition-colors">20. Exemplos Práticos</a></li>
+        <li><a href="#cap21" class="block py-1.5 px-3 rounded bg-bronze text-imperial font-bold mt-2">21. Resultado Esperado</a></li>
+    </ul>
+</nav>
+
+<div class="lg:ml-72 p-4 md:p-8 max-w-6xl mx-auto">
+    
+    <!-- Cover -->
+    <header class="bg-ivory rounded-xl shadow-lg p-10 mb-12 border-t-8 border-bronze relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 opacity-5">
+            <i class="fa-solid fa-scale-balanced text-9xl"></i>
+        </div>
+        
+        <div class="flex justify-between items-start mb-16 relative z-10">
+            <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Logo" class="h-12">
+            <span class="bg-imperial text-bronze px-4 py-1 rounded-full text-xs font-bold tracking-widest font-cinzel">USO INTERNO</span>
+        </div>
+        
+        <h3 class="text-imperial font-bold tracking-widest mb-2 text-sm">PROCEDIMENTO OPERACIONAL PADRÃO</h3>
+        <h1 class="font-cinzel text-5xl md:text-6xl text-bronze font-bold leading-tight mb-6">
+            INTELIGÊNCIA EM LICITAÇÕES
+        </h1>
+        <h2 class="text-3xl text-imperial font-bold mb-8">FASE 06 — FASE RECURSAL</h2>
+        
+        <div class="bg-imperial text-ivory p-6 rounded-lg border-l-4 border-bronze mb-8">
+            <h4 class="font-bold text-bronze font-cinzel mb-2 text-lg">PRINCÍPIO CENTRAL DA FASE 06</h4>
+            <p class="text-sm">Recurso não é desabafo. É argumentação com fatos, evidências e fundamento normativo. Quem monitora fatos e preserva provas desde a fase inicial constrói um recurso consistente e defensável.</p>
+            
+            <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold text-imperial">
+                <span class="bg-bronze px-2 py-1 rounded">DECISÃO PRÓXIMA</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">IDENTIFICAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONTROLE DE PRAZO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">MANIFESTAÇÃO</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">RAZÕES RECURSAIS</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-ivory px-2 py-1 rounded">CONTRARRAZÕES</span> <i class="fa-solid fa-angle-right text-bronze self-center"></i>
+                <span class="bg-opp-green px-2 py-1 rounded">DECISÃO FINAL</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white rounded-xl shadow-sm p-8 mb-12 border border-gray-200">
+        <h3 class="font-cinzel text-xl text-imperial font-bold mb-4 border-b pb-2">Legenda de Sinais Operacionais</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div class="bg-alert-red-bg p-3 rounded border border-alert-red flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-triangle-exclamation text-alert-red text-xl mb-1"></i>
+                <span class="font-bold text-red-900">ATENÇÃO</span>
+            </div>
+            <div class="bg-opp-green-bg p-3 rounded border border-opp-green flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-lightbulb text-green-600 text-xl mb-1"></i>
+                <span class="font-bold text-green-900">OPORTUNIDADE</span>
+            </div>
+            <div class="bg-monitor-blue-bg p-3 rounded border border-monitor-blue flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-magnifying-glass text-blue-600 text-xl mb-1"></i>
+                <span class="font-bold text-blue-900">MONITORAR</span>
+            </div>
+            <div class="bg-prov-yellow-bg p-3 rounded border border-prov-yellow flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-check-double text-yellow-700 text-xl mb-1"></i>
+                <span class="font-bold text-yellow-900">PROVIDÊNCIA</span>
+            </div>
+            <div class="bg-gray-100 p-3 rounded border border-gray-400 flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-scale-balanced text-gray-700 text-xl mb-1"></i>
+                <span class="font-bold text-gray-900">ESCALAR JURÍDICO</span>
+            </div>
+            <div class="bg-imperial p-3 rounded border border-bronze flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-calendar-xmark text-bronze text-xl mb-1"></i>
+                <span class="font-bold text-ivory">PRAZO FATAL</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap1" class="bg-ivory rounded-xl shadow-sm p-8 mb-10 border-t-4 border-imperial">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">1</span>
+            Objetivo da Fase 06: A Garantia do Contraditório
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">A Fase Recursal representa o momento de exercício dos mecanismos de contraditório e ampla defesa previstos no procedimento licitatório. O profissional deve atuar com rigor documental e técnico, observando a legislação aplicável, o edital, o regulamento, o sistema eletrônico e os prazos específicos de cada ato praticado.</p>
+        <div class="bg-white p-4 rounded border border-gray-300 text-xs font-mono text-imperial font-bold text-center">
+            DECISÃO &rarr; MANIFESTAÇÃO/INTENÇÃO &rarr; RAZÕES RECURSAIS &rarr; CONTRARRAZÕES &rarr; JULGAMENTO DO RECURSO
+        </div>
+    </section>
+
+    <section id="cap2" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">
+            2. Princípio Central: Recurso não é desabafo
+        </h2>
+        <p class="text-sm text-gray-300 mb-4">Um recurso eficiente não se sustenta em reclamações genéricas. Ele exige método estruturado pormenorizado pela fórmula:</p>
+        <div class="bg-white text-imperial p-3 rounded text-xs font-bold text-center mb-4">
+            FATO &rarr; PROVA &rarr; REGRA &rarr; ANÁLISE &rarr; IMPACTO &rarr; PEDIDO
+        </div>
+        <p class="text-xs text-gray-300">Responda sempre de forma objetiva: O que aconteceu? Qual decisão foi tomada? Onde está o problema? Qual regra foi violada? Qual prejuízo ocorreu? Qual providência está sendo solicitada?</p>
+    </section>
+
+    <section id="cap3" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">3</span>
+            Posição da Fase 06 no Processo Licitatório
+        </h2>
+        <div class="bg-ivory p-4 rounded text-xs font-mono mb-4 text-imperial font-bold text-center border border-bronze/30">
+            JULGAMENTO/HABILITAÇÃO &rarr; DECISÃO &rarr; IDENTIFICAÇÃO DO EVENTO &rarr; CONTROLE DO PRAZO &rarr; INTENÇÃO DE RECORRER &rarr; RAZÕES &rarr; CONTRARRAZÕES &rarr; DECISÃO
+        </div>
+        <p class="text-xs text-gray-600">A sequência concreta, nomenclatura e prazos específicos devem ser confirmados no regime jurídico, edital, regulamento e sistema aplicáveis ao caso concreto.</p>
+    </section>
+
+    <section id="cap4" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">4</span>
+            Abertura da Fase Recursal: Procedimento Imediato
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="bg-white p-5 rounded border border-gray-200">
+                <h4 class="font-bold text-imperial mb-2"><i class="fa-solid fa-list-check text-bronze mr-2"></i> O que você deve fazer ao identificar uma decisão:</h4>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-gray-700">
+                    <li>Registrar a decisão, data, horário e item/lote afetado.</li>
+                    <li>Identificar o fundamento utilizado pelo órgão.</li>
+                    <li>Verificar o edital e a legislação de regência.</li>
+                    <li>Calcular o prazo fatal de manifestação e razões.</li>
+                    <li>Acionar o jurídico e iniciar a coleta de evidências.</li>
+                </ul>
+            </div>
+            <div class="bg-prov-yellow-bg p-5 rounded border border-prov-yellow checklist-item text-xs text-yellow-900">
+                <h4 class="font-bold mb-2"><i class="fa-solid fa-square-check mr-2"></i> Checklist de Abertura</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Decisão registrada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Prazo confirmado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Evidências reunidas</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Jurídico acionado</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap5" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-skull-crossbones"></i></span>
+            5. Gestão de Risco — Prazos Curtos e Fatais
+        </h2>
+        <p class="text-sm text-red-800 mb-4">A perda de prazo recursal preclui o direito de questionar qualquer ilegalidade. Monitore riscos como contagem incorreta de dias, falta de intenção de recorrer no sistema ou ausência de comprovante de protocolo.</p>
+        <div class="bg-white text-imperial p-4 rounded text-xs font-bold text-center border border-alert-red">
+            REGRA DOS 3 CONTROLES: PRAZO + RESPONSÁVEL + COMPROVANTE
+        </div>
+    </section>
+
+    <section id="cap6" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">6</span>
+            Identificar Decisão Recorribel
+        </h2>
+        <div class="overflow-x-auto rounded border border-gray-300 text-xs">
+            <table class="w-full text-left table-custom">
+                <thead>
+                    <tr>
+                        <th class="p-2">Elemento</th>
+                        <th class="p-2">Registro Operacional</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white text-gray-800">
+                    <tr class="border-b"><td class="p-2 font-bold">Decisão / Objeto</td><td class="p-2">O que foi decidido e qual lote/item foi atingido.</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">Data e Hora</td><td class="p-2">Momento exato da publicação no sistema.</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">Fundamento</td><td class="p-2">Justificativa apresentada pelo pregoeiro/comissão.</td></tr>
+                    <tr class="border-b"><td class="p-2 font-bold">Impacto</td><td class="p-2">Prejuízo comercial ou competitivo direto para a empresa.</td></tr>
+                    <tr><td class="p-2 font-bold">Prazo / Providência</td><td class="p-2">Prazo fatal calculated e responsável designado.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="cap7" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">7</span>
+            Não Recorra Automaticamente
+        </h2>
+        <p class="text-sm mb-4 text-gray-700">Todo problema é motivo para recurso? <strong>Não.</strong> Avalie sempre relevância, fundamento, evidências, prejuízo real, chance de reversão, custo operacional e interesse estratégico antes de iniciar uma disputa recursal.</p>
+        <div class="bg-white p-4 rounded border text-xs font-medium text-imperial">
+            <i class="fa-solid fa-lightbulb text-bronze mr-1"></i> Matriz de Viabilidade: Existe erro? Existe fundamento legal? Há provas documentais? O prejuízo é mensurável? O jurídico recomenda?
+        </div>
+    </section>
+
+    <section id="cap8" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-2 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6">8. Matriz GO / NO-GO Recursal</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-center mb-6">
+            <div class="bg-opp-green text-imperial p-4 rounded font-bold">GO: Fundamento sólido, provas claras e forte interesse estratégico.</div>
+            <div class="bg-prov-yellow text-imperial p-4 rounded font-bold">GO CONDICIONADO: Fundamento potencial dependente de validação jurídica urgente.</div>
+            <div class="bg-alert-red text-white p-4 rounded font-bold">NO-GO: Ausência de fundamento consistente ou sem ganho estratégico.</div>
+        </div>
+        <p class="text-xs text-gray-300 text-center">Decisões GO/NO-GO em recursos exigem alinhamento obrigatório com a Diretoria e o Jurídico.</p>
+    </section>
+
+    <section id="cap9" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">9</span>
+            Intenção de Recorrer
+        </h2>
+        <p class="text-sm mb-4">Em muitos regimes e sistemas eletrônicos, o direito de apresentar razões recursais depende da manifestação imediata da intenção de recorrer logo após a declaração do vencedor. O funcionário deve registrar a intenção no campo próprio do sistema no exato prazo concedido, sob pena de preclusão lógica.</p>
+    </section>
+
+    <section id="cap10" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">10</span>
+            Razões Recursais: Como Estruturar o Argumento
+        </h2>
+        <p class="text-sm mb-4">Estruture a peça com clareza técnica: Identificação do ato &rarr; Fato ocorrido &rarr; Evidência anexada &rarr; Dispositivo do edital/lei violado &rarr; Análise crítica do erro &rarr; Impacto gerado &rarr; Pedido objetivo de reforma da decisão.</p>
+    </section>
+
+    <section id="cap11" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">11</span>
+            Estrutura do Dossiê Recursal
+        </h2>
+        <div class="bg-gray-50 p-4 rounded border text-xs font-mono text-imperial space-y-1">
+            <p>01 — Decisão questionada</p>
+            <p>02 — Edital e regras aplicáveis</p>
+            <p>03 — Dispositivos legais violados</p>
+            <p>04 — Relato detalhado dos fatos</p>
+            <p>05 — Evidências e provas documentais</p>
+            <p>06 — Petição de razões / contrarrazões</p>
+            <p>07 — Comprovante oficial de protocolo</p>
+        </div>
+    </section>
+
+    <section id="cap12" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">12</span>
+            Contrarrazões: Defesa dos Interesses da Empresa
+        </h2>
+        <p class="text-sm mb-4">Quando um concorrente recorre contra a habilitação ou classificação da Palmeira Licita, abre-se prazo para apresentação de contrarrazões. O funcionário deve monitorar a abertura, reunir a defesa técnica com o apoio do jurídico e protocolar dentro do prazo para rebater os argumentos da peça adversária.</p>
+    </section>
+
+    <section id="cap13" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">13</span>
+            Julgamento do Recurso e Próximos Passos
+        </h2>
+        <p class="text-sm mb-4">Acompanhe a publicação da decisão da autoridade competente sobre o recurso. Caso o recurso seja julgado procedente a favor da empresa, prepare a transição para a próxima fase. Caso seja improvido, avalie com a diretoria eventual medida judicial cabível ou encerramento da oportunidade no CRM.</p>
+    </section>
+
+    <section id="cap14" class="bg-ivory rounded-xl shadow-sm p-8 mb-10">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">14</span>
+            Quando Acionar o Jurídico
+        </h2>
+        <p class="text-sm mb-4">Encaminhe imediatamente ao jurídico quando houver ilegalidade complexa, nulidade processual, interpretação editalícia controversa, risco iminente de inabilitação injusta ou necessidade de elaboração de peças formais (razões/contrarrazões).</p>
+    </section>
+
+    <section id="cap15" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            15. Gestão de Risco Recursal
+        </h2>
+        <p class="text-sm text-red-800 mb-4">Controle rigorosamente prazos fatais, perdas de comprovantes de envio, ausência de manifestação de intenção de recorrer no sistema e fundamentações baseadas em opiniões sem provas documentais.</p>
+    </section>
+
+    <section id="cap16" class="bg-alert-red-bg rounded-xl shadow-sm p-8 mb-10 border border-alert-red">
+        <h2 class="font-cinzel text-3xl text-red-900 font-bold mb-6 flex items-center">
+            <span class="bg-alert-red text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl"><i class="fa-solid fa-ban"></i></span>
+            16. O Que Não Fazer na Fase Recursal
+        </h2>
+        <ul class="space-y-2 text-sm text-red-900">
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não perca o prazo fatal de manifestação ou protocolo.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não protocole recursos baseados em desabafos sem provas.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não esqueça de salvar o recibo oficial de envio.</li>
+            <li class="flex items-start"><i class="fa-solid fa-xmark mt-1 mr-3 text-alert-red"></i> Não deixe de acompanhar contrarrazões de concorrentes.</li>
+        </ul>
+    </section>
+
+    <section id="cap17" class="bg-imperial text-ivory rounded-xl shadow-lg p-8 mb-10 border-4 border-bronze">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-6 text-center">
+            17. Checklists Completos — Fase 06 (Identificação, Razões e Contrarrazões)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs checklist-item">
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">IDENTIFICAÇÃO</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Decisão registrada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Prazo calculado</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Evidências salvas</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">RAZÕES</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Intenção registrada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Peça jurídica elaborada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Protocolo realizado</label>
+            </div>
+            <div class="bg-white/10 p-4 rounded border border-bronze/20">
+                <h4 class="font-bold text-bronze mb-2">CONTRARRAZÕES</h4>
+                <label class="flex items-center py-1"><input type="checkbox"> Recurso rival lido</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Defesa preparada</label>
+                <label class="flex items-center py-1"><input type="checkbox"> Protocolo finalizado</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="cap18" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">18</span>
+            Diferenças Entre os Regimes na Fase Recursal
+        </h2>
+        <p class="text-sm mb-4">Os prazos e ritos recursais variam conforme a Lei nº 14.133/2021 (efeito unificado e prazo único recursal), Lei nº 13.303/2016 e regulamentos de estatais. Verifique sempre o edital e a norma de regência aplicável.</p>
+    </section>
+
+    <section id="cap19" class="bg-ivory rounded-xl shadow-sm p-6 mb-10 border border-gray-300">
+        <h2 class="font-cinzel text-xl text-imperial font-bold mb-3"><i class="fa-solid fa-book-bookmark text-bronze mr-2"></i> 19. Fundamentação Legal</h2>
+        <p class="text-sm text-gray-700 mb-2">Fundamente suas ações pautando-se na legislação vigente (Lei 14.133/2021, Lei 13.303/2016, LC 123/2006), diferenciando claramente as regras da lei, do regulamento e do edital.</p>
+    </section>
+
+    <section id="cap20" class="bg-white rounded-xl shadow-sm p-8 mb-10 border border-gray-200">
+        <h2 class="font-cinzel text-3xl text-imperial font-bold mb-6 flex items-center">
+            <span class="bg-bronze text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-xl">20</span>
+            Exemplos Práticos
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-gray-50 p-4 rounded border"><strong>Exemplo 01 (Inabilitação indevida):</strong> Identificar erro do pregoeiro, reunir atestado válido, fundamentar violação ao edital e interpor recurso.</div>
+            <div class="bg-gray-50 p-4 rounded border"><strong>Exemplo 02 (Concorrente irregular):</strong> Localizar falha técnica em proposta rival, reunir evidências e impugnar a habilitação concorrente.</div>
+        </div>
+    </section>
+
+    <section id="cap21" class="bg-imperial text-ivory rounded-xl shadow-sm p-8 mb-10 text-center">
+        <h2 class="font-cinzel text-3xl text-bronze font-bold mb-4">21. Resultado Esperado & Encerramento da Fase</h2>
+        <p class="text-sm mb-6 text-gray-300">Recurso não é desabafo. É argumentação com fatos, evidências e fundamento normativo. Quem monitora fatos e preserva provas desde a fase inicial constrói um recurso consistente e defensável.</p>
+        <div class="bg-bronze text-imperial font-cinzel text-2xl font-bold py-3 px-6 rounded inline-block shadow">
+            FASE 06 — FASE RECURSAL CONCLUÍDA
+        </div>
+        <p class="text-xs text-gray-400 mt-4">Deseja prosseguir para a FASE 07 — ADJUDICAÇÃO E HOMOLOGAÇÃO?</p>
+    </section>
+
+    <!-- Footer Sign-off -->
+    <footer class="text-center py-12 mt-4 border-t border-gray-300">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita Icon" class="h-16 mx-auto mb-6 opacity-75">
+        <p class="text-imperial font-bold text-2xl font-cinzel">Material Confidencial para uso Interno</p>
+        <p class="text-gray-500 mt-2 font-medium">Atenção, sua divulgação fere o contrato de sigilo que você assinou com a empresa.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

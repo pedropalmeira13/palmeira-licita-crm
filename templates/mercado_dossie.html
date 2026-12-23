@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê de Mercado{% if cliente or segmento %} — {{ cliente or segmento }}{% endif %}</title>
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  :root {
+    --verde: #0B2B22;
+    --verde-2: #164034;
+    --verde-3: #245B4A;
+    --ouro: #C2A263;
+    --ouro-claro: #E5CFA0;
+    --noite: #0A131C;
+    --marfim: #F8F6F0;
+    --texto: #1E293B;
+    --suave: #64748B;
+    --linha: #E2DFD6;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    font-size: 8.4pt;
+    line-height: 1.42;
+    background: #E8E4DA;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--verde);
+    letter-spacing: 0.02em;
+  }
+  h1 { font-size: 18pt; font-weight: 700; }
+  h2 { font-size: 11.5pt; font-weight: 700; }
+  h3 { font-size: 10.5pt; font-weight: 700; }
+  h4 {
+    margin: 0 0 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--verde);
+  }
+  a { color: var(--verde-2); text-decoration: none; }
+  svg { max-width: 100%; height: auto; display: block; }
+
+  /* -------------------------- Barra de tela --------------------------- */
+  .barra-tela {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 22px;
+    background: var(--noite);
+    border-bottom: 2px solid var(--ouro);
+    color: #fff;
+  }
+  .barra-tela .marca-barra { display: flex; align-items: center; gap: 10px; }
+  .barra-tela .marca-barra img { height: 24px; width: auto; }
+  .barra-tela strong { font-family: 'Cinzel', serif; font-size: 9.5pt; color: var(--ouro-claro); }
+  .barra-tela .dica-imp { font-size: 7.6pt; color: #9FB3C8; }
+  .barra-tela .acoes { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    background: var(--ouro); color: var(--noite); border: 0; border-radius: 6px;
+    padding: 7px 14px; font-size: 8.4pt; font-weight: 700; cursor: pointer;
+    font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--ouro-claro); }
+  .btn-claro {
+    background: rgba(255,255,255,0.08); color: #fff;
+    border: 1px solid rgba(194,162,99,0.5);
+  }
+
+  /* -------------------------- Folha A4 Paisagem --------------------------- */
+  .folha {
+    max-width: 297mm;
+    margin: 16px auto 32px;
+    padding: 10mm 11mm 12mm;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(10, 19, 28, 0.16);
+    border-radius: 5px;
+  }
+
+  .slide {
+    margin-bottom: 18px;
+  }
+  .quebra {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* ----------------------------- Capa Executiva -------------------------------- */
+  .capa-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #0B2B22 0%, #103A2E 58%, #0A131C 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 16px 22px 15px;
+    margin-bottom: 10px;
+    border-bottom: 3pt solid var(--ouro);
+  }
+  .capa-hero .marca-dagua {
+    position: absolute;
+    right: -10px;
+    top: -16px;
+    height: 165px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .capa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .capa-topo img.logo-principal { max-height: 40px; width: auto; }
+  .capa-tag {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ouro-claro);
+    border: 1px solid rgba(194, 162, 99, 0.65);
+    background: rgba(194, 162, 99, 0.12);
+    border-radius: 20px;
+    padding: 3.5px 11px;
+  }
+  .capa-titulo {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(194, 162, 99, 0.28);
+    padding-top: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .capa-titulo h1 { color: #fff; font-size: 17pt; }
+  .capa-titulo .subtitulo { color: var(--ouro-claro); font-size: 9.2pt; font-weight: 600; }
+
+  /* Faixa de Metadados (6 colunas em 2 linhas de 3) */
+  .identificacao {
+    background: var(--marfim);
+    border: 1px solid var(--linha);
+    border-left: 4pt solid var(--ouro);
+    padding: 8px 14px;
+    margin-bottom: 11px;
+    border-radius: 6px;
+    font-size: 8pt;
+  }
+  .identificacao-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 18px;
+  }
+  .id-item .rotulo {
+    color: var(--suave);
+    text-transform: uppercase;
+    font-size: 6.1pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .id-item .valor { color: var(--noite); font-weight: 600; }
+
+  /* ---------------------------- Títulos de Seção -------------------------------- */
+  .secao-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5pt solid var(--ouro);
+    padding-bottom: 4px;
+    margin-bottom: 9px;
+  }
+  .secao-titulo .meta {
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: var(--suave);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ano-cabecalho {
+    background: linear-gradient(90deg, var(--verde) 0%, var(--verde-2) 100%);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border-left: 4pt solid var(--ouro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 7px;
+  }
+  .ano-cabecalho h3 { color: #fff; font-size: 10.5pt; }
+  .ano-cabecalho .periodo { font-size: 7.6pt; color: var(--ouro-claro); font-weight: 500; }
+
+  /* KPIs */
+  .skpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .skpis-6 { grid-template-columns: repeat(6, 1fr); }
+  .skpis-8 { grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 7px; }
+  .skpi {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-top: 2pt solid var(--verde);
+    border-radius: 5px;
+    padding: 5px 8px;
+    break-inside: avoid;
+  }
+  .skpi.destaque {
+    background: var(--marfim);
+    border-top-color: var(--ouro);
+  }
+  .skpi-titulo {
+    font-size: 6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--suave);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .skpi-valor {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: var(--verde);
+    white-space: nowrap;
+  }
+  .skpis-8 .skpi-valor { font-size: 8.3pt; }
+  .skpi-valor.skpi-ouro { color: #8B6A26; }
+
+  /* Grades */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-2-assimetrica { display: grid; grid-template-columns: 1.18fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1.15fr 0.9fr 1fr; gap: 10px; }
+  .grid-3-iguais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+  .cartao {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    padding: 7px 10px;
+    break-inside: avoid;
+  }
+  .sgrafico-vazio { font-size: 7.4pt; color: var(--suave); padding: 8px 0; }
+
+  /* Tabelas */
+  table.dados { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
+  table.dados th {
+    background: var(--verde);
+    color: var(--ouro-claro);
+    text-align: left;
+    padding: 4px 6px;
+    font-size: 6.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  table.dados td {
+    padding: 3.3px 6px;
+    border-bottom: 0.6pt solid #ECE9E0;
+    vertical-align: middle;
+    color: var(--texto);
+  }
+  table.dados tr:nth-child(even) td { background: #FAF9F5; }
+  table.dados td.num, table.dados th.num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag-ativo {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 99px;
+    font-size: 6.4pt;
+    font-weight: 700;
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    white-space: nowrap;
+  }
+  .tag-oportunidade {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 99px;
+    font-size: 6.4pt;
+    font-weight: 700;
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+    white-space: nowrap;
+  }
+
+  /* Painel Geral Escuro (Azul Noite Profundo + Verde Imperial + Ouro) */
+  .painel-geral {
+    background: linear-gradient(145deg, var(--noite) 0%, #0D221C 100%);
+    color: #E8EEF4;
+    padding: 13px 16px;
+    border-radius: 8px;
+    border-top: 3pt solid var(--ouro);
+    break-inside: avoid;
+  }
+  .painel-geral h2 { color: #fff; font-size: 12pt; }
+  .painel-geral .tag {
+    color: var(--ouro);
+    font-size: 6.6pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .painel-geral .skpi {
+    border: 1px solid rgba(194,162,99,0.28);
+    border-top: 2pt solid var(--ouro);
+    background: rgba(255,255,255,0.04);
+  }
+  .painel-geral .skpi-titulo { color: #B4C4CE; }
+  .painel-geral .skpi-valor { color: #fff; font-size: 9.2pt; }
+  .painel-geral .skpi-valor.skpi-ouro { color: var(--ouro-claro); }
+  .painel-geral .cartao {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(194,162,99,0.22);
+  }
+  .painel-geral .cartao h4 { color: var(--ouro-claro); }
+  .painel-geral table.dados th { background: rgba(11, 43, 34, 0.92); color: var(--ouro-claro); }
+  .painel-geral table.dados td { border-bottom-color: rgba(255,255,255,0.09); color: #DCE6EE; }
+  .painel-geral table.dados tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+
+  /* Notas, Metodologia e Rodapé */
+  .nota-executiva {
+    font-size: 7.4pt;
+    border-left: 3pt solid var(--ouro);
+    background: var(--marfim);
+    color: #475569;
+    padding: 6px 10px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .metodologia {
+    background: var(--marfim);
+    border: 1px solid var(--linha);
+    border-left: 3.5pt solid var(--verde);
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 7.4pt;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .metodologia strong { color: var(--verde); }
+  .disclaimer {
+    font-size: 7pt;
+    color: #5C4B28;
+    background: #FBF8EF;
+    border-left: 3pt solid var(--ouro);
+    padding: 5px 9px;
+    border-radius: 3px;
+    margin-top: 7px;
+  }
+  .rodape {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1.5pt solid var(--ouro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 7pt;
+    color: var(--suave);
+    line-height: 1.45;
+  }
+  .rodape img { height: 24px; width: auto; opacity: 0.92; }
+  .rodape .rodape-texto { text-align: right; }
+  .rodape strong { color: var(--verde); font-family: 'Cinzel', serif; }
+
+/* --------------------------- Impressão ------------------------------ */
+  @media print {
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.4pt;
+    }
+    .barra-tela { display: none !important; }
+    .folha {
+      max-width: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .slide {
+      min-height: 196mm;
+      padding: 12mm 16mm;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cartao { padding: 7px 10px; }
+    table.dados td { padding: 3.4px 6px; }
+    table.dados th { padding: 4.2px 6px; }
+    .cartao, .skpi, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra-tela">
+  <div class="marca-barra">
+    <img src="{{ url_for('static', filename='images/Logo somente palmeira.png') }}" alt="Palmeira">
+    <strong>Dossiê Executivo (Paisagem) — {{ cliente or segmento or termo }}</strong>
+  </div>
+  <div class="acoes">
+    <span class="dica-imp">Dica: na impressão, mantenha <b>Paisagem</b> e <b>Gráficos de segundo plano</b> ativados.</span>
+    <a class="btn btn-claro" href="{{ url_for('mercado.dashboard_mercado') }}">Voltar ao módulo</a>
+    <button type="button" class="btn" onclick="window.print()">Imprimir / Salvar em PDF</button>
+  </div>
+</div>
+
+<div class="folha">
+
+  <!-- ===================== SLIDE 1: CAPA + RESUMO ===================== -->
+  <section class="slide">
+    <div class="capa-hero">
+      <img class="marca-dagua" src="{{ url_for('static', filename='images/Logo somente palmeira.png') }}" alt="">
+      <div class="capa-topo">
+        <img class="logo-principal" src="{{ url_for('static', filename='images/logo-para-fundo-verde.png') }}" alt="Palmeira Licita">
+        <span class="capa-tag">Inteligência em Compras Públicas · B2G</span>
+      </div>
+      <div class="capa-titulo">
+        <h1>Dossiê Estratégico de Mercado</h1>
+        <div class="subtitulo">
+          {% if cliente %}{{ cliente }}{% elif segmento %}{{ segmento }} · {{ termo }}{% else %}Análise de Demanda Pública — {{ termo }}{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="identificacao">
+      <div class="identificacao-grid">
+        <div class="id-item">
+          <div class="rotulo">Cliente / Segmento</div>
+          <div class="valor">{{ cliente or segmento or 'Pesquisa estratégica avulsa' }}</div>
+        </div>
+        <div class="id-item">
+          <div class="rotulo">Objeto / Termo analisado</div>
+          <div class="valor">{{ termo }}</div>
+        </div>
+        <div class="id-item">
+          <div class="rotulo">Períodos consultados</div>
+          <div class="valor">{% for ano in anos %}{{ ano.ano }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
+        </div>
+        <div class="id-item">
+          <div class="rotulo">Recorte geográfico</div>
+          <div class="valor">
+            {% if recorte.municipios %}
+              {{ recorte.municipios|join(', ') }}{% if recorte.ufs %} — {{ recorte.ufs|join(', ') }}{% endif %}
+            {% elif recorte.ufs %}
+              {{ recorte.ufs|join(', ') }}
+            {% else %}
+              Brasil inteiro
+            {% endif %}
+          </div>
+        </div>
+        <div class="id-item">
+          <div class="rotulo">Base Oficial &amp; Modalidades</div>
+          <div class="valor">
+            {{ recorte.modo_coleta_rotulo }} ·
+            {% if recorte.modalidades %}{{ recorte.modalidades|join(', ') }}{% else %}Todas{% endif %}
+          </div>
+        </div>
+        <div class="id-item">
+          <div class="rotulo">Emissão</div>
+          <div class="valor">{{ gerado_em }}</div>
+        </div>
+      </div>
+    </div>
+
+    {% if consolidado %}
+    <div class="secao-titulo">
+      <h2>Resumo Executivo do Período</h2>
+      <span class="meta">{{ anos|length }} ano(s) · dados oficiais PNCP &amp; Compras.gov.br</span>
+    </div>
+    <div class="skpis">
+      <div class="skpi destaque">
+        <div class="skpi-titulo">Valor total no período</div>
+        <div class="skpi-valor skpi-ouro">{{ consolidado.indicadores.valor_total|brl }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Contratações</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.contratacoes }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Órgãos compradores</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.orgaos }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Ticket médio</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.ticket_medio|brl }}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="cartao">
+        <h4>Evolução anual do valor contratado</h4>
+        {{ consolidado.svg_evolucao|safe }}
+        <p style="font-size:7.3pt; color:#475569; margin:5px 0 0;">
+          <strong>Tendência:</strong> {{ consolidado.direcao.descricao }}
+          {% if consolidado.sazonalidade and consolidado.sazonalidade.meses_fortes %}
+            · <strong>Meses de pico:</strong> {{ consolidado.sazonalidade.meses_fortes|join(', ') }}.
+          {% endif %}
+        </p>
+      </div>
+      <div class="cartao">
+        <h4>Distribuição por região do Brasil</h4>
+        {% if consolidado.svg_regioes %}
+          {{ consolidado.svg_regioes|safe }}
+        {% else %}
+          <p class="sgrafico-vazio">Sem dados regionais para o período.</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- ==================== SLIDE 2: PAINEL GERAL ESCURO ==================== -->
+  {% if consolidado %}
+  <section class="slide painel-geral quebra">
+    <div class="tag">Consolidação de todos os anos</div>
+    <h2 style="margin:2px 0 10px;">Painel Geral — Inteligência de Mercado</h2>
+
+    <div class="skpis skpis-6">
+      <div class="skpi"><div class="skpi-titulo">Valor no período</div>
+        <div class="skpi-valor skpi-ouro">{{ consolidado.indicadores.valor_total|brl }}</div></div>
+      <div class="skpi"><div class="skpi-titulo">Contratações</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.contratacoes }}</div></div>
+      <div class="skpi"><div class="skpi-titulo">Itens contratados</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.itens }}</div></div>
+      <div class="skpi"><div class="skpi-titulo">Órgãos</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.orgaos }}</div></div>
+      <div class="skpi"><div class="skpi-titulo">Fornecedores</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.fornecedores }}</div></div>
+      <div class="skpi"><div class="skpi-titulo">Estados</div>
+        <div class="skpi-valor">{{ consolidado.indicadores.estados }}</div></div>
+    </div>
+
+    <table class="dados" style="margin-bottom:10px;">
+      <thead>
+        <tr>
+          <th>Ano</th><th class="num">Valor homologado</th><th class="num">Itens</th>
+          <th class="num">Contratações</th><th class="num">Ticket médio</th>
+          <th class="num">Órgãos</th><th class="num">Fornecedores</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for linha in consolidado.comparativo %}
+        <tr>
+          <td><strong>{{ linha.ano }}</strong>{% if linha.ano_em_curso %} (em curso){% endif %}</td>
+          <td class="num">{{ linha.valor|brl }}</td>
+          <td class="num">{{ linha.itens }}</td>
+          <td class="num">{{ linha.contratacoes }}</td>
+          <td class="num">{{ linha.ticket_medio|brl }}</td>
+          <td class="num">{{ linha.orgaos }}</td>
+          <td class="num">{{ linha.fornecedores }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="cartao">
+        <h4>Ranking geral dos órgãos compradores</h4>
+        <table class="dados">
+          <thead><tr><th>Órgão</th><th class="num">Valor</th><th class="num">Part.</th></tr></thead>
+          <tbody>
+            {% for orgao in consolidado.orgaos[:8] %}
+            <tr>
+              <td>{{ orgao.nome[:64] }}</td>
+              <td class="num">{{ orgao.valor|brlcurto }}</td>
+              <td class="num">{{ '%.1f'|format(orgao.participacao or 0) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="cartao">
+        <h4>Estados e produtos / serviços mais contratados</h4>
+        <table class="dados" style="margin-bottom:8px;">
+          <thead><tr><th>UF</th><th class="num">Valor</th><th class="num">Part.</th></tr></thead>
+          <tbody>
+            {% for uf in consolidado.estados[:4] %}
+            <tr>
+              <td><strong>{{ uf.nome }}</strong></td>
+              <td class="num">{{ uf.valor|brlcurto }}</td>
+              <td class="num">{{ '%.1f'|format(uf.participacao or 0) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <table class="dados">
+          <thead><tr><th>Produto / Serviço</th><th class="num">Valor</th><th class="num">Part.</th><th class="num">Itens</th></tr></thead>
+          <tbody>
+            {% for produto in consolidado.produtos[:4] %}
+            <tr>
+              <td>{{ produto.nome[:46] }}</td>
+              <td class="num">{{ produto.valor|brlcurto }}</td>
+              <td class="num">{{ '%.1f'|format(produto.participacao or 0) }}%</td>
+              <td class="num">{{ produto.itens }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:7.2pt; margin:8px 0 0; color:#B4C4CE;">
+      {{ consolidado.direcao.descricao.rstrip('.') }} · Meses de maior concentração:
+      {{ consolidado.sazonalidade.meses_fortes|join(', ') }}.
+    </p>
+  </section>
+  {% endif %}
+
+  <!-- =================== SLIDES POR ANO (1 FOLHA / ANO) =================== -->
+  {% for ano in anos %}
+  <section class="slide quebra">
+    <div class="ano-cabecalho">
+      <h3>{{ ano.rotulo }}</h3>
+      <div class="periodo">{{ ano.periodo }}</div>
+    </div>
+
+    <div class="skpis skpis-8">
+      {% for kpi in ano.kpis %}
+      <div class="skpi{% if kpi.destaque %} destaque{% endif %}">
+        <div class="skpi-titulo">{{ kpi.titulo }}</div>
+        <div class="skpi-valor{% if kpi.destaque %} skpi-ouro{% endif %}">{{ kpi.valor }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="grid-3" style="margin-bottom:7px;">
+      <div class="cartao">
+        <h4>Evolução mensal do valor</h4>
+        {{ ano.svg_mensal|safe }}
+      </div>
+      <div class="cartao">
+        <h4>Distribuição por modalidade</h4>
+        {{ ano.svg_modalidades|safe }}
+      </div>
+      <div class="cartao">
+        <h4>Estados com maior volume (Top 6)</h4>
+        {% if ano.svg_estados %}
+          {{ ano.svg_estados|safe }}
+        {% else %}
+          <p class="sgrafico-vazio">Sem distribuição estadual.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="grid-2-assimetrica" style="margin-bottom:7px;">
+      <div class="cartao">
+        <h4>Órgãos que mais compraram em {{ ano.ano }}</h4>
+        {% if ano.orgaos %}
+        <table class="dados">
+          <thead><tr><th>Órgão</th><th class="num">Valor</th><th class="num">%</th></tr></thead>
+          <tbody>
+            {% for orgao in ano.orgaos[:5] %}
+            <tr>
+              <td>{{ orgao.nome[:72] }}</td>
+              <td class="num">{{ orgao.valor|brlcurto }}</td>
+              <td class="num">{{ '%.1f'|format(orgao.participacao or 0) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}<p class="sgrafico-vazio">Sem dados no período.</p>{% endif %}
+      </div>
+      <div class="cartao">
+        <h4>Fornecedores que mais venceram em {{ ano.ano }}</h4>
+        {% if ano.fornecedores %}
+        <table class="dados">
+          <thead><tr><th>Fornecedor</th><th class="num">Valor</th><th class="num">%</th></tr></thead>
+          <tbody>
+            {% for forn in ano.fornecedores[:5] %}
+            <tr>
+              <td>{{ forn.nome[:50] }}</td>
+              <td class="num">{{ forn.valor|brlcurto }}</td>
+              <td class="num">{{ '%.1f'|format(forn.participacao or 0) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}<p class="sgrafico-vazio">Sem fornecedores discriminados no período.</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h4>Produtos e serviços mais contratados em {{ ano.ano }}</h4>
+      {% if ano.produtos %}
+      <table class="dados">
+        <thead>
+          <tr>
+            <th>Produto / Serviço</th>
+            <th class="num">Valor</th>
+            <th class="num">Part.</th>
+            <th class="num">Itens</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for prod in ano.produtos[:6] %}
+          <tr>
+            <td>{{ prod.nome[:88] }}</td>
+            <td class="num">{{ prod.valor|brlcurto }}</td>
+            <td class="num">{{ '%.2f'|format(prod.participacao or 0) }}%</td>
+            <td class="num">{{ prod.itens }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="sgrafico-vazio">Sem produtos ou serviços discriminados no período.</p>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <!-- ============== SLIDE: PREVISÃO ANO VIGENTE + PCA VIGENTE ============== -->
+  {% if previsao %}
+  <section class="slide quebra">
+    <div class="secao-titulo">
+      <h2>Previsão de Mercado — Ano Vigente ({{ previsao.ano }})</h2>
+      <span class="meta">Referência {{ previsao.data_referencia }} · Confiança {{ previsao.confianca.rotulo }} ({{ previsao.confianca.pontos }}/100)</span>
+    </div>
+
+    <div class="skpis">
+      <div class="skpi">
+        <div class="skpi-titulo">Já contratado em {{ previsao.ano }}</div>
+        <div class="skpi-valor">{{ previsao.valor_contratado|brl }}</div>
+      </div>
+      <div class="skpi destaque">
+        <div class="skpi-titulo">Estimativa até 31/12/{{ previsao.ano }}</div>
+        <div class="skpi-valor skpi-ouro">{{ previsao.estimativa_fechamento|brl }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Adicional potencial</div>
+        <div class="skpi-valor">{{ previsao.valor_adicional_potencial|brl }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Confiança estatística</div>
+        <div class="skpi-valor">{{ previsao.confianca.rotulo }} ({{ previsao.confianca.pontos }}/100)</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="cartao">
+        <h4>Cenários de fechamento ({{ previsao.ano }})</h4>
+        <table class="dados">
+          <thead><tr><th>Cenário</th><th class="num">Estimado</th><th class="num">Adicional</th><th>Premissas</th></tr></thead>
+          <tbody>
+            {% for cenario in previsao.cenarios %}
+            <tr>
+              <td><strong>{{ cenario.cenario }}</strong></td>
+              <td class="num">{{ cenario.valor_estimado|brlcurto }}</td>
+              <td class="num">{{ cenario.valor_adicional|brlcurto }}</td>
+              <td style="font-size:6.8pt;">{{ cenario.premissas|join('; ') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cartao">
+        <h4>PCA {{ previsao.ano }} × Realizado em {{ previsao.ano }} (por órgão)</h4>
+        {% if previsao.cruzamento_pca %}
+        <table class="dados">
+          <thead><tr><th>Órgão</th><th class="num">Planejado</th><th class="num">Contratado</th><th class="num">Saldo</th><th class="num">Exec.</th></tr></thead>
+          <tbody>
+            {% for linha in previsao.cruzamento_pca[:7] %}
+            <tr>
+              <td>{{ linha.orgao[:44] }}</td>
+              <td class="num">{{ linha.planejado|brlcurto }}</td>
+              <td class="num">{{ linha.contratado|brlcurto }}</td>
+              <td class="num">{{ linha.saldo|brlcurto }}</td>
+              <td class="num">{% if linha.execucao_pct is not none %}{{ '%.0f'|format(linha.execucao_pct) }}%{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="sgrafico-vazio">Sem itens de PCA {{ previsao.ano }} cruzados para este recorte.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="cartao">
+        <h4>Projeção por estado (Top 6)</h4>
+        <table class="dados">
+          <thead><tr><th>UF</th><th class="num">Realizado</th><th class="num">Projetado</th></tr></thead>
+          <tbody>
+            {% for linha in previsao.projecoes.estados[:6] %}
+            <tr>
+              <td><strong>{{ linha.nome }}</strong></td>
+              <td class="num">{{ linha.valor_realizado|brlcurto }}</td>
+              <td class="num">{{ linha.valor_projetado|brlcurto }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="cartao">
+        <h4>Projeção por modalidade</h4>
+        <table class="dados">
+          <thead><tr><th>Modalidade</th><th class="num">Realizado</th><th class="num">Projetado</th></tr></thead>
+          <tbody>
+            {% for linha in previsao.projecoes.modalidades[:6] %}
+            <tr>
+              <td>{{ linha.nome }}</td>
+              <td class="num">{{ linha.valor_realizado|brlcurto }}</td>
+              <td class="num">{{ linha.valor_projetado|brlcurto }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="disclaimer">{{ previsao.disclaimer }}</div>
+  </section>
+
+  <!-- ================ SLIDE: PRÓXIMO EXERCÍCIO / PCA ================ -->
+  <section class="slide quebra">
+    <div class="secao-titulo">
+      <h2>Próximo Exercício — Planejamento Oficial (PCA {{ previsao.proximo_ano.ano_alvo }})</h2>
+      <span class="meta">PNCP · Planilhas Oficiais {{ previsao.proximo_ano.ano_alvo }}</span>
+    </div>
+
+    {% if previsao.proximo_ano.tem_pca %}
+    <div class="skpis">
+      <div class="skpi destaque">
+        <div class="skpi-titulo">Planejado no PCA {{ previsao.proximo_ano.ano_alvo }}</div>
+        <div class="skpi-valor skpi-ouro">{{ previsao.proximo_ano.valor_planejado_pca|brl }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Itens planejados</div>
+        <div class="skpi-valor">{{ previsao.proximo_ano.itens_planejados_pca }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Média histórica contratada</div>
+        <div class="skpi-valor">{{ previsao.proximo_ano.base_historica_media|brl }}</div>
+      </div>
+      <div class="skpi">
+        <div class="skpi-titulo">Cobertura do plano</div>
+        <div class="skpi-valor">
+          {% if previsao.proximo_ano.cobertura_pca_pct is not none %}
+            {{ '%.1f'|format(previsao.proximo_ano.cobertura_pca_pct) }}%
+          {% else %}—{% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="nota-executiva">
+      <strong>PCA {{ previsao.proximo_ano.ano_alvo }} ainda não localizado para este recorte.</strong>
+      {{ previsao.proximo_ano.observacao }}
+    </div>
+    {% endif %}
+
+    <div class="grid-2">
+      <div class="cartao">
+        <h4>Cenários estimados para {{ previsao.proximo_ano.ano_alvo }}</h4>
+        <table class="dados">
+          <thead><tr><th>Cenário</th><th class="num">Valor estimado</th><th>Base metodológica</th></tr></thead>
+          <tbody>
+            {% for cenario in previsao.proximo_ano.cenarios %}
+            <tr>
+              <td><strong>{{ cenario.cenario }}</strong></td>
+              <td class="num">{{ cenario.valor_estimado|brl }}</td>
+              <td style="font-size:7pt;">{{ previsao.proximo_ano.base }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="disclaimer">{{ previsao.proximo_ano.disclaimer }}</div>
+      </div>
+
+      <div class="cartao">
+        <h4>Principais órgãos com planejamento no PCA {{ previsao.proximo_ano.ano_alvo }}</h4>
+        {% if pca and pca.por_orgao %}
+        <table class="dados">
+          <thead><tr><th>Órgão</th><th class="num">Itens</th><th class="num">Planejado</th></tr></thead>
+          <tbody>
+            {% for org in pca.por_orgao[:9] %}
+            <tr>
+              <td>{{ org.nome[:56] }}</td>
+              <td class="num">{{ org.itens }}</td>
+              <td class="num">{{ org.valor|brlcurto }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="sgrafico-vazio">Nenhum órgão com itens planejados neste recorte.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+<!-- ==================== SLIDE FINAL: OPORTUNIDADES + GOVERNANÇA ==================== -->
+  <section class="slide quebra" style="justify-content: space-between;">
+    {% if oportunidades and oportunidades.ranking %}
+    {% set ns_forn = namespace(itens=[]) %}
+    {% for f in oportunidades.fornecedores or [] %}
+      {% if f.nome and 'nao informado' not in f.nome|lower and 'não informado' not in f.nome|lower %}
+        {% set ns_forn.itens = ns_forn.itens + [f] %}
+      {% endif %}
+    {% endfor %}
+
+    <div>
+      <div class="secao-titulo">
+        <h2>Oportunidades Comerciais Prioritárias</h2>
+        <span class="meta">Critérios transparentes por pontuação · Prospecção ativa B2G</span>
+      </div>
+
+      <div class="grid-2-assimetrica" style="margin-bottom:7px;">
+        <div class="cartao" style="padding:7px 9px;">
+          <h4>Ranking estratégico de órgãos compradores (Top 6)</h4>
+          <table class="dados">
+            <thead><tr><th>Órgão</th><th class="num">Score</th><th class="num">Histórico</th><th class="num">Qtd</th><th>Situação</th></tr></thead>
+            <tbody>
+              {% for linha in oportunidades.ranking[:6] %}
+              <tr>
+                <td>{{ linha.orgao[:48] }}</td>
+                <td class="num"><strong>{{ '%.1f'|format(linha.pontuacao) }}</strong></td>
+                <td class="num">{{ linha.valor_total|brlcurto }}</td>
+                <td class="num">{{ linha.contratacoes }}</td>
+                <td>
+                  {% if linha.comprou_no_ano_vigente %}
+                    <span class="tag-ativo">Ativo no ano</span>
+                  {% else %}
+                    <span class="tag-oportunidade">Oportunidade</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cartao" style="padding:7px 9px;">
+          <h4>Compravam antes e ainda não compraram no ano</h4>
+          {% if oportunidades.orgaos_inativos_no_ano %}
+          <table class="dados">
+            <thead><tr><th>Órgão</th><th class="num">Histórico</th><th class="num">Compras</th></tr></thead>
+            <tbody>
+              {% for linha in oportunidades.orgaos_inativos_no_ano[:6] %}
+              <tr>
+                <td>{{ linha.orgao[:46] }}</td>
+                <td class="num">{{ linha.valor_total|brlcurto }}</td>
+                <td class="num">{{ linha.contratacoes }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="sgrafico-vazio">Nenhum órgão inativo identificado neste recorte.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid-3-iguais">
+        <div class="cartao" style="padding:7px 9px;">
+          <h4>Estados com maior demanda</h4>
+          <table class="dados">
+            <thead><tr><th>UF</th><th class="num">Valor</th><th class="num">Órgãos</th></tr></thead>
+            <tbody>
+              {% for linha in oportunidades.estados[:5] %}
+              <tr>
+                <td><strong>{{ linha.nome }}</strong></td>
+                <td class="num">{{ linha.valor|brlcurto }}</td>
+                <td class="num">{{ linha.orgaos }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cartao" style="padding:7px 9px;">
+          <h4>Principais concorrentes vencedores</h4>
+          {% if ns_forn.itens %}
+          <table class="dados">
+            <thead><tr><th>Fornecedor</th><th class="num">Valor</th><th class="num">Órgãos</th></tr></thead>
+            <tbody>
+              {% for linha in ns_forn.itens[:5] %}
+              <tr>
+                <td>{{ linha.nome[:34] }}</td>
+                <td class="num">{{ linha.valor|brlcurto }}</td>
+                <td class="num">{{ linha.orgaos }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="sgrafico-vazio">Fornecedores não discriminados na fonte.</p>
+          {% endif %}
+        </div>
+
+        <div class="cartao" style="padding:7px 9px;">
+          <h4>Faixas de valor contratadas</h4>
+          {% if oportunidades.faixas %}
+          <table class="dados">
+            <thead><tr><th>Faixa</th><th class="num">Itens</th><th class="num">Valor</th></tr></thead>
+            <tbody>
+              {% for linha in oportunidades.faixas[:6] %}
+              <tr>
+                <td>{{ linha.faixa }}</td>
+                <td class="num">{{ linha.itens }}</td>
+                <td class="num">{{ linha.valor|brlcurto }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="sgrafico-vazio">Sem faixas de valor disponíveis.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- =================== GOVERNANÇA & RODAPÉ INSTITUCIONAL =================== -->
+    <div style="margin-top:8px; break-inside: avoid; page-break-inside: avoid;">
+      <div class="metodologia" style="padding:6px 10px; font-size:6.8pt; line-height:1.38;">
+        <strong>Governança e Metodologia · Recorte oficial:</strong> {{ recorte.modo_coleta_rotulo }}.
+        <strong>Períodos:</strong> {% for ano in anos %}{{ ano.inicio }} a {{ ano.fim }}{% if not loop.last %}; {% endif %}{% endfor %}.<br>
+        <strong>Critérios:</strong> deduplicação por identificador oficial, sazonalidade baseada exclusivamente no histórico anterior e ranking de prioridade comercial (estimativas não constituem garantia de contratação futura).
+        {% if recorte.tem_curadoria %}
+        <br><strong>Curadoria técnica aplicada:</strong>
+        {% if recorte.atipicos_isolados %}{{ recorte.atipicos_isolados }} registro(s) atípico(s) isolado(s) automaticamente (indício de erro de casas decimais/digitação no PNCP){% endif %}{% if recorte.atipicos_isolados and recorte.descartados_manuais %} e {% endif %}{% if recorte.descartados_manuais %}{{ recorte.descartados_manuais }} registro(s) descartado(s) manualmente na auditoria da consulta{% endif %}.
+        {% endif %}
+      </div>
+
+      <div class="rodape" style="margin-top:8px; padding-top:6px;">
+        <img src="{{ url_for('static', filename='images/logo-completa.png') }}" alt="Palmeira Licita">
+        <div class="rodape-texto">
+          <strong>PALMEIRA LICITA</strong> — Consultoria de Inteligência Estratégica em Compras Públicas<br>
+          Documento confidencial gerado em {{ gerado_em }} · Serra / ES
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

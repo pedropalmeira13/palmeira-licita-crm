@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pops-container">
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.5rem;">Central de POPs (Procedimentos Operacionais Padrão)</h2>
+        <p style="color: var(--cinza-texto); font-size: 0.9rem; margin-top: 4px;">Manuais operacionais padronizados para execução de excelência nas 7 fases do processo de licitações.</p>
+    </div>
+
+    <!-- Grid de Fases / POPs -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+        
+        <!-- Fase 01 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 01</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Prospecção & Viabilidade</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Identificação de editais em portais públicos, análise preliminar comercial e estruturação da pasta do cliente no Desktop.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=1) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-01
+            </a>
+        </div>
+
+        <!-- Fase 02 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 02</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Credenciamento & Habilitação</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Verificação de regularidade fiscal, trabalhista e cadastramento em sistemas de compras (SICAF, Comprasnet, Licitanet).</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=2) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-02
+            </a>
+        </div>
+
+        <!-- Fase 03 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 03</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Análise Minuciosa de Edital</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Leitura de termo de referência, mapeamento de exigências restritivas, impugnações e definição de margem de segurança.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=3) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-03
+            </a>
+        </div>
+
+        <!-- Fase 04 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 04</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Formulação da Proposta</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Preenchimento de propostas comerciais, validação de planilhas de custos, catálogos e revisão executiva pré-envio.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=4) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-04
+            </a>
+        </div>
+
+        <!-- Fase 05 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 05</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Disputa de Lances ao Vivo</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Acompanhamento de sessões públicas de pregão, atuação tática no chat do pregoeiro e negociação de margem de lucro.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=5) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-05
+            </a>
+        </div>
+
+        <!-- Fase 06 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 06</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Fase Recursal & Defesas</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Manifestação tempestiva de intenção de recurso, análise de concorrentes e elaboração de razões/contrarrazões.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=6) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-06
+            </a>
+        </div>
+
+        <!-- Fase 07 -->
+        <div class="panel-section" style="border-left: 4px solid var(--bronze-ouro); margin-bottom: 0;">
+            <span class="badge badge-azul" style="margin-bottom: 8px;">Fase 07</span>
+            <h3 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.1rem; margin-bottom: 8px;">Homologação & Contrato</h3>
+            <p style="font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 16px; line-height: 1.4;">Verificação de homologação, assinatura digital do contrato/ata, empenho, prazos fatais e arquivo definitivo.</p>
+            <a href="{{ url_for('pops.abrir_manual', fase_num=7) }}" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">
+                <i class="fa-solid fa-book-open"></i> Abrir Manual POP-07
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

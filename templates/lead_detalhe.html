@@ -1,0 +1,2363 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="lead-detalhe-container" style="padding: 20px; max-width: 1400px; margin: 0 auto;">
+    
+    <!-- 01. ESTRUTURA PRINCIPAL DA PÁGINA DO CLIENTE -->
+    <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px; border-left: 6px solid var(--verde-imperial);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <span class="badge badge-azul" style="margin-bottom: 8px; font-size: 0.85rem; padding: 4px 10px;">STATUS DO CLIENTE: 🟢 Ativo</span>
+                <h2 style="font-family: 'Cinzel', serif; color: var(--verde-imperial); font-size: 1.8rem; margin-bottom: 6px;"> CLIENTE: {{ cliente.nome }}</h2>
+                <p style="color: var(--cinza-texto); font-size: 1rem; margin-bottom: 8px;">
+                    <i class="fa-solid fa-building" style="color: var(--bronze-ouro); margin-right: 6px;"></i> 
+                    <strong>CNPJ:</strong> 
+                    <span id="cabecalho-cnpj">{{ cliente.cnpj or '00.000.000/0001-00' }}</span>
+                    {% if cliente.empresa %}| <strong>Empresa:</strong> {{ cliente.empresa }}{% endif %}
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                {% if cliente.pasta_path %}
+                <a href="{{ cliente.pasta_path }}" target="_blank" class="btn" style="background-color: var(--verde-imperial); color: var(--bronze-ouro); border: 1px solid var(--bronze-ouro); font-weight: bold;">
+                    <i class="fa-brands fa-google-drive" style="margin-right: 6px; color: var(--bronze-ouro);"></i> Abrir Pasta no Google Drive
+                </a>
+                {% endif %}
+                
+                <form action="{{ url_for('clientes.deletar_cliente', cliente_id=cliente.id) }}" method="POST" onsubmit="return confirm('Tem certeza absoluta que deseja excluir este cliente e todo o seu histórico/licitações?');" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary" style="background-color: #e74c3c; color: white; border: none; font-weight: bold; padding: 8px 14px;" title="Excluir Cliente">
+                        <i class="fa-solid fa-trash" style="margin-right: 6px;"></i> Excluir Cliente
+                    </button>
+                </form>
+
+                <a href="{{ url_for('kanban.kanban') }}" class="btn btn-secondary" style="background-color: var(--cinza-fundo); color: var(--verde-imperial); border: 1px solid var(--borda-cinza);">
+                    <i class="fa-solid fa-columns" style="margin-right: 6px;"></i> Voltar a Esteira
+                </a>
+            </div>
+        </div>
+
+        <!-- Abas de Navegação Interna -->
+        <div style="display: flex; gap: 12px; margin-top: 24px; border-top: 1px solid var(--borda-cinza); padding-top: 16px; flex-wrap: wrap; align-items: center;">
+            <a href="#secao-dados" class="btn btn-secondary" style="font-size: 0.85rem;"><i class="fa-solid fa-id-card"></i> Dados do Cliente</a>
+            <a href="{{ url_for('analise.analisar_edital', cliente_id=cliente.id) }}" class="btn btn-secondary">🤖 Analisar Edital com IA</a>
+            <a href="#secao-licitacoes" class="btn btn-secondary" style="font-size: 0.85rem;"><i class="fa-solid fa-gavel"></i> Licitações</a>
+            <a href="#secao-documentos" class="btn btn-secondary" style="font-size: 0.85rem;"><i class="fa-solid fa-folder-open"></i> Documentação Permanente</a>
+            <a href="#secao-contratos" class="btn btn-secondary" style="font-size: 0.85rem;"><i class="fa-solid fa-file-contract"></i> Contratos</a>
+            <a href="#secao-historico" class="btn btn-secondary" style="font-size: 0.85rem;"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+        </div>
+    </div>
+
+    <!-- PAINEL DE RESUMO DE INDICADORES AUTOMÁTICOS -->
+    <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); margin-bottom: 24px; border-left: 4px solid var(--bronze-ouro);">
+        <h3 style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 6px;">
+            <i class="fa-solid fa-chart-pie" style="color: var(--bronze-ouro); margin-right: 8px;"></i> 📊 RESUMO DE INDICADORES DO CLIENTE
+        </h3>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: center;">
+            <div style="background: var(--cinza-fundo); padding: 12px; border-radius: 6px; border-top: 3px solid var(--info);">
+                <span style="font-size: 0.75rem; color: var(--cinza-texto); display: block; font-weight: 600;">LICITAÇÕES EM ANDAMENTO</span>
+                <strong style="font-size: 1.4rem; color: var(--verde-imperial);">{{ total_disputando|default(0) }}</strong>
+            </div>
+
+            <div style="background: var(--cinza-fundo); padding: 12px; border-radius: 6px; border-top: 3px solid var(--sucesso);">
+                <span style="font-size: 0.75rem; color: var(--cinza-texto); display: block; font-weight: 600;">LICITAÇÕES GANHAS</span>
+                <strong style="font-size: 1.4rem; color: var(--verde-imperial);">{{ total_assinados|default(0) }}</strong>
+            </div>
+
+            <div style="background: var(--cinza-fundo); padding: 12px; border-radius: 6px; border-top: 3px solid #e74c3c;">
+                <span style="font-size: 0.75rem; color: var(--cinza-texto); display: block; font-weight: 600;">LICITAÇÕES PERDIDAS</span>
+                <strong style="font-size: 1.4rem; color: #e74c3c;">{{ total_perdidos|default(0) }}</strong>
+            </div>
+
+            <div style="background: var(--cinza-fundo); padding: 12px; border-radius: 6px; border-top: 3px solid var(--bronze-ouro);">
+                <span style="font-size: 0.75rem; color: var(--cinza-texto); display: block; font-weight: 600;">CONTRATOS ASSINADOS</span>
+                <strong style="font-size: 1.4rem; color: var(--verde-imperial);">{{ total_assinados|default(0) }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID PRINCIPAL (2 COLUNAS) -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px;">
+        
+        <!-- COLUNA ESQUERDA -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+
+<!-- 01. DADOS CADASTRAIS & PARÂMETROS GO/NO-GO (TPO) -->
+<div id="secao-dados" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+
+    <h3 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+        <i class="fa-solid fa-building-user" style="color: var(--bronze-ouro); margin-right: 8px;"></i>
+        🏢 01. Dados Cadastrais & Matriz Go/No-Go (TPO)
+    </h3>
+    
+    <form action="{{ url_for('clientes.atualizar_lead', cliente_id=cliente.id) }}" method="POST" id="form-atualizar-cliente">
+	<input type="hidden" id="det-regioes-atuacao-hidden" name="regioes_atuacao" value="{{ cliente.status_kanban or cliente.regioes_interesse or '' }}">
+        
+        <!-- DADOS CADASTRAIS BÁSICOS -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="form-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Nome da Empresa *</label>
+                <input type="text" name="nome" value="{{ cliente.nome }}" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">CNPJ *</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" name="cnpj" id="campo-cnpj" value="{{ cliente.cnpj or '' }}" class="form-control" placeholder="00.000.000/0001-00" maxlength="18" autocomplete="off">
+                    <button type="button" id="btn-consultar-cnpj" class="btn btn-secondary" onclick="consultarCNPJManual()" title="Consultar CNPJ">
+                        <i class="fa-solid fa-magnifying-glass"></i> Consultar
+                    </button>
+                </div>
+                <div id="status-consulta-cnpj" style="display: none; margin-top: 8px; font-size: 0.8rem;"></div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="form-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Telefone / WhatsApp</label>
+                <input type="text" name="telefone" value="{{ cliente.telefone or '' }}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">E-mail</label>
+                <input type="email" name="email" value="{{ cliente.email or '' }}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--verde-imperial);">Porte da Empresa</label>
+                <select name="porte" class="form-control">
+                    <option value="ME" {% if cliente.porte == 'ME' %}selected{% endif %}>ME - Microempresa</option>
+                    <option value="EPP" {% if cliente.porte == 'EPP' %}selected{% endif %}>EPP - Empresa de Peq. Porte</option>
+                    <option value="Demais" {% if cliente.porte == 'Demais' %}selected{% endif %}>Demais (Grande Porte)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             BLOCO VISUAL DE CNAES (Mapeado do Banco)
+             ========================================== -->
+        <div id="secao-cnaes" style="margin-bottom: 20px;">
+            <h4 style="font-size: 0.95rem; color: #0B2B22; margin-bottom: 10px;">
+                <i class="fa-solid fa-list-check" style="color: var(--bronze-ouro);"></i> Atividades Econômicas (CNAEs)
+            </h4>
+            <div id="status-cnaes" style="display: none; margin-bottom: 8px; font-size: 0.8rem; padding: 6px; border-radius: 4px;"></div>
+            
+            <div class="bloco-cnae-dinamico">
+                <!-- Renderiza o CNAE Principal vindo do Python -->
+                {% if cnae_principal %}
+					<div style="font-size: 0.72rem; font-weight: 700; color: var(--cinza-texto); text-transform: uppercase; margin-bottom: 6px;">CNAE Principal</div>
+					<label style="background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--bronze-ouro); border-radius: 5px; padding: 11px 12px; margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+						<input type="checkbox" class="js-cnae-selecao" value="{{ cnae_principal.codigo_cnae }}" style="margin-top: 3px; width: 15px; height: 15px; cursor: pointer;">
+						<div style="min-width: 90px; font-family: monospace; font-weight: bold; color: var(--verde-imperial); font-size: 0.85rem;">{{ cnae_principal.codigo_cnae }}</div>
+						<div>
+							<div style="color: #1f2937; font-size: 0.84rem; font-weight: 600;">{{ cnae_principal.descricao }}</div>
+							<div style="margin-top: 3px; font-size: 0.7rem; color: #64748b;">Atividade principal (Fonte: {{ cnae_principal.fonte }})</div>
+						</div>
+					</label>
+					{% endif %}
+                
+                <!-- Renderiza os Secundários -->
+                {% if cnaes_secundarios %}
+					<div style="font-size: 0.72rem; font-weight: 700; color: var(--cinza-texto); text-transform: uppercase; margin-bottom: 6px;">CNAEs Secundários (marque para gerar segmentos apenas deles, ou deixe desmarcado para usar todos)</div>
+					<div style="display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding-right: 5px;">
+						{% for cnae in cnaes_secundarios %}
+						<label style="background: #fff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 9px 10px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+							<input type="checkbox" class="js-cnae-selecao" value="{{ cnae.codigo_cnae }}" style="margin-top: 2px; width: 15px; height: 15px; cursor: pointer;">
+							<div style="min-width: 90px; font-family: monospace; font-weight: bold; color: var(--verde-imperial); font-size: 0.8rem;">{{ cnae.codigo_cnae }}</div>
+							<div style="color: #374151; font-size: 0.79rem;">{{ cnae.descricao }}</div>
+						</label>
+						{% endfor %}
+        </div>
+        {% endif %}
+				
+            </div>
+        </div>
+
+<!-- ==========================================
+BLOCO DE PLANO, SEGMENTOS E PALAVRAS-CHAVE (CATMAT / CATSERV)
+========================================== -->
+<div style="background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-top: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <h4 style="margin: 0; font-size: 0.98rem; color: #0B2B22;">
+            <i class="fa-solid fa-layer-group" style="color: #d4af37;"></i> Plano & Segmentos Monitorados (CATMAT / CATSERV)
+        </h4>
+        <span id="badge-franquia-segmentos" style="font-size: 0.78rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; background: #e8eee9; color: #0B2B22; border: 1px solid #cbd5e1;">
+            {{ total_segmentos_ativos }} de {{ limite_segmentos }} segmento(s) monitorado(s)
+        </span>
+    </div>
+
+    <!-- PLANO E SEGMENTOS ADICIONAIS -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 14px;">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label style="font-size: 0.78rem; font-weight: 700; color: var(--verde-imperial);">Plano Contratado</label>
+            <select name="plano" id="select-plano-cliente" class="form-control" style="font-size: 0.84rem;" onchange="atualizarContadorFranquia()">
+                <option value="Essencial" {% if plano_cliente == 'Essencial' %}selected{% endif %}>Essencial (até 1 segmento)</option>
+                <option value="Pro" {% if plano_cliente == 'Pro' %}selected{% endif %}>Pro (até 2 segmentos)</option>
+                <option value="Prime" {% if plano_cliente == 'Prime' %}selected{% endif %}>Prime (até 3 segmentos)</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label style="font-size: 0.78rem; font-weight: 700; color: var(--verde-imperial);">Segmentos Adicionais (+R$ 250/mês)</label>
+            <input type="number" min="0" max="20" name="segmentos_adicionais" id="input-segmentos-adicionais" value="{{ adicionais_cliente or 0 }}" class="form-control" style="font-size: 0.84rem;" oninput="atualizarContadorFranquia()">
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="gerarPalavrasChaveIA()" id="btn-gerar-ia" style="font-size: 0.8rem; background-color: #0B2B22; color: #d4af37; border: none;">
+                🤖 Analisar CNAEs e Gerar Segmentos
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="adicionarSegmentoManual()" style="font-size: 0.8rem;">
+                + Novo Segmento
+            </button>
+            <button type="button" class="btn btn-primary" onclick="salvarSegmentosCliente()" id="btn-salvar-segmentos" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-floppy-disk"></i> Salvar Segmentos
+            </button>
+        </div>
+    </div>
+
+    <div id="status-ia-palavras" style="display: none; margin-bottom: 12px; font-size: 0.8rem; padding: 8px 10px; border-radius: 4px;"></div>
+
+    <!-- LISTA DE CARDS DE SEGMENTOS -->
+    <div id="lista-segmentos-cliente" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;"></div>
+
+    <!-- RESUMO CONSOLIDADO DOS SEGMENTOS ATIVOS (USADO PELO RADAR) -->
+    <details style="background: #fff; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 10px 12px;">
+        <summary style="cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #475569;">
+            Resumo consolidado dos segmentos monitorados (campos do Radar)
+        </summary>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+            <div>
+                <label style="font-size: 0.78rem; font-weight: bold; color: var(--verde-imperial);">📦 Materiais Ativos (CATMAT / PDM)</label>
+                <textarea name="palavras_chave" id="campo-palavras-materiais" class="form-control" rows="2" style="font-size: 0.82rem;" placeholder="Preenchido automaticamente pelos segmentos monitorados...">{{ cliente.palavras_chave or '' }}</textarea>
+            </div>
+            <div>
+                <label style="font-size: 0.78rem; font-weight: bold; color: var(--bronze-ouro);">🛠️ Serviços Ativos (CATSERV)</label>
+                <textarea name="palavras_chave_servicos" id="campo-palavras-servicos" class="form-control" rows="2" style="font-size: 0.82rem;" placeholder="Preenchido automaticamente pelos segmentos monitorados...">{{ cliente.palavras_chave_servicos or '' }}</textarea>
+            </div>
+        </div>
+    </details>
+</div>
+
+        <!-- PARÂMETROS GO/NO-GO DO RADAR (TPO) -->
+        <div style="background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin-top: 20px;">
+            <h4 style="margin: 0 0 15px 0; font-size: 0.95rem; color: #0B2B22;">
+                <i class="fa-solid fa-satellite-dish" style="color: #d4af37;"></i>
+                Termo de Parametrização Operacional (Motor Go/No-Go)
+            </h4>
+            
+			<!-- MONITORAMENTO & CÓPIA (CC) DO CLIENTE -->
+<div style="background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin-top: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <h4 style="margin: 0; font-size: 0.95rem; color: #0B2B22;">
+            <i class="fa-solid fa-bell" style="color: #d4af37;"></i>
+            Monitoramento &amp; Notificações (Cópia CC)
+        </h4>
+        <a href="{{ url_for('monitoramento.painel_monitoramento', cliente_id=cliente.id, status='nao_lida') }}"
+           style="font-size: 0.78rem; font-weight: 700; color: #0B2B22; text-decoration: none; background: #e8eee9; padding: 4px 10px; border-radius: 12px;">
+            {{ novidades_cliente_nao_lidas or 0 }} novidade(s) não lida(s) →
+        </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: #0B2B22; cursor: pointer;">
+            <input type="checkbox" name="monitoramento_ativo" value="1" {% if cliente.monitoramento_ativo is not defined or cliente.monitoramento_ativo %}checked{% endif %}>
+            Monitorar novidades deste cliente
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: #0B2B22; cursor: pointer;">
+            <input type="checkbox" name="enviar_copia_email" value="1" {% if cliente.enviar_copia_email %}checked{% endif %}>
+            Enviar e-mails para pessoas em cópia (CC)
+        </label>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+        <label style="font-size: 0.75rem; font-weight: 600; color: #0B2B22;">E-mails em Cópia (CC) deste cliente (separados por vírgula)</label>
+        <input type="text" name="emails_copia" value="{{ cliente.emails_copia or '' }}" class="form-control" placeholder="gestor@cliente.com.br, diretoria@cliente.com.br" style="font-size: 0.8rem;">
+    </div>
+</div>
+			
+            <!-- BLOCO A: FINANCEIRO -->
+            <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #cbd5e1;">
+                <strong style="color: var(--verde-imperial); font-size: 0.85rem;"><i class="fa-solid fa-chart-line text-bronze mr-1"></i> A. Estrutura Financeira</strong>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px;">
+                    
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Regime Tributário
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Defina como a empresa recolhe impostos. Impacta diretamente a formação de preços no cruzamento com a planilha do edital.')"></i>
+                        </label>
+                        <select name="regime_tributario" class="form-control" style="font-size: 0.8rem;">
+                            <option value="Simples Nacional" {% if cliente.regime_tributario == 'Simples Nacional' %}selected{% endif %}>Simples Nacional</option>
+                            <option value="Lucro Presumido" {% if cliente.regime_tributario == 'Lucro Presumido' %}selected{% endif %}>Lucro Presumido</option>
+                            <option value="Lucro Real" {% if cliente.regime_tributario == 'Lucro Real' %}selected{% endif %}>Lucro Real</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Fôlego de Caixa
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Quanto tempo a empresa suporta operar com recursos próprios antes do 1º pagamento do órgão. Se o edital prever pagamento em 60 dias e o cliente suportar apenas 30, o sistema apontará risco vermelho (No-Go).')"></i>
+                        </label>
+                        <select name="folego_caixa" class="form-control" style="font-size: 0.8rem;">
+                            <option value="30" {% if cliente.folego_caixa == 30 %}selected{% endif %}>Até 30 dias</option>
+                            <option value="60" {% if cliente.folego_caixa == 60 %}selected{% endif %}>Até 60 dias</option>
+                            <option value="90" {% if cliente.folego_caixa == 90 %}selected{% endif %}>Acima de 60 dias</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Margem Mínima (%)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Lucro mínimo aceitável. O motor utilizará esse percentual sobre o Valor Estimado da licitação. Se não sobrar margem viável após impostos e custos, será No-Go.')"></i>
+                        </label>
+                        <input type="number" step="0.1" name="margem_minima" value="{{ cliente.margem_minima or '0' }}" class="form-control" style="font-size: 0.8rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Limite Garantia (R$)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Teto máximo financeiro que a empresa consegue imobilizar ou obter em seguro-garantia. Se o edital exigir garantia acima deste valor, será bloqueado.')"></i>
+                        </label>
+                        <input type="number" step="0.01" name="limite_garantia" value="{{ cliente.limite_garantia or '0' }}" class="form-control" style="font-size: 0.8rem;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO B: LOGÍSTICA -->
+            <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #cbd5e1;">
+                <strong style="color: var(--verde-imperial); font-size: 0.85rem;"><i class="fa-solid fa-truck-fast text-bronze mr-1"></i> B. Logística e Operação</strong>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px;">
+                    
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Raio Prioritário (UFs/Cidades)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Locais onde a empresa tem operação principal e a margem é máxima. Ex: ES, MG, RJ.')"></i>
+                        </label>
+                        <input type="text" name="raio_prioritario" value="{{ cliente.raio_prioritario or '' }}" class="form-control" placeholder="ES, SP, RJ" style="font-size: 0.8rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Raio Inviável (UFs/Cidades)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Locais onde a empresa NÃO consegue entregar sob nenhuma hipótese. Se o edital exigir entrega aqui, será No-Go instantâneo.')"></i>
+                        </label>
+                        <input type="text" name="raio_inviavel" value="{{ cliente.raio_inviavel or '' }}" class="form-control" placeholder="AM, RR, AC" style="font-size: 0.8rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Teto de Capacidade (Vol/R$)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Valor máximo de contrato ou volume que a empresa aguenta assumir simultaneamente. Evita pegar contratos maiores do que a empresa pode entregar.')"></i>
+                        </label>
+                        <input type="number" step="0.01" name="valor_maximo" value="{{ cliente.valor_maximo or '0' }}" class="form-control" placeholder="R$ Máximo" style="font-size: 0.8rem;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO C: ACERVO E QUALIFICAÇÃO -->
+            <div>
+                <strong style="color: var(--verde-imperial); font-size: 0.85rem;"><i class="fa-solid fa-file-signature text-bronze mr-1"></i> C. Acervo e Índices Contábeis</strong>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px;">
+                    
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Índice Liquidez Corrente (ILC)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Índice extraído do último Balanço. Se a empresa tem ILC de 1.2 e o Edital exige 1.5, ela não tem habilitação econômica (No-Go).')"></i>
+                        </label>
+                        <input type="number" step="0.01" name="ilc" value="{{ cliente.ilc or '1.0' }}" class="form-control" style="font-size: 0.8rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Índice Solvência Geral (ISG)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Índice de solvência do Balanço. Funciona com a mesma regra de bloqueio do ILC caso o edital exija um valor maior que o da empresa.')"></i>
+                        </label>
+                        <input type="number" step="0.01" name="isg" value="{{ cliente.isg or '1.0' }}" class="form-control" style="font-size: 0.8rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; font-weight: 600;">Patrimônio Líquido (R$)
+                            <i class="fa-solid fa-circle-question" style="color: var(--bronze-ouro); cursor: pointer;" onclick="alert('Se o edital exigir um PL mínimo (ex: 10% do valor estimado) e a empresa não possuir esse valor no balanço, é No-Go.')"></i>
+                        </label>
+                        <input type="number" step="0.01" name="patrimonio_liquido" value="{{ cliente.patrimonio_liquido or '0' }}" class="form-control" style="font-size: 0.8rem;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%; font-weight: bold;">
+            <i class="fa-solid fa-floppy-disk"></i> Atualizar Cadastro & Matriz Go/No-Go
+        </button>
+    </form>
+</div>
+
+            <!-- LICITAÇÕES EM PARTICIPAÇÃO -->
+            <div id="secao-licitacoes" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+
+                    <h3 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--verde-imperial); margin: 0;">
+                        <i class="fa-solid fa-gavel" style="color: var(--bronze-ouro); margin-right: 8px;"></i>
+                        📋 Licitações em Participação
+                    </h3>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="abrirModalCadastro()"
+                        style="font-size: 0.85rem; padding: 6px 12px;"
+                    >
+                        <i class="fa-solid fa-plus"></i> + Cadastrar Edital Manual
+                    </button>
+
+                </div>
+
+                <div class="table-container" style="overflow-x: auto;">
+
+                    <table class="table-custom" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+
+                        <thead>
+                            <tr style="background: var(--cinza-fundo); text-align: left; border-bottom: 2px solid var(--borda-cinza);">
+                                <th style="padding: 8px;">UASG / Processo</th>
+                                <th style="padding: 8px;">Órgão/Entidade</th>
+                                <th style="padding: 8px;">Data Disputa</th>
+                                <th style="padding: 8px;">Valor Estimado</th>
+                                <th style="padding: 8px;">Fase Atual</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for lic in contratos_disputando %}
+
+                            <tr style="border-bottom: 1px solid var(--borda-cinza);">
+
+                                <td style="padding: 8px;">
+
+                                    <a
+                                        href="#"
+                                        onclick="abrirModalEdicao(this); return false;"
+                                        data-id="{{ lic.id }}"
+                                        data-pregao="{{ lic.numero_pregao }}"
+                                        data-orgao="{{ lic.orgao_entidade }}"
+                                        data-unidade="{{ lic.unidade_compradora }}"
+                                        data-localidade="{{ lic.localidade }}"
+                                        data-modalidade="{{ lic.modalidade }}"
+                                        data-amparo="{{ lic.amparo_legal }}"
+                                        data-mododisputa="{{ lic.modo_disputa }}"
+                                        data-registropreco="{{ lic.registro_preco }}"
+                                        data-fonteorcamentaria="{{ lic.fonte_orcamentaria }}"
+                                        data-fonte="{{ lic.fonte }}"
+                                        data-linkportal="{{ lic.link_portal }}"
+                                        data-linkpncp="{{ lic.proposta_pncp }}"
+                                        data-datadivulgacao="{{ lic.data_divulgacao }}"
+                                        data-datainicio="{{ lic.data_inicio }}"
+                                        data-prazofatal="{{ lic.prazo_fatal }}"
+                                        data-dtdisputa="{{ lic.data_disputa }}"
+                                        data-valor="{{ lic.valor or 0 }}"
+                                        data-objeto="{{ lic.objeto|e }}"
+                                        style="color: var(--verde-imperial); text-decoration: underline; font-weight: bold;"
+                                        title="Clique para editar todos os detalhes"
+                                    >
+                                        {{ lic.unidade_compradora or 'S/N' }} - {{ lic.numero_pregao }}
+                                    </a>
+
+                                </td>
+
+                                <td style="padding: 8px;" title="{{ lic.orgao_entidade }}">
+                                    {{ (lic.orgao_entidade or '')[:25] }}...
+                                </td>
+
+                                <td style="padding: 8px;">
+
+                                    {% if lic.data_disputa %}
+
+                                        <span class="badge" style="background-color: #dcfce7; color: #14532d; font-weight: bold;">
+                                            🟢 {{ lic.data_disputa }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span style="color: var(--cinza-texto); font-style: italic;">
+                                            Não informada
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td style="padding: 8px; color: #27ae60; font-weight: bold;">
+                                    R$ {{ "{:,.2f}".format(lic.valor or 0) }}
+                                </td>
+
+                                <td style="padding: 8px; text-align: right; white-space: nowrap;">
+
+                                    <form
+                                        action="{{ url_for('clientes.atualizar_status_contrato', contrato_id=lic.id) }}"
+                                        method="POST"
+                                        style="display: inline-block;"
+                                    >
+
+                                        <select
+                                            name="status_contrato"
+                                            onchange="this.form.submit()"
+                                            class="form-control"
+                                            style="font-size: 0.75rem; padding: 3px 6px; display: inline-block; width: auto; background-color: var(--cinza-fundo); color: var(--verde-imperial); border: 1px solid var(--borda-cinza);"
+                                        >
+
+                                            {% for fase in fases_licita %}
+                                            <option value="{{ fase }}" {% if lic.status_contrato == fase %}selected{% endif %}>
+                                                {{ fase }}
+                                            </option>
+                                            {% endfor %}
+
+                                            <option value="Assinado">
+                                                🟢 Ganho / Assinado
+                                            </option>
+
+                                            <option value="Perdido">
+                                                🔴 Licitação Perdida
+                                            </option>
+
+                                        </select>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--cinza-texto); padding: 16px; font-style: italic;">
+                                    Nenhuma licitação ativa. Aguardando envios do Radar.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+            <!-- CONTRATOS ASSINADOS -->
+            <div id="secao-contratos" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-file-contract" style="color: var(--bronze-ouro); margin-right: 8px;"></i>
+                    📄 Contratos Assinados & Homologados
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+
+                    {% for contrato in contratos_assinados %}
+
+                    <div style="border: 1px solid var(--borda-cinza); border-radius: 6px; padding: 12px; background: var(--cinza-fundo); border-left: 4px solid var(--sucesso);">
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+
+                            <div>
+                                <strong style="color: var(--verde-imperial);">
+                                    Processo Nº {{ contrato.numero_pregao }}
+                                </strong>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="badge badge-verde">
+                                    {{ contrato.status_contrato }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div style="font-size: 0.85rem; color: var(--cinza-texto); display: flex; gap: 16px; flex-wrap: wrap;">
+                            <span><strong>Valor:</strong> R$ {{ "{:,.2f}".format(contrato.valor or 0) }}</span>
+                            <span><strong>Órgão:</strong> {{ contrato.orgao_entidade }}</span>
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <p style="text-align: center; color: var(--cinza-texto); font-style: italic; padding: 12px;">
+                        Nenhum contrato assinado registrado.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- LICITAÇÕES PERDIDAS -->
+            <div class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: #e74c3c; margin-bottom: 16px; border-bottom: 2px solid #e74c3c; padding-bottom: 8px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #e74c3c; margin-right: 8px;"></i>
+                    ❌ Licitações Perdidas / Arquivadas
+                </h3>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+
+                    {% for perdido in contratos_perdidos %}
+
+                    <div style="border: 1px solid var(--borda-cinza); border-radius: 6px; padding: 12px; background: var(--cinza-fundo); border-left: 4px solid #e74c3c;">
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+
+                            <div>
+                                <strong style="color: var(--verde-imperial);">
+                                    Processo Nº {{ perdido.numero_pregao }}
+                                </strong>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="badge" style="background: #e74c3c; color: white;">
+                                    Perdido
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <p style="text-align: center; color: var(--cinza-texto); font-style: italic; padding: 12px;">
+                        Nenhuma licitação perdida registrada.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+
+           <!-- 2. CHECKLIST DE HABILITAÇÃO: Nomes originais restaurados e Upload 100% visível -->
+            <div id="secao-documentos" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--verde-imperial); margin-bottom: 14px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-folder-tree" style="color: var(--bronze-ouro); margin-right: 8px;"></i> 📂 Checklist Permanente
+                </h3>
+                
+                <form action="{{ url_for('clientes.salvar_checklist', cliente_id=cliente.id) }}" method="POST" enctype="multipart/form-data">
+                    <div style="font-size: 0.82rem; display: flex; flex-direction: column; gap: 10px;">
+                        
+                        {% macro render_check_item(nome_item) %}
+                        {% set item_info = checklist_status.get(nome_item, {}) %}
+                        <div style="background: var(--branco); border: 1px solid var(--borda-cinza); padding: 10px; border-radius: 6px; display: flex; flex-direction: column; gap: 6px;">
+                            <label style="font-weight: bold; color: var(--verde-imperial); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                <!-- Restauração do nome original exato para o Python voltar a salvar -->
+                                <input type="checkbox" name="check_{{ nome_item }}" {% if item_info.get('concluido') %}checked{% endif %}> 
+                                {{ nome_item }}
+                            </label>
+                            
+                            <!-- Vencimento -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.75rem;">
+                                <span style="color: var(--cinza-texto); font-weight: 600;">Vencimento:</span>
+                                <input type="date" name="venc_{{ nome_item }}" value="{{ item_info.get('vencimento', '') }}" style="font-size: 0.75rem; padding: 2px 4px; border: 1px solid var(--borda-cinza); border-radius: 4px;">
+                            </div>
+
+                            <!-- Upload (Agora mais largo e legível) e Última Atualização -->
+                            <div style="border-top: 1px dashed var(--borda-cinza); padding-top: 8px; margin-top: 4px; display: flex; flex-direction: column; gap: 8px; font-size: 0.75rem;">
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    <span style="color: var(--cinza-texto); font-weight: 600;">Upload/Anexo:</span>
+                                    <input type="file" name="file_{{ nome_item }}" multiple style="font-size: 0.75rem; width: 100%; padding: 4px; background: var(--cinza-fundo); border: 1px solid var(--borda-cinza); border-radius: 4px; cursor: pointer;">
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="color: var(--verde-imperial); font-weight: 600;">Última atualização:</span>
+                                    <input type="date" name="lastup_{{ nome_item }}" value="{{ item_info.get('data_upload', '') }}" style="font-size: 0.72rem; padding: 2px 4px; border: 1px solid var(--borda-cinza); border-radius: 4px; background: #fafafa;">
+                                </div>
+                            </div>
+                        </div>
+                        {% endmacro %}
+
+                        <!-- 01. Habilitação Jurídica -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--verde-imperial);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">⚖️ 01. Habilitação Jurídica</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Contrato Social / Estatuto / Requerimento / CCMEI") }}
+                                {{ render_check_item("Cartão do CNPJ atualizado") }}
+                                {{ render_check_item("Documentos de Identificação (RG/CPF ou CNH)") }}
+                                {{ render_check_item("Procuração (em caso de representação)") }}
+                                {{ render_check_item("Alvarás e/ou autorização/registro de funcionamento") }}
+                            </div>
+                        </details>
+
+                        <!-- 02. Regularidade Fiscal & Trabalhista -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--verde-imperial);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">🧾 02. Regularidade Fiscal & Trabalhista</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Inscrição Estadual e/ou Municipal") }}
+                                {{ render_check_item("Certidão Federal / PGFN / INSS") }}
+                                {{ render_check_item("Certidão Negativa de Débitos Estaduais") }}
+                                {{ render_check_item("Certidão Negativa de Débitos Municipais") }}
+                                {{ render_check_item("CRF — FGTS (Caixa Econômica)") }}
+                                {{ render_check_item("CNDT — Débitos Trabalhistas") }}
+                                {{ render_check_item("Declaração Art. 7º, XXXIII (Menoridade)") }}
+                            </div>
+                        </details>
+
+                        <!-- 03. Qualificação Técnica -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--bronze-ouro);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">🛠️ 03. Qualificação Técnica</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Atestado(s) de Capacidade Técnica Operacional") }}
+                                {{ render_check_item("CAT / ART / RRT (se aplicável)") }}
+                                {{ render_check_item("Comprovação de Vínculo do Profissional") }}
+                                {{ render_check_item("Certidão de Registro no Conselho Profissional") }}
+                                {{ render_check_item("Declaração de Vistoria Local ou Conhecimento") }}
+                                {{ render_check_item("Relação da equipe técnica e aparelhamento") }}
+                            </div>
+                        </details>
+
+                        <!-- 04. Qualificação Econômico-Financeira -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--bronze-ouro);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">💰 04. Econômico-Financeira</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Balanço Patrimonial e DRE (2 últimos anos)") }}
+                                {{ render_check_item("Demonstração de Índices de Liquidez") }}
+                                {{ render_check_item("Capital Social ou Patrimônio Líquido Mínimo") }}
+                                {{ render_check_item("Certidão Negativa de Falência / Recuperação") }}
+                            </div>
+                        </details>
+
+                        <!-- 05. Declarações Obrigatórias -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--info);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">📝 05. Declarações Obrigatórias</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Declaração de Pleno Atendimento à Habilitação") }}
+                                {{ render_check_item("Enquadramento ME/EPP/MEI (LC 123/2006)") }}
+                                {{ render_check_item("Reserva de Cargos PCD (se 100+ empregados)") }}
+                                {{ render_check_item("Custos integrais de proposta e operacionais") }}
+                                {{ render_check_item("Inexistência de fatos impeditivos / Idoneidade") }}
+                                {{ render_check_item("Não utilização de trabalho infantil / escravo") }}
+                            </div>
+                        </details>
+
+                        <!-- 06. Proposta de Preços -->
+                        <details style="background: var(--cinza-fundo); border-radius: 6px; padding: 6px 10px; border-left: 3px solid var(--info);">
+                            <summary style="cursor: pointer; font-weight: bold; color: var(--verde-imperial);">📊 06. Proposta de Preços</summary>
+                            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                                {{ render_check_item("Proposta Comercial / Planilha de Preços") }}
+                                {{ render_check_item("Garantia da Proposta (se exigida)") }}
+                                {{ render_check_item("Catálogos, Pastas Técnicas ou Amostras") }}
+                            </div>
+                        </details>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 0.8rem; padding: 8px; margin-top: 14px;">
+                        <i class="fa-solid fa-floppy-disk"></i> Salvar Checklist
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3. HISTÓRICO & NOTAS -->
+            <div id="secao-historico" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--verde-imperial); margin-bottom: 14px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+                    <i class="fa-solid fa-clock-rotate-left" style="color: var(--bronze-ouro); margin-right: 8px;"></i>
+                    🕘 Histórico & Notas
+                </h3>
+
+                <form
+                    action="{{ url_for('clientes.adicionar_historico', cliente_id=cliente.id) }}"
+                    method="POST"
+                    style="margin-bottom: 14px;"
+                >
+
+                    <div class="form-group" style="margin-bottom: 8px;">
+
+                        <textarea
+                            name="descricao"
+                            class="form-control"
+                            rows="2"
+                            placeholder="Nova anotação..."
+                            required
+                            style="font-size: 0.85rem;"
+                        ></textarea>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 0.8rem; padding: 6px;">
+                        <i class="fa-solid fa-pen"></i>
+                        Registrar Anotação
+                    </button>
+
+                </form>
+
+                <div style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+
+                    {% for h in historico %}
+
+                    <div style="background: var(--cinza-fundo); padding: 8px; border-radius: 6px; border-left: 3px solid var(--bronze-ouro); font-size: 0.8rem;">
+
+                        <span>
+                            <strong>{{ h.tipo }}</strong> ({{ h.data }})
+                        </span>
+
+                        <p style="margin: 0;">
+                            {{ h.descricao }}
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+			</div>
+			
+<!-- 4. REGIÕES DE ATUAÇÃO (COLUNA LATERAL) -->
+    <div id="secao-regioes-lateral" class="panel-section" style="background: var(--branco); border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+        <h3 style="font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--verde-imperial); margin-bottom: 10px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+            <i class="fa-solid fa-map-location-dot" style="color: var(--bronze-ouro); margin-right: 8px;"></i>
+            Regiões de Atuação
+        </h3>
+        <div style="font-size: 0.78rem; color: var(--cinza-texto); margin-bottom: 10px; background: var(--cinza-fundo); padding: 7px 9px; border-radius: 4px;">
+            <strong>Atual:</strong> <span id="texto-regiao-atual-lateral">{{ cliente.status_kanban or cliente.regioes_interesse or 'Todo o Brasil' }}</span>
+        </div>
+
+        <div style="margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--borda-cinza);">
+            <label style="font-weight: bold; color: var(--verde-imperial); cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.82rem;">
+                <input type="checkbox" id="det-check-brasil" onchange="detSelecionarBrasil(this.checked)">
+                BRASIL (País Todo)
+            </label>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label style="font-size: 0.78rem; font-weight: bold; color: var(--verde-imperial); display: block; margin-bottom: 6px;">Estados (UF):</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 5px; max-height: 120px; overflow-y: auto; font-size: 0.75rem;">
+                {% for uf in ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'] %}
+                <label style="display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                    <input type="checkbox" class="det-check-uf" value="{{ uf }}" onchange="detAoMudarEstado('{{ uf }}')"> {{ uf }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div id="det-box-cidades" style="display: none; margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <label style="font-size: 0.76rem; font-weight: bold; color: var(--verde-imperial);">Municípios:</label>
+                <small id="det-status-ibge" style="font-size: 0.7rem; color: var(--cinza-texto);"></small>
+            </div>
+            <div id="det-container-cidades" style="background: #fff; border: 1px solid var(--borda-cinza); border-radius: 4px; padding: 6px; max-height: 110px; overflow-y: auto; margin-bottom: 6px;"></div>
+            <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn btn-secondary" onclick="detMarcarTodasCidades(true)" style="flex: 1; font-size: 0.72rem; padding: 4px;">Marcar Todas</button>
+                <button type="button" class="btn btn-primary" onclick="detAdicionarCidadesMarcadas()" style="flex: 1; font-size: 0.72rem; padding: 4px;">Adicionar</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label style="font-size: 0.75rem; font-weight: bold; color: var(--cinza-texto);">Cidades selecionadas:</label>
+            <div id="det-lista-cidades-acumuladas" style="display: flex; flex-direction: column; gap: 4px; max-height: 110px; overflow-y: auto; padding: 6px; background: var(--cinza-fundo); border: 1px dashed var(--borda-cinza); border-radius: 4px; font-size: 0.74rem;">
+                <span style="color: var(--cinza-texto); font-style: italic;">Nenhuma cidade específica selecionada.</span>
+            </div>
+        </div>
+
+        <div id="status-regioes-lateral" style="display: none; margin-bottom: 8px; font-size: 0.78rem; padding: 6px 8px; border-radius: 4px;"></div>
+
+        <button type="button" id="btn-salvar-regioes-lateral" class="btn btn-primary" onclick="salvarRegioesLateral()" style="width: 100%; font-size: 0.82rem; font-weight: bold;">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Regiões de Atuação
+        </button>
+    </div>
+
+        </div>
+        <!-- FIM COLUNA DIREITA -->
+
+    </div>
+    <!-- FIM GRID PRINCIPAL (2 COLUNAS) -->
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: CADASTRAR/EDITAR LICITAÇÃO E UPLOAD DE EDITAL -->
+<!-- ========================================================= -->
+
+<div id="modal-nova-licitacao" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; overflow-y: auto; padding: 40px 20px;">
+    <div style="background: var(--branco); max-width: 900px; margin: 0 auto; border-radius: 8px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+
+        <h3 id="modal-titulo-licitacao" style="font-family: 'Cinzel', serif; color: var(--verde-imperial); margin-bottom: 16px; border-bottom: 2px solid var(--bronze-ouro); padding-bottom: 8px;">
+            <i class="fa-solid fa-plus"></i>
+            Cadastrar Edital / Contrato
+        </h3>
+        
+        <form id="form-licitacao-modal" action="{{ url_for('clientes.adicionar_contrato', cliente_id=cliente.id) }}" method="POST" enctype="multipart/form-data">
+            
+            <!-- 1. IDENTIFICAÇÃO BÁSICA -->
+            <div style="background: var(--cinza-fundo); padding: 15px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--borda-cinza);">
+                <strong style="color: var(--verde-imperial); font-size: 0.95rem; display: block; margin-bottom: 12px;">
+                    <i class="fa-solid fa-building-flag"></i> Identificação Básica
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label>UASG / Unidade *</label>
+                        <input type="text" id="mod-unidade" name="unidade_compradora" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Órgão / Entidade *</label>
+                        <input type="text" id="mod-orgao" name="orgao_entidade" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nº Processo/Pregão *</label>
+                        <input type="text" id="mod-pregao" name="numero_pregao" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>UF / Localidade</label>
+                        <input type="text" id="mod-localidade" name="localidade" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Link PNCP (Se houver)</label>
+                        <input type="url" id="mod-linkpncp" name="proposta_pncp" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Portal da Disputa</label>
+                        <input type="url" id="mod-linkportal" name="link_portal" class="form-control" placeholder="Ex: Comprasnet, Licitações-e...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. REGRAS E AMPARO -->
+            <div style="background: var(--cinza-fundo); padding: 15px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--borda-cinza);">
+                <strong style="color: var(--verde-imperial); font-size: 0.95rem; display: block; margin-bottom: 12px;">
+                    <i class="fa-solid fa-scale-balanced"></i> Regras e Amparo
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label>Modalidade</label>
+                        <select id="mod-modalidade" name="modalidade" class="form-control">
+                            <option value="Pregão Eletrônico">Pregão Eletrônico</option>
+                            <option value="Dispensa de Licitação">Dispensa de Licitação</option>
+                            <option value="Concorrência Eletrônica">Concorrência Eletrônica</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amparo Legal</label>
+                        <input type="text" id="mod-amparo" name="amparo_legal" class="form-control" placeholder="Ex: Lei 14.133/2021">
+                    </div>
+                    <div class="form-group">
+                        <label>Modo de Disputa</label>
+                        <select id="mod-mododisputa" name="modo_disputa" class="form-control">
+                            <option value="Aberto">Aberto</option>
+                            <option value="Fechado">Fechado</option>
+                            <option value="Aberto/Fechado">Aberto/Fechado</option>
+                            <option value="Fechado/Aberto">Fechado/Aberto</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Registro de Preço (SRP)?</label>
+                        <select id="mod-registropreco" name="registro_preco" class="form-control">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Fonte Orçamentária</label>
+                        <input type="text" id="mod-fonteorcamentaria" name="fonte_orcamentaria" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. DATAS E PRAZOS -->
+            <div style="background: var(--cinza-fundo); padding: 15px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--borda-cinza);">
+                <strong style="color: var(--verde-imperial); font-size: 0.95rem; display: block; margin-bottom: 12px;">
+                    <i class="fa-solid fa-calendar-check"></i> Datas e Prazos (Criará Alertas na Agenda)
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label>Data de Divulgação do Edital</label>
+                        <input type="datetime-local" id="mod-datadivulgacao" name="data_divulgacao" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Início (Abertura de Propostas)</label>
+                        <input type="datetime-local" id="mod-datainicio" name="data_inicio" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #b91c1c; font-weight: bold;">🔴 Prazo Fatal (Fim Propostas)</label>
+                        <input type="datetime-local" id="mod-prazofatal" name="prazo_fatal" class="form-control" style="border: 1px solid #f87171;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #b91c1c; font-weight: bold;">⚡ Data da Disputa (Lances)</label>
+                        <input type="datetime-local" id="mod-dtdisputa" name="data_disputa" class="form-control" style="border: 1px solid #f87171;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. OBJETO, VALOR E ARQUIVOS -->
+            <div style="background: var(--cinza-fundo); padding: 15px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--borda-cinza);">
+                <strong style="color: var(--verde-imperial); font-size: 0.95rem; display: block; margin-bottom: 12px;">
+                    <i class="fa-solid fa-box-open"></i> Objeto e Documentação
+                </strong>
+                
+                <div class="form-group">
+                    <label>Valor Estimado Total (R$)</label>
+                    <input type="number" step="0.01" id="mod-valor" name="valor" class="form-control" style="font-weight: bold; color: #27ae60;">
+                </div>
+
+                <div class="form-group">
+                    <label>Objeto / Descrição *</label>
+                    <textarea id="mod-objeto" name="objeto" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px; padding: 15px; border: 1px dashed var(--verde-imperial); border-radius: 6px; background: #fff;">
+                    <label style="font-weight: bold; color: var(--verde-imperial);">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Múltiplo de Documentos (Edital, Termos, Anexos)
+                    </label>
+                    <p style="font-size: 0.8rem; color: var(--cinza-texto); margin-bottom: 10px;">
+                        Selecione vários arquivos de uma vez. Eles serão enviados diretamente para a subpasta deste pregão no Google Drive do Cliente.
+                        <br><span style="font-style: italic; color: #d68910;">Nota: Na edição, os arquivos enviados aqui serão adicionados à pasta existente.</span>
+                    </p>
+                    <input type="file" id="mod-arquivos" name="arquivo_edital" multiple class="form-control" style="padding: 10px; cursor: pointer;">
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px;">
+                <button type="button" onclick="fecharModalLicitacao()" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-weight: bold;">
+                    <i class="fa-solid fa-floppy-disk"></i> Salvar Licitação & Arquivos
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+
+/* =========================================================
+   SEGMENTOS MONITORADOS & GERAÇÃO COM IA (GEMINI + CATÁLOGO)
+   ========================================================= */
+const LIMITES_BASE_PLANO = { 'Essencial': 1, 'Pro': 2, 'Prime': 3 };
+let segmentosEstado = {{ segmentos_cliente | tojson | safe }};
+
+function obterLimiteAtualSegmentos() {
+    const sel = document.getElementById('select-plano-cliente');
+    const inp = document.getElementById('input-segmentos-adicionais');
+    const plano = sel ? sel.value : 'Essencial';
+    const base = LIMITES_BASE_PLANO[plano] || 1;
+    const extras = Math.max(0, parseInt((inp && inp.value) || '0', 10) || 0);
+    return base + extras;
+}
+
+function mostrarStatusSegmentos(mensagem, tipo) {
+    const status = document.getElementById('status-ia-palavras');
+    if (!status) return;
+    status.style.display = 'block';
+    if (tipo === 'sucesso') {
+        status.style.color = '#166534';
+        status.style.background = '#f0fdf4';
+        status.style.border = '1px solid #bbf7d0';
+    } else if (tipo === 'erro') {
+        status.style.color = '#991b1b';
+        status.style.background = '#fef2f2';
+        status.style.border = '1px solid #fecaca';
+    } else {
+        status.style.color = '#92400e';
+        status.style.background = '#fffbeb';
+        status.style.border = '1px solid #fde68a';
+    }
+    status.innerHTML = mensagem;
+}
+
+function atualizarResumoCamposAtivos() {
+    const mats = [];
+    const servs = [];
+    const vistosM = new Set();
+    const vistosS = new Set();
+
+    segmentosEstado.forEach(function(seg) {
+        if (!seg.ativo) return;
+        (seg.palavras_materiais || '').split(',').forEach(function(t) {
+            const limpo = t.trim();
+            if (limpo && !vistosM.has(limpo.toLowerCase())) {
+                vistosM.add(limpo.toLowerCase());
+                mats.push(limpo);
+            }
+        });
+        (seg.palavras_servicos || '').split(',').forEach(function(t) {
+            const limpo = t.trim();
+            if (limpo && !vistosS.has(limpo.toLowerCase())) {
+                vistosS.add(limpo.toLowerCase());
+                servs.push(limpo);
+            }
+        });
+    });
+
+    const campoMat = document.getElementById('campo-palavras-materiais');
+    const campoServ = document.getElementById('campo-palavras-servicos');
+    if (campoMat) campoMat.value = mats.join(', ');
+    if (campoServ) campoServ.value = servs.join(', ');
+}
+
+function atualizarContadorFranquia() {
+    const limite = obterLimiteAtualSegmentos();
+    const ativos = segmentosEstado.filter(function(s) { return !!s.ativo; }).length;
+    const badge = document.getElementById('badge-franquia-segmentos');
+    if (badge) {
+        badge.textContent = ativos + ' de ' + limite + ' segmento(s) monitorado(s)';
+        if (ativos > limite) {
+            badge.style.background = '#fef2f2';
+            badge.style.color = '#991b1b';
+            badge.style.borderColor = '#fecaca';
+        } else {
+            badge.style.background = '#e8eee9';
+            badge.style.color = '#0B2B22';
+            badge.style.borderColor = '#cbd5e1';
+        }
+    }
+}
+
+function renderizarSegmentos() {
+    const container = document.getElementById('lista-segmentos-cliente');
+    if (!container) return;
+    container.innerHTML = '';
+
+    if (!segmentosEstado || segmentosEstado.length === 0) {
+        container.innerHTML = '<div style="background:#fff; border:1px dashed #cbd5e1; border-radius:6px; padding:14px; font-size:0.82rem; color:#64748b; text-align:center;">Nenhum segmento configurado ainda. Clique em <strong>Analisar CNAEs e Gerar Segmentos</strong> ou adicione manualmente.</div>';
+        atualizarContadorFranquia();
+        return;
+    }
+
+    segmentosEstado.forEach(function(seg, idx) {
+        const card = document.createElement('div');
+        card.style.background = '#ffffff';
+        card.style.border = seg.ativo ? '1px solid #0B2B22' : '1px solid #e2e8f0';
+        card.style.borderLeft = seg.ativo ? '4px solid #0B2B22' : '4px solid #cbd5e1';
+        card.style.borderRadius = '6px';
+        card.style.padding = '12px';
+
+        const cnaesTexto = Array.isArray(seg.cnaes) && seg.cnaes.length > 0
+            ? '<div style="font-size:0.72rem; color:#64748b; margin-bottom:8px;"><strong>CNAEs agrupados:</strong> ' + escapeHtml(seg.cnaes.join(', ')) + '</div>'
+            : '';
+
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:220px;">
+                    <input type="checkbox" ${seg.ativo ? 'checked' : ''} onchange="alternarSegmentoAtivo(${idx}, this)" title="Monitorar este segmento" style="width:16px; height:16px; cursor:pointer;">
+                    <input type="text" value="${escapeHtml(seg.nome || '')}" oninput="atualizarCampoSegmento(${idx}, 'nome', this.value)" class="form-control" style="font-weight:bold; font-size:0.88rem; padding:5px 8px;" placeholder="Nome do Segmento">
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:12px; ${seg.ativo ? 'background:#dcfce7; color:#166534;' : 'background:#f1f5f9; color:#64748b;'}">
+                        ${seg.ativo ? 'Monitorado' : 'Inativo'}
+                    </span>
+                    <button type="button" onclick="removerSegmento(${idx})" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:0.8rem;" title="Excluir segmento">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            ${cnaesTexto}
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:var(--verde-imperial);">📦 Materiais (CATMAT / PDM)</label>
+                    <textarea rows="2" class="form-control" style="font-size:0.8rem;" oninput="atualizarCampoSegmento(${idx}, 'palavras_materiais', this.value)" placeholder="Ex: COMPRESSOR DE AR, BOMBA CENTRIFUGA...">${escapeHtml(seg.palavras_materiais || '')}</textarea>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:var(--bronze-ouro);">🛠️ Serviços (CATSERV)</label>
+                    <textarea rows="2" class="form-control" style="font-size:0.8rem;" oninput="atualizarCampoSegmento(${idx}, 'palavras_servicos', this.value)" placeholder="Ex: MANUTENCAO DE COMPRESSORES...">${escapeHtml(seg.palavras_servicos || '')}</textarea>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+
+    atualizarContadorFranquia();
+    atualizarResumoCamposAtivos();
+}
+
+function alternarSegmentoAtivo(idx, checkbox) {
+    const limite = obterLimiteAtualSegmentos();
+    const ativosAtuais = segmentosEstado.filter(function(s, i) { return i !== idx && !!s.ativo; }).length;
+    if (checkbox.checked && (ativosAtuais + 1) > limite) {
+        checkbox.checked = false;
+        mostrarStatusSegmentos(
+            '<i class="fa-solid fa-triangle-exclamation"></i> Limite atingido: o plano selecionado permite até <strong>' + limite + '</strong> segmento(s) monitorado(s). Aumente o plano ou adicione um Segmento Adicional.',
+            'erro'
+        );
+        return;
+    }
+    segmentosEstado[idx].ativo = checkbox.checked;
+    renderizarSegmentos();
+}
+
+function atualizarCampoSegmento(idx, campo, valor) {
+    if (!segmentosEstado[idx]) return;
+    segmentosEstado[idx][campo] = valor;
+    atualizarResumoCamposAtivos();
+}
+
+function adicionarSegmentoManual() {
+    const limite = obterLimiteAtualSegmentos();
+    const ativos = segmentosEstado.filter(function(s) { return !!s.ativo; }).length;
+    segmentosEstado.push({
+        nome: 'Novo Segmento ' + (segmentosEstado.length + 1),
+        cnaes: [],
+        ativo: ativos < limite,
+        palavras_materiais: '',
+        codigos_pdm: [],
+        palavras_servicos: '',
+        codigos_servico: []
+    });
+    renderizarSegmentos();
+}
+
+function removerSegmento(idx) {
+    segmentosEstado.splice(idx, 1);
+    renderizarSegmentos();
+}
+
+function obterCNAEsMarcadosParaIA() {
+    const marcados = [];
+    document.querySelectorAll('.js-cnae-selecao:checked').forEach(function(cb) {
+        const val = String(cb.value || '').trim();
+        if (val && marcados.indexOf(val) === -1) marcados.push(val);
+    });
+    return marcados;
+}
+
+async function gerarPalavrasChaveIA() {
+    const btn = document.getElementById('btn-gerar-ia');
+    const cnaesMarcados = obterCNAEsMarcadosParaIA();
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analisando...';
+    mostrarStatusSegmentos(
+        cnaesMarcados.length > 0
+            ? '<i class="fa-solid fa-microchip"></i> Analisando apenas os ' + cnaesMarcados.length + ' CNAE(s) marcado(s) e separando em segmentos puros... Aguarde.'
+            : '<i class="fa-solid fa-microchip"></i> Agrupando CNAEs em Segmentos puros (Material ou Serviço)... Aguarde.',
+        'carregando'
+    );
+
+    try {
+        const res = await fetch("{{ url_for('clientes.gerar_termos_ia', cliente_id=cliente.id) }}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cnaes_selecionados: cnaesMarcados })
+        });
+        const data = await res.json();
+
+        if (data.sucesso) {
+            segmentosEstado = Array.isArray(data.segmentos) ? data.segmentos : [];
+            renderizarSegmentos();
+            const avisoCat = data.catalogo_validado
+                ? ' Validado no catálogo oficial CATMAT/CATSERV.'
+                : ' Atenção: sincronize o catálogo na página Mercado para validação oficial.';
+            mostrarStatusSegmentos(
+                '<i class="fa-solid fa-check-circle"></i> ' + escapeHtml(data.mensagem || 'Segmentos gerados!') + avisoCat,
+                'sucesso'
+            );
+        } else {
+            throw new Error(data.mensagem || 'Falha ao gerar segmentos.');
+        }
+    } catch (err) {
+        mostrarStatusSegmentos(
+            '<i class="fa-solid fa-triangle-exclamation"></i> Erro: ' + escapeHtml(err.message),
+            'erro'
+        );
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🤖 Analisar CNAEs e Gerar Segmentos';
+    }
+}
+
+async function salvarSegmentosCliente() {
+    const btn = document.getElementById('btn-salvar-segmentos');
+    const plano = document.getElementById('select-plano-cliente').value;
+    const adicionais = parseInt(document.getElementById('input-segmentos-adicionais').value || '0', 10) || 0;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+
+    try {
+        const res = await fetch("{{ url_for('clientes.salvar_segmentos_cliente', cliente_id=cliente.id) }}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                plano: plano,
+                segmentos_adicionais: adicionais,
+                segmentos: segmentosEstado
+            })
+        });
+        const data = await res.json();
+        if (data.sucesso) {
+            segmentosEstado = Array.isArray(data.segmentos) ? data.segmentos : segmentosEstado;
+            renderizarSegmentos();
+            mostrarStatusSegmentos('<i class="fa-solid fa-check-circle"></i> ' + escapeHtml(data.mensagem), 'sucesso');
+        } else {
+            throw new Error(data.mensagem || 'Não foi possível salvar os segmentos.');
+        }
+    } catch (err) {
+        mostrarStatusSegmentos('<i class="fa-solid fa-triangle-exclamation"></i> ' + escapeHtml(err.message), 'erro');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar Segmentos';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderizarSegmentos();
+});
+
+
+/* =========================================================
+   MODAL DE LICITAÇÃO (CADASTRO E EDIÇÃO)
+   ========================================================= */
+
+function abrirModalCadastro() {
+    document.getElementById('form-licitacao-modal').reset();
+    document.getElementById('modal-titulo-licitacao').innerHTML = '<i class="fa-solid fa-plus"></i> Cadastrar Novo Edital / Contrato';
+    document.getElementById('form-licitacao-modal').action = "{{ url_for('clientes.adicionar_contrato', cliente_id=cliente.id) }}";
+    document.getElementById('modal-nova-licitacao').style.display = 'block';
+}
+
+function fecharModalLicitacao() {
+    document.getElementById('modal-nova-licitacao').style.display = 'none';
+}
+
+function abrirModalEdicao(elemento) {
+    var val = function(v) { return (v && v !== 'None') ? v : ''; };
+
+    // Resetar campos, incluindo arquivos, para não mandar sujeira
+    document.getElementById('form-licitacao-modal').reset();
+
+    document.getElementById('modal-titulo-licitacao').innerHTML = '<i class="fa-solid fa-pen"></i> Editar Licitação / Adicionar Arquivos';
+
+    document.getElementById('mod-pregao').value = val(elemento.dataset.pregao);
+    document.getElementById('mod-orgao').value = val(elemento.dataset.orgao);
+    document.getElementById('mod-unidade').value = val(elemento.dataset.unidade);
+    document.getElementById('mod-localidade').value = val(elemento.dataset.localidade);
+    document.getElementById('mod-modalidade').value = val(elemento.dataset.modalidade) || 'Pregão Eletrônico';
+    document.getElementById('mod-amparo').value = val(elemento.dataset.amparo);
+    document.getElementById('mod-mododisputa').value = val(elemento.dataset.mododisputa) || 'Aberto';
+    document.getElementById('mod-registropreco').value = val(elemento.dataset.registropreco) || 'Sim';
+    document.getElementById('mod-fonteorcamentaria').value = val(elemento.dataset.fonteorcamentaria);
+    
+    // As 4 datas
+    document.getElementById('mod-datadivulgacao').value = val(elemento.dataset.datadivulgacao);
+    document.getElementById('mod-datainicio').value = val(elemento.dataset.datainicio);
+    document.getElementById('mod-prazofatal').value = val(elemento.dataset.prazofatal);
+    document.getElementById('mod-dtdisputa').value = val(elemento.dataset.dtdisputa);
+
+    document.getElementById('mod-objeto').value = val(elemento.dataset.objeto);
+    document.getElementById('mod-valor').value = val(elemento.dataset.valor);
+    
+    // Links
+    document.getElementById('mod-linkpncp').value = val(elemento.dataset.linkpncp);
+    document.getElementById('mod-linkportal').value = val(elemento.dataset.linkportal);
+
+    // Mudar a ação do Form para Editar
+    document.getElementById('form-licitacao-modal').action = "/contrato/" + elemento.dataset.id + "/editar";
+    document.getElementById('modal-nova-licitacao').style.display = 'block';
+}
+
+
+/* =========================================================
+   CNPJ / CNAEs
+   ========================================================= */
+
+const campoCNPJ = document.getElementById('campo-cnpj');
+const botaoConsultarCNPJ = document.getElementById('btn-consultar-cnpj');
+const botaoAtualizarCNAEs = document.getElementById('btn-atualizar-cnaes');
+const statusConsultaCNPJ = document.getElementById('status-consulta-cnpj');
+const statusCNAEs = document.getElementById('status-cnaes');
+
+let timerConsultaCNPJ = null;
+let ultimaConsultaCNPJ = '';
+
+
+/* ---------------------------------------------------------
+   Remove tudo que não for número
+   --------------------------------------------------------- */
+
+function limparCNPJ(valor) {
+    return String(valor || '').replace(/\D/g, '');
+}
+
+
+/* ---------------------------------------------------------
+   Formata CNPJ visualmente
+   --------------------------------------------------------- */
+
+function formatarCNPJ(valor) {
+
+    let numeros = limparCNPJ(valor);
+
+    if (numeros.length > 14) {
+        numeros = numeros.substring(0, 14);
+    }
+
+    if (numeros.length <= 2) {
+        return numeros;
+    }
+
+    if (numeros.length <= 5) {
+        return numeros.substring(0, 2) + '.' + numeros.substring(2);
+    }
+
+    if (numeros.length <= 8) {
+        return numeros.substring(0, 2) + '.' +
+               numeros.substring(2, 5) + '.' +
+               numeros.substring(5);
+    }
+
+    if (numeros.length <= 12) {
+        return numeros.substring(0, 2) + '.' +
+               numeros.substring(2, 5) + '.' +
+               numeros.substring(5, 8) + '/' +
+               numeros.substring(8);
+    }
+
+    return numeros.substring(0, 2) + '.' +
+           numeros.substring(2, 5) + '.' +
+           numeros.substring(5, 8) + '/' +
+           numeros.substring(8, 12) + '-' +
+           numeros.substring(12, 14);
+}
+
+
+/* ---------------------------------------------------------
+   Atualiza status visual
+   --------------------------------------------------------- */
+
+function mostrarStatusCNPJ(mensagem, tipo) {
+
+    statusConsultaCNPJ.style.display = 'block';
+
+    if (tipo === 'sucesso') {
+
+        statusConsultaCNPJ.style.color = '#166534';
+        statusConsultaCNPJ.style.background = '#f0fdf4';
+        statusConsultaCNPJ.style.border = '1px solid #bbf7d0';
+        statusConsultaCNPJ.style.padding = '7px 9px';
+        statusConsultaCNPJ.style.borderRadius = '5px';
+
+    } else if (tipo === 'erro') {
+
+        statusConsultaCNPJ.style.color = '#991b1b';
+        statusConsultaCNPJ.style.background = '#fef2f2';
+        statusConsultaCNPJ.style.border = '1px solid #fecaca';
+        statusConsultaCNPJ.style.padding = '7px 9px';
+        statusConsultaCNPJ.style.borderRadius = '5px';
+
+    } else {
+
+        statusConsultaCNPJ.style.color = '#92400e';
+        statusConsultaCNPJ.style.background = '#fffbeb';
+        statusConsultaCNPJ.style.border = '1px solid #fde68a';
+        statusConsultaCNPJ.style.padding = '7px 9px';
+        statusConsultaCNPJ.style.borderRadius = '5px';
+    }
+
+    statusConsultaCNPJ.innerHTML = mensagem;
+}
+
+
+/* ---------------------------------------------------------
+   Atualiza status da área de CNAEs
+   --------------------------------------------------------- */
+
+function mostrarStatusCNAE(mensagem, tipo) {
+
+    if (!statusCNAEs) {
+        return;
+    }
+
+    statusCNAEs.style.display = 'block';
+
+    if (tipo === 'sucesso') {
+
+        statusCNAEs.style.color = '#166534';
+        statusCNAEs.style.background = '#f0fdf4';
+        statusCNAEs.style.borderColor = '#bbf7d0';
+
+    } else if (tipo === 'erro') {
+
+        statusCNAEs.style.color = '#991b1b';
+        statusCNAEs.style.background = '#fef2f2';
+        statusCNAEs.style.borderColor = '#fecaca';
+
+    } else {
+
+        statusCNAEs.style.color = '#92400e';
+        statusCNAEs.style.background = '#fffbeb';
+        statusCNAEs.style.borderColor = '#fde68a';
+    }
+
+    statusCNAEs.innerHTML = mensagem;
+}
+
+
+/* ---------------------------------------------------------
+   Estado dos botões
+   --------------------------------------------------------- */
+
+function alterarEstadoConsulta(consultando) {
+
+    if (botaoConsultarCNPJ) {
+
+        botaoConsultarCNPJ.disabled = consultando;
+
+        if (consultando) {
+
+            botaoConsultarCNPJ.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Consultando...';
+
+        } else {
+
+            botaoConsultarCNPJ.innerHTML =
+                '<i class="fa-solid fa-magnifying-glass"></i> Consultar';
+        }
+    }
+
+
+    if (botaoAtualizarCNAEs) {
+
+        botaoAtualizarCNAEs.disabled = consultando;
+
+        if (consultando) {
+
+            botaoAtualizarCNAEs.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Atualizando...';
+
+        } else {
+
+            botaoAtualizarCNAEs.innerHTML =
+                '<i class="fa-solid fa-rotate"></i> Atualizar CNAEs';
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------
+   Renderiza CNAEs retornados pela API
+   --------------------------------------------------------- */
+
+function renderizarCNAEs(dados) {
+
+    const cnaes = Array.isArray(dados.cnaes)
+        ? dados.cnaes
+        : [];
+
+    const principal = cnaes.filter(function(cnae) {
+        return cnae.tipo === 'Principal';
+    });
+
+    const secundarios = cnaes.filter(function(cnae) {
+        return cnae.tipo === 'Secundário';
+    });
+
+
+    /* ---------------------------
+       CNAE PRINCIPAL
+       --------------------------- */
+
+    const principalContainer =
+        document.getElementById('cnae-principal-container');
+
+    const principalVazio =
+        document.getElementById('cnae-principal-vazio');
+
+
+    if (principalContainer) {
+        principalContainer.remove();
+    }
+
+    if (principalVazio) {
+        principalVazio.remove();
+    }
+
+
+    const areaPrincipal =
+        document.querySelector('#secao-cnaes [style*="Atividade principal"]')?.parentElement?.parentElement?.parentElement;
+
+
+    /*
+     * Como o HTML inicial pode não possuir um elemento
+     * identificável depois de uma atualização AJAX,
+     * reconstruímos a área inteira dos CNAEs.
+     */
+    reconstruirAreaCNAEs(cnaes, dados);
+}
+
+
+/* ---------------------------------------------------------
+   Reconstrói visualmente a área dos CNAEs
+   --------------------------------------------------------- */
+
+function reconstruirAreaCNAEs(cnaes, dados) {
+
+    const secao = document.getElementById('secao-cnaes');
+
+    if (!secao) {
+        return;
+    }
+
+    const principal = cnaes.filter(function(cnae) {
+        return cnae.tipo === 'Principal';
+    });
+
+    const secundarios = cnaes.filter(function(cnae) {
+        return cnae.tipo === 'Secundário';
+    });
+
+
+    /*
+     * Mantém cabeçalho, botão e status.
+     * Remove somente os blocos dinâmicos antigos.
+     */
+
+    const antigos = secao.querySelectorAll('.bloco-cnae-dinamico');
+
+    antigos.forEach(function(elemento) {
+        elemento.remove();
+    });
+
+
+    /* -----------------------------------------------------
+       NOVO BLOCO
+       ----------------------------------------------------- */
+
+    const bloco = document.createElement('div');
+
+    bloco.className = 'bloco-cnae-dinamico';
+
+    bloco.style.marginTop = '14px';
+
+
+    /* -----------------------------------------------------
+       CNAE PRINCIPAL
+       ----------------------------------------------------- */
+
+    const tituloPrincipal = document.createElement('div');
+
+    tituloPrincipal.style.fontSize = '0.72rem';
+    tituloPrincipal.style.fontWeight = '700';
+    tituloPrincipal.style.color = 'var(--cinza-texto)';
+    tituloPrincipal.style.textTransform = 'uppercase';
+    tituloPrincipal.style.marginBottom = '6px';
+
+    tituloPrincipal.innerHTML = 'CNAE Principal';
+
+    bloco.appendChild(tituloPrincipal);
+
+
+    if (principal.length > 0) {
+
+        principal.forEach(function(cnae) {
+
+            const card = document.createElement('div');
+
+            card.style.background = '#ffffff';
+            card.style.border = '1px solid #cbd5e1';
+            card.style.borderLeft = '4px solid var(--bronze-ouro)';
+            card.style.borderRadius = '5px';
+            card.style.padding = '11px 12px';
+            card.style.marginBottom = '12px';
+
+            card.innerHTML = `
+                <div style="display:flex; align-items:flex-start; gap:10px;">
+                    <div style="
+                        min-width:90px;
+                        font-family:monospace;
+                        font-weight:bold;
+                        color:var(--verde-imperial);
+                        font-size:0.85rem;
+                    ">
+                        ${escapeHtml(cnae.codigo || '')}
+                    </div>
+
+                    <div style="flex:1;">
+                        <div style="
+                            color:#1f2937;
+                            font-size:0.84rem;
+                            font-weight:600;
+                        ">
+                            ${escapeHtml(cnae.descricao || '')}
+                        </div>
+
+                        <div style="
+                            margin-top:3px;
+                            font-size:0.7rem;
+                            color:#64748b;
+                        ">
+                            Atividade principal
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            bloco.appendChild(card);
+        });
+
+    } else {
+
+        const vazio = document.createElement('div');
+
+        vazio.style.background = '#ffffff';
+        vazio.style.border = '1px dashed #cbd5e1';
+        vazio.style.borderRadius = '5px';
+        vazio.style.padding = '12px';
+        vazio.style.color = '#64748b';
+        vazio.style.fontSize = '0.78rem';
+        vazio.style.fontStyle = 'italic';
+        vazio.style.marginBottom = '12px';
+
+        vazio.innerHTML = 'CNAE principal não retornado pela consulta.';
+
+        bloco.appendChild(vazio);
+    }
+
+
+    /* -----------------------------------------------------
+       CNAEs SECUNDÁRIOS
+       ----------------------------------------------------- */
+
+    const tituloSecundarios = document.createElement('div');
+
+    tituloSecundarios.style.fontSize = '0.72rem';
+    tituloSecundarios.style.fontWeight = '700';
+    tituloSecundarios.style.color = 'var(--cinza-texto)';
+    tituloSecundarios.style.textTransform = 'uppercase';
+    tituloSecundarios.style.marginBottom = '6px';
+
+    tituloSecundarios.innerHTML = 'CNAEs Secundários';
+
+    bloco.appendChild(tituloSecundarios);
+
+
+    if (secundarios.length > 0) {
+
+        const lista = document.createElement('div');
+
+        lista.style.display = 'flex';
+        lista.style.flexDirection = 'column';
+        lista.style.gap = '6px';
+
+        secundarios.forEach(function(cnae) {
+
+            const card = document.createElement('div');
+
+            card.style.background = '#ffffff';
+            card.style.border = '1px solid #e2e8f0';
+            card.style.borderRadius = '5px';
+            card.style.padding = '9px 10px';
+
+            card.innerHTML = `
+                <div style="display:flex; align-items:flex-start; gap:10px;">
+
+                    <div style="
+                        min-width:90px;
+                        font-family:monospace;
+                        font-weight:bold;
+                        color:var(--verde-imperial);
+                        font-size:0.8rem;
+                    ">
+                        ${escapeHtml(cnae.codigo || '')}
+                    </div>
+
+                    <div style="
+                        flex:1;
+                        color:#374151;
+                        font-size:0.79rem;
+                    ">
+                        ${escapeHtml(cnae.descricao || '')}
+                    </div>
+
+                </div>
+            `;
+
+            lista.appendChild(card);
+        });
+
+        bloco.appendChild(lista);
+
+    } else {
+
+        const vazioSecundario = document.createElement('div');
+
+        vazioSecundario.style.background = '#ffffff';
+        vazioSecundario.style.border = '1px dashed #cbd5e1';
+        vazioSecundario.style.borderRadius = '5px';
+        vazioSecundario.style.padding = '12px';
+        vazioSecundario.style.color = '#64748b';
+        vazioSecundario.style.fontSize = '0.78rem';
+        vazioSecundario.style.fontStyle = 'italic';
+
+        vazioSecundario.innerHTML =
+            'Nenhum CNAE secundário encontrado.';
+
+        bloco.appendChild(vazioSecundario);
+    }
+
+
+    /* -----------------------------------------------------
+       FONTE / DATA
+       ----------------------------------------------------- */
+
+    const rodape = document.createElement('div');
+
+    rodape.style.marginTop = '12px';
+    rodape.style.paddingTop = '10px';
+    rodape.style.borderTop = '1px dashed #cbd5e1';
+    rodape.style.fontSize = '0.68rem';
+    rodape.style.color = '#64748b';
+    rodape.style.display = 'flex';
+    rodape.style.justifyContent = 'space-between';
+    rodape.style.gap = '10px';
+    rodape.style.flexWrap = 'wrap';
+
+    rodape.innerHTML = `
+        <span>
+            <i class="fa-solid fa-database"></i>
+            Fonte: ${escapeHtml(dados.fonte || 'BrasilAPI')}
+        </span>
+
+        <span>
+            <i class="fa-regular fa-clock"></i>
+            Consulta realizada agora
+        </span>
+    `;
+
+    bloco.appendChild(rodape);
+
+
+    /* -----------------------------------------------------
+       AVISO MOTOR GO/NO-GO
+       ----------------------------------------------------- */
+
+    const aviso = document.createElement('div');
+
+    aviso.style.marginTop = '12px';
+    aviso.style.background = '#fffdf5';
+    aviso.style.border = '1px solid #f1e5b5';
+    aviso.style.borderRadius = '5px';
+    aviso.style.padding = '9px 11px';
+    aviso.style.fontSize = '0.73rem';
+    aviso.style.color = '#665c2e';
+
+    aviso.innerHTML = `
+        <i class="fa-solid fa-scale-balanced" style="margin-right:5px;"></i>
+        <strong>Uso no Motor Go/No-Go:</strong>
+        o CNAE será utilizado como um dos critérios de análise da compatibilidade da empresa com o objeto licitado.
+    `;
+
+    bloco.appendChild(aviso);
+
+
+    /*
+     * Inserimos o bloco depois do status dos CNAEs.
+     */
+    const status = document.getElementById('status-cnaes');
+
+    if (status) {
+        status.insertAdjacentElement('afterend', bloco);
+    } else {
+        secao.appendChild(bloco);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   Escapa HTML para evitar inserir dados externos diretamente
+   --------------------------------------------------------- */
+
+function escapeHtml(valor) {
+
+    const div = document.createElement('div');
+
+    div.textContent = valor == null ? '' : String(valor);
+
+    return div.innerHTML;
+}
+
+
+/* ---------------------------------------------------------
+   Consulta CNPJ
+   --------------------------------------------------------- */
+
+async function consultarCNPJManual() {
+
+    const cnpj = limparCNPJ(campoCNPJ.value);
+
+    if (cnpj.length !== 14) {
+
+        mostrarStatusCNPJ(
+            '<i class="fa-solid fa-triangle-exclamation"></i> Informe um CNPJ válido com 14 dígitos.',
+            'erro'
+        );
+
+        campoCNPJ.focus();
+
+        return;
+    }
+
+
+    /*
+     * Evita repetir a mesma consulta imediatamente.
+     */
+    if (ultimaConsultaCNPJ === cnpj) {
+
+        mostrarStatusCNPJ(
+            '<i class="fa-solid fa-circle-check"></i> Este CNPJ já foi consultado nesta página.',
+            'sucesso'
+        );
+
+        return;
+    }
+
+
+    alterarEstadoConsulta(true);
+
+    mostrarStatusCNPJ(
+        '<i class="fa-solid fa-spinner fa-spin"></i> Consultando CNPJ e buscando CNAEs...',
+        'carregando'
+    );
+
+    mostrarStatusCNAE(
+        '<i class="fa-solid fa-spinner fa-spin"></i> Atualizando CNAEs da empresa...',
+        'carregando'
+    );
+
+
+    try {
+
+        const resposta = await fetch(
+            "{{ url_for('clientes.consultar_cnpj_cliente', cliente_id=cliente.id) }}",
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    cnpj: cnpj
+                })
+            }
+        );
+
+
+        let dadosResposta = {};
+
+        try {
+            dadosResposta = await resposta.json();
+        } catch (erroJson) {
+
+            throw new Error(
+                'O servidor retornou uma resposta que não pôde ser interpretada.'
+            );
+        }
+
+
+        if (!resposta.ok || !dadosResposta.ok) {
+
+            throw new Error(
+                dadosResposta.mensagem ||
+                'Não foi possível consultar este CNPJ.'
+            );
+        }
+
+
+        ultimaConsultaCNPJ = cnpj;
+
+
+        /*
+         * Formata novamente o campo CNPJ.
+         */
+        campoCNPJ.value =
+            formatarCNPJ(dadosResposta.cnpj || cnpj);
+
+
+        /*
+         * Atualiza o CNPJ exibido no cabeçalho.
+         */
+        const cabecalhoCNPJ =
+            document.getElementById('cabecalho-cnpj');
+
+        if (cabecalhoCNPJ) {
+
+            cabecalhoCNPJ.textContent =
+                formatarCNPJ(dadosResposta.cnpj || cnpj);
+        }
+
+
+        /*
+         * Atualiza status principal.
+         */
+        mostrarStatusCNPJ(
+            '<i class="fa-solid fa-circle-check"></i> ' +
+            'CNPJ consultado com sucesso. CNAEs atualizados no cadastro.',
+            'sucesso'
+        );
+
+
+        /*
+         * Atualiza área de CNAEs.
+         */
+        const dadosCNPJ = dadosResposta.dados || {};
+
+        dadosCNPJ.fonte =
+            dadosResposta.fonte || 'BrasilAPI';
+
+
+        reconstruirAreaCNAEs(
+            Array.isArray(dadosResposta.cnaes)
+                ? dadosResposta.cnaes
+                : [],
+            dadosCNPJ
+        );
+
+
+        const quantidade =
+            Array.isArray(dadosResposta.cnaes)
+                ? dadosResposta.cnaes.length
+                : 0;
+
+
+        mostrarStatusCNAE(
+            '<i class="fa-solid fa-circle-check" style="color:#16a34a; margin-right:5px;"></i>' +
+            '<strong>' +
+            quantidade +
+            '</strong> CNAE(s) armazenado(s) para utilização no Motor Go/No-Go.',
+            'sucesso'
+        );
+
+
+    } catch (erro) {
+
+        console.error('Erro na consulta CNPJ:', erro);
+
+
+        mostrarStatusCNPJ(
+            '<i class="fa-solid fa-circle-xmark"></i> ' +
+            escapeHtml(
+                erro.message ||
+                'Erro ao consultar o CNPJ.'
+            ),
+            'erro'
+        );
+
+
+        mostrarStatusCNAE(
+            '<i class="fa-solid fa-triangle-exclamation" style="margin-right:5px;"></i>' +
+            'Não foi possível atualizar os CNAEs. Verifique o CNPJ e tente novamente.',
+            'erro'
+        );
+
+
+    } finally {
+
+        alterarEstadoConsulta(false);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   Máscara e consulta automática
+   --------------------------------------------------------- */
+
+if (campoCNPJ) {
+
+    campoCNPJ.addEventListener('input', function() {
+
+        const valorAtual = limparCNPJ(this.value);
+
+        this.value = formatarCNPJ(valorAtual);
+
+
+        /*
+         * Se o usuário alterar o CNPJ, permite nova consulta.
+         */
+        if (valorAtual !== ultimaConsultaCNPJ) {
+
+            ultimaConsultaCNPJ = '';
+
+            mostrarStatusCNPJ('', 'carregando');
+
+            statusConsultaCNPJ.style.display = 'none';
+        }
+
+
+        /*
+         * Cancela timer anterior.
+         */
+        if (timerConsultaCNPJ) {
+            clearTimeout(timerConsultaCNPJ);
+        }
+
+
+        /*
+         * Só dispara quando houver exatamente 14 dígitos.
+         */
+        if (valorAtual.length === 14) {
+
+            timerConsultaCNPJ = setTimeout(function() {
+
+                consultarCNPJManual();
+
+            }, 700);
+        }
+
+    });
+
+
+    /*
+     * Permite consultar pressionando Enter.
+     */
+    campoCNPJ.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Enter') {
+
+            event.preventDefault();
+
+            consultarCNPJManual();
+        }
+
+    });
+
+}
+
+
+/* ---------------------------------------------------------
+   Ao carregar a página:
+   se existe CNPJ, não fazemos uma nova chamada automaticamente
+   porque os CNAEs já devem estar armazenados no banco.
+   --------------------------------------------------------- */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    if (!campoCNPJ) {
+        return;
+    }
+
+    campoCNPJ.value =
+        formatarCNPJ(campoCNPJ.value);
+
+});
+
+(function() {
+    const detCidades = new Set();
+    const detTotalPorUf = {};
+    let detUfExibida = '';
+    const valorInicialRegiao = {{ (cliente.status_kanban or cliente.regioes_interesse or '') | tojson | safe }};
+
+    function parseRegiaoInicial(texto) {
+        if (!texto || !texto.trim()) return;
+        const t = texto.trim();
+        if (t.indexOf('Todo o Brasil') !== -1) {
+            const cbBr = document.getElementById('det-check-brasil');
+            if (cbBr) cbBr.checked = true;
+            document.querySelectorAll('.det-check-uf').forEach(cb => cb.checked = true);
+            return;
+        }
+        t.split(' | ').forEach(bloco => {
+            const idx = bloco.indexOf(':');
+            if (idx === -1) return;
+            const uf = bloco.slice(0, idx).trim().toUpperCase();
+            const detalhe = bloco.slice(idx + 1).trim();
+            const cbUf = document.querySelector('.det-check-uf[value="' + uf + '"]');
+            if (cbUf) cbUf.checked = true;
+            if (detalhe && detalhe.indexOf('Todo o ') !== 0) {
+                detalhe.split(',').forEach(cid => {
+                    const nomeCid = cid.trim();
+                    if (nomeCid) detCidades.add(nomeCid + '-' + uf);
+                });
+            }
+        });
+    }
+
+    window.detSelecionarBrasil = function(marcado) {
+        document.querySelectorAll('.det-check-uf').forEach(cb => cb.checked = marcado);
+        detCidades.clear();
+        detRenderizarCidades();
+        const boxCid = document.getElementById('det-box-cidades');
+        if (marcado && boxCid) boxCid.style.display = 'none';
+        detAtualizarValor();
+    };
+
+    window.detAoMudarEstado = async function(ufClicada) {
+        const cbBr = document.getElementById('det-check-brasil');
+        const marcadas = Array.from(document.querySelectorAll('.det-check-uf:checked'));
+        const todas = document.querySelectorAll('.det-check-uf');
+        const boxCid = document.getElementById('det-box-cidades');
+        const contCid = document.getElementById('det-container-cidades');
+        const statusIbge = document.getElementById('det-status-ibge');
+
+        if (marcadas.length === todas.length) {
+            if (cbBr) cbBr.checked = true;
+            detCidades.clear();
+            detRenderizarCidades();
+            if (boxCid) boxCid.style.display = 'none';
+            detAtualizarValor();
+            return;
+        }
+        if (cbBr) cbBr.checked = false;
+
+        if (marcadas.length === 0) {
+            if (boxCid) boxCid.style.display = 'none';
+            detAtualizarValor();
+            return;
+        }
+
+        const ufs = marcadas.map(c => c.value);
+        detUfExibida = (ufClicada && ufs.indexOf(ufClicada) !== -1) ? ufClicada : ufs[ufs.length - 1];
+        if (boxCid) boxCid.style.display = 'block';
+        if (statusIbge) statusIbge.innerText = 'Carregando ' + detUfExibida + '...';
+        if (contCid) contCid.innerHTML = '';
+
+        try {
+            const resp = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/' + detUfExibida + '/municipios');
+            const cidades = await resp.json();
+            detTotalPorUf[detUfExibida] = cidades.length;
+            cidades.sort((a, b) => a.nome.localeCompare(b.nome));
+            let html = '<div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:0.74rem;">';
+            cidades.forEach(m => {
+                const chave = m.nome + '-' + detUfExibida;
+                const chk = detCidades.has(chave) ? 'checked' : '';
+                html += '<label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" class="det-chk-mun" value="' + escapeHtml(chave) + '" ' + chk + '>' + escapeHtml(m.nome) + '</label>';
+            });
+            html += '</div>';
+            if (contCid) contCid.innerHTML = html;
+            if (statusIbge) statusIbge.innerText = cidades.length + ' cidades (' + detUfExibida + ')';
+        } catch (e) {
+            if (statusIbge) statusIbge.innerText = 'Erro ao carregar IBGE';
+        }
+        detAtualizarValor();
+    };
+
+    window.detMarcarTodasCidades = function(marcar) {
+        document.querySelectorAll('.det-chk-mun').forEach(cb => cb.checked = marcar);
+    };
+
+    window.detAdicionarCidadesMarcadas = function() {
+        document.querySelectorAll('.det-chk-mun:checked').forEach(cb => detCidades.add(cb.value));
+        detRenderizarCidades();
+        detAtualizarValor();
+    };
+
+    window.detRemoverCidade = function(chave) {
+        detCidades.delete(chave);
+        detRenderizarCidades();
+        detAtualizarValor();
+    };
+
+    function detRenderizarCidades() {
+        const cont = document.getElementById('det-lista-cidades-acumuladas');
+        if (!cont) return;
+        if (detCidades.size === 0) {
+            cont.innerHTML = '<span style="color: var(--cinza-texto); font-style: italic;">Nenhuma cidade específica selecionada.</span>';
+            return;
+        }
+        const porUf = {};
+        detCidades.forEach(item => {
+            const idx = item.lastIndexOf('-');
+            if (idx === -1) return;
+            const nome = item.slice(0, idx);
+            const uf = item.slice(idx + 1);
+            if (!porUf[uf]) porUf[uf] = [];
+            porUf[uf].push(nome);
+        });
+        let html = '';
+        Object.keys(porUf).forEach(uf => {
+            html += '<div><strong>' + escapeHtml(uf) + ':</strong> ';
+            porUf[uf].forEach(nomeCid => {
+                const full = nomeCid + '-' + uf;
+                const safeAttr = escapeHtml(full).replace(/'/g, '&#39;');
+                html += '<span style="display:inline-flex; align-items:center; gap:3px; background:#e0f2fe; color:#0369a1; padding:1px 5px; border-radius:3px; margin:1px;">' + escapeHtml(nomeCid) + ' <span style="cursor:pointer; color:#e74c3c;" onclick="detRemoverCidade(\'' + safeAttr + '\')">&times;</span></span>';
+            });
+            html += '</div>';
+        });
+        cont.innerHTML = html;
+    }
+
+    function detAtualizarValor() {
+        const cbBr = document.getElementById('det-check-brasil');
+        const hidden = document.getElementById('det-regioes-atuacao-hidden');
+        let resultado = '';
+        if (cbBr && cbBr.checked) {
+            resultado = 'Todo o Brasil';
+        } else {
+            const ufs = Array.from(document.querySelectorAll('.det-check-uf:checked')).map(cb => cb.value);
+            const porUf = {};
+            detCidades.forEach(item => {
+                const idx = item.lastIndexOf('-');
+                if (idx === -1) return;
+                const nome = item.slice(0, idx);
+                const uf = item.slice(idx + 1);
+                if (!porUf[uf]) porUf[uf] = [];
+                porUf[uf].push(nome);
+            });
+            const blocos = ufs.map(uf => {
+                if (porUf[uf] && porUf[uf].length > 0) {
+                    const qtd = porUf[uf].length;
+                    const tot = detTotalPorUf[uf] || 0;
+                    if (tot > 0 && qtd >= tot) return uf + ': Todo o ' + uf + ' (' + qtd + ' cidades)';
+                    return uf + ': ' + porUf[uf].join(', ');
+                }
+                return uf + ': Todo o ' + uf;
+            });
+            resultado = blocos.join(' | ');
+        }
+        if (hidden) hidden.value = resultado;
+        return resultado;
+    }
+
+    window.salvarRegioesLateral = async function() {
+        const btn = document.getElementById('btn-salvar-regioes-lateral');
+        const status = document.getElementById('status-regioes-lateral');
+        const textoAtual = document.getElementById('texto-regiao-atual-lateral');
+        const novoValor = detAtualizarValor();
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+        }
+        try {
+            const resp = await fetch("{{ url_for('clientes.salvar_regioes_cliente', cliente_id=cliente.id) }}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ regioes_atuacao: novoValor })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.sucesso) {
+                throw new Error(data.mensagem || 'Falha ao salvar regiões.');
+            }
+            const valorSalvo = (data.regioes_atuacao || '').trim();
+            const hidden = document.getElementById('det-regioes-atuacao-hidden');
+            if (hidden) hidden.value = valorSalvo;
+            if (textoAtual) textoAtual.textContent = valorSalvo || 'Todo o Brasil';
+            if (status) {
+                status.style.display = 'block';
+                status.style.background = '#f0fdf4';
+                status.style.color = '#166534';
+                status.style.border = '1px solid #bbf7d0';
+                status.textContent = data.mensagem;
+            }
+        } catch (err) {
+            if (status) {
+                status.style.display = 'block';
+                status.style.background = '#fef2f2';
+                status.style.color = '#991b1b';
+                status.style.border = '1px solid #fecaca';
+                status.textContent = err.message;
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar Regiões de Atuação';
+            }
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        parseRegiaoInicial(valorInicialRegiao);
+        detRenderizarCidades();
+        detAtualizarValor();
+        const formPrincipal = document.getElementById('form-atualizar-cliente');
+        if (formPrincipal) {
+            formPrincipal.addEventListener('submit', function() {
+                detAtualizarValor();
+            });
+        }
+    });
+})();
+
+</script>
+
+{% endblock %}

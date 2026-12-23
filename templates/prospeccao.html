@@ -1,0 +1,611 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% macro moeda_brl(valor) -%}
+  {%- set num = (valor or 0) | float -%}
+  R$ {{ "{:,.2f}".format(num).replace(",", "X").replace(".", ",").replace("X", ".") }}
+{%- endmacro %}
+
+<style>
+  .pr-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 6px 4px 36px;
+  }
+
+  .pr-hero {
+    background: linear-gradient(120deg, #0B2B22 0%, #123B2E 65%, #1F4D3D 100%);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-bottom: 3px solid #C2A263;
+    color: #fff;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(11, 43, 34, 0.16);
+  }
+  .pr-hero h2 {
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pr-hero h2 i {
+    color: #C2A263;
+  }
+  .pr-hero p {
+    color: #D7E3DE;
+    font-size: 0.88rem;
+    margin: 0;
+    max-width: 860px;
+    line-height: 1.5;
+  }
+
+  .pr-aviso {
+    background: #F8F6F0;
+    border: 1px solid #E2DFD6;
+    border-left: 4px solid #C2A263;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: #334155;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pr-aviso i {
+    color: #9A7B2E;
+    margin-top: 2px;
+  }
+
+  .pr-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .pr-kpi {
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px 16px;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #0B2B22;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: block;
+  }
+  .pr-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(11, 43, 34, 0.08);
+  }
+  .pr-kpi .rotulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748B;
+    letter-spacing: 0.4px;
+  }
+  .pr-kpi .valor {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0B2B22;
+    margin-top: 4px;
+  }
+  .pr-kpi .sub {
+    font-size: 0.72rem;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .pr-kpi-alta { border-left-color: #16A34A; }
+  .pr-kpi-alta .valor { color: #15803D; }
+  .pr-kpi-media { border-left-color: #D97706; }
+  .pr-kpi-media .valor { color: #B45309; }
+  .pr-kpi-baixa { border-left-color: #DC2626; }
+  .pr-kpi-baixa .valor { color: #B91C1C; }
+  .pr-kpi-conv { border-left-color: #C2A263; }
+
+  .pr-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+  .pr-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #0B2B22;
+    font-size: 1.05rem;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #C2A263;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pr-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .pr-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pr-textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 10px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    resize: vertical;
+  }
+  .pr-select, .pr-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+
+  .pr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.15s ease;
+  }
+  .pr-btn-primary {
+    background: #0B2B22;
+    color: #E5CFA0;
+    border-color: #C2A263;
+  }
+  .pr-btn-primary:hover {
+    background: #071E17;
+  }
+  .pr-btn-ouro {
+    background: #C2A263;
+    color: #0A131C;
+  }
+  .pr-btn-ouro:hover {
+    background: #D4B97E;
+  }
+  .pr-btn-sec {
+    background: #fff;
+    color: #0B2B22;
+    border-color: #CBD5E1;
+  }
+  .pr-btn-sec:hover {
+    border-color: #0B2B22;
+  }
+  .pr-btn-danger {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FECACA;
+  }
+  .pr-btn-danger:hover {
+    background: #FEE2E2;
+  }
+  .pr-btn-xs {
+    padding: 5px 9px;
+    font-size: 0.73rem;
+  }
+
+  .pr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pr-badge-alta {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+  }
+  .pr-badge-media {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+  }
+  .pr-badge-baixa {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+  }
+  .pr-badge-verificar {
+    background: #E0F2FE;
+    color: #075985;
+    border: 1px solid #7DD3FC;
+  }
+
+  .pr-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .pr-filtros-grupo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pr-table-wrap {
+    overflow-x: auto;
+  }
+  .pr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .pr-table th {
+    background: #0B2B22;
+    color: #E5CFA0;
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .pr-table td {
+    padding: 12px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+  }
+  .pr-table tr:hover {
+    background: #FAF9F5;
+  }
+
+  .pr-detalhes summary {
+    cursor: pointer;
+    color: #0B2B22;
+    font-weight: 700;
+    font-size: 0.76rem;
+    margin-top: 6px;
+  }
+  .pr-contratos-box {
+    margin-top: 8px;
+    padding: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 0.76rem;
+  }
+  .pr-contrato-item {
+    padding: 6px 0;
+    border-bottom: 1px dashed #CBD5E1;
+  }
+  .pr-contrato-item:last-child {
+    border-bottom: none;
+  }
+</style>
+
+<div class="pr-wrap">
+  <div class="pr-hero">
+    <h2>
+      <i class="fa-solid fa-filter-circle-dollar"></i>
+      Qualificador de Leads por CNPJ (Prospecção Inteligente)
+    </h2>
+    <p>
+      Triagem comercial no PNCP para priorizar empresas que <strong>ainda não possuem histórico recorrente em licitações</strong>
+      (maior chance de falar direto com o decisor/sócio) e enviar para o final da fila quem já tem operação estruturada.
+    </p>
+  </div>
+
+  <div class="pr-aviso">
+    <i class="fa-solid fa-circle-info"></i>
+    <div>
+      <strong>Transparência técnica:</strong> a classificação mede <strong>contratos/empenhos públicos localizados no PNCP</strong>
+      no período selecionado. Ausência de contratos no PNCP é um forte indício de ausência de setor interno estruturado, mas não garante
+      100% que a empresa nunca tenha participado de um pregão sem vencer.
+    </div>
+  </div>
+
+  <!-- Cards de Resumo (clicáveis para filtrar) -->
+  <div class="pr-kpis">
+    <a href="{{ url_for('prospeccao.painel_prospeccao') }}" class="pr-kpi">
+      <div class="rotulo">Total Analisado</div>
+      <div class="valor">{{ resumo.total }}</div>
+      <div class="sub">Ver fila completa</div>
+    </a>
+    <a href="{{ url_for('prospeccao.painel_prospeccao', prioridade='ALTA') }}" class="pr-kpi pr-kpi-alta">
+      <div class="rotulo">Topo da Fila (P1)</div>
+      <div class="valor">{{ resumo.topo_fila }}</div>
+      <div class="sub">0 contratos · Abordagem direta</div>
+    </a>
+    <a href="{{ url_for('prospeccao.painel_prospeccao', prioridade='MEDIA') }}" class="pr-kpi pr-kpi-media">
+      <div class="rotulo">Meio da Fila (P2)</div>
+      <div class="valor">{{ resumo.meio_fila }}</div>
+      <div class="sub">1–2 contratos · Atuação pontual</div>
+    </a>
+    <a href="{{ url_for('prospeccao.painel_prospeccao', prioridade='BAIXA') }}" class="pr-kpi pr-kpi-baixa">
+      <div class="rotulo">Fim da Fila (P3)</div>
+      <div class="valor">{{ resumo.fim_fila }}</div>
+      <div class="sub">Recorrente · Provável setor interno</div>
+    </a>
+    <a href="{{ url_for('prospeccao.painel_prospeccao', status='Convertido') }}" class="pr-kpi pr-kpi-conv">
+      <div class="rotulo">Convertidos em Cliente</div>
+      <div class="valor">{{ resumo.convertidos }}</div>
+      <div class="sub">Enviados ao CRM</div>
+    </a>
+  </div>
+
+  <!-- Formulário de Análise -->
+  <div class="pr-card">
+    <h3><i class="fa-solid fa-magnifying-glass-chart" style="color: #C2A263;"></i> Analisar 1 CNPJ ou Lista de Prospecção</h3>
+    <form method="POST" action="{{ url_for('prospeccao.analisar_leads') }}" id="formAnalisarLeads">
+      <div class="pr-form-grid">
+        <div>
+          <label for="cnpjs_texto" style="display:block; font-size:0.82rem; font-weight:700; color:#0B2B22; margin-bottom:6px;">
+            Cole 1 CNPJ ou vários CNPJs (um por linha, separados por vírgula ou colados de planilha — até 20 por lote)
+          </label>
+          <textarea
+            id="cnpjs_texto"
+            name="cnpjs_texto"
+            class="pr-textarea"
+            placeholder="Ex.:&#10;12.345.678/0001-90&#10;98765432000110"
+            required
+          ></textarea>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label for="anos_retroativos" style="display:block; font-size:0.82rem; font-weight:700; color:#0B2B22; margin-bottom:6px;">
+              Janela de histórico no PNCP
+            </label>
+            <select id="anos_retroativos" name="anos_retroativos" class="pr-select">
+              <option value="1">Último 1 ano (mais rápido)</option>
+              <option value="2" selected>Últimos 2 anos (recomendado)</option>
+              <option value="3">Últimos 3 anos (mais profundo)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btnAnalisarLeads" class="pr-btn pr-btn-primary" style="width:100%; padding:11px 16px;">
+            <i class="fa-solid fa-bolt"></i> Qualificar e Ordenar Fila
+          </button>
+
+          <div style="font-size:0.74rem; color:#64748B; line-height:1.4;">
+            <i class="fa-regular fa-clock"></i> O PNCP pode levar alguns segundos por CNPJ. Evite fechar a aba durante a consulta.
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Fila de Prospecção Ordenada -->
+  <div class="pr-card">
+    <div class="pr-filtros">
+      <h3 style="margin:0; border:none; padding:0;">
+        <i class="fa-solid fa-list-ol" style="color: #C2A263;"></i>
+        Fila de Prospecção Ordenada ({{ leads | length }})
+      </h3>
+
+      <form method="GET" action="{{ url_for('prospeccao.painel_prospeccao') }}" class="pr-filtros-grupo">
+        <select name="prioridade" class="pr-select" style="width:auto;" onchange="this.form.submit()">
+          <option value="">Todas as prioridades</option>
+          <option value="ALTA" {% if filtro_prioridade == 'ALTA' %}selected{% endif %}>P1 — Topo da Fila (0 contratos)</option>
+          <option value="MEDIA" {% if filtro_prioridade == 'MEDIA' %}selected{% endif %}>P2 — Meio da Fila (Pontual)</option>
+          <option value="BAIXA" {% if filtro_prioridade == 'BAIXA' %}selected{% endif %}>P3 — Fim da Fila (Recorrente)</option>
+          <option value="VERIFICAR" {% if filtro_prioridade == 'VERIFICAR' %}selected{% endif %}>Reconsultar (PNCP oscilou)</option>
+        </select>
+
+        <select name="status" class="pr-select" style="width:auto;" onchange="this.form.submit()">
+          <option value="">Todos os status</option>
+          {% for st in status_opcoes %}
+            <option value="{{ st }}" {% if filtro_status == st %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+        </select>
+
+        {% if filtro_prioridade or filtro_status %}
+          <a href="{{ url_for('prospeccao.painel_prospeccao') }}" class="pr-btn pr-btn-sec pr-btn-xs">Limpar filtros</a>
+        {% endif %}
+      </form>
+    </div>
+
+    {% if not leads %}
+      <div style="text-align:center; padding:36px 16px; color:#64748B;">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:2rem; color:#CBD5E1; margin-bottom:10px; display:block;"></i>
+        Nenhum lead encontrado com os filtros atuais. Cole um ou mais CNPJs acima para iniciar a triagem.
+      </div>
+    {% else %}
+      <div class="pr-table-wrap">
+        <table class="pr-table">
+          <thead>
+            <tr>
+              <th>Prioridade</th>
+              <th>Empresa / CNPJ / CNAE</th>
+              <th>Histórico &amp; Constância PNCP</th>
+              <th>Status Comercial</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lead in leads %}
+              <tr>
+                <td style="width: 170px;">
+                  {% if lead.prioridade_codigo == 'ALTA' %}
+                    <span class="pr-badge pr-badge-alta"><i class="fa-solid fa-arrow-up"></i> P1 · Topo da Fila</span>
+                  {% elif lead.prioridade_codigo == 'MEDIA' %}
+                    <span class="pr-badge pr-badge-media"><i class="fa-solid fa-minus"></i> P2 · Meio da Fila</span>
+                  {% elif lead.prioridade_codigo == 'BAIXA' %}
+                    <span class="pr-badge pr-badge-baixa"><i class="fa-solid fa-arrow-down"></i> P3 · Fim da Fila</span>
+                  {% else %}
+                    <span class="pr-badge pr-badge-verificar"><i class="fa-solid fa-rotate"></i> Reconsultar</span>
+                  {% endif %}
+                  <div style="font-size:0.74rem; color:#475569; margin-top:6px; line-height:1.35;">
+                    {{ lead.recomendacao }}
+                  </div>
+                </td>
+
+                <td style="min-width: 240px;">
+                  <div style="font-weight:700; color:#0B2B22; font-size:0.88rem;">
+                    {{ lead.razao_social }}
+                  </div>
+                  {% if lead.nome_fantasia and lead.nome_fantasia != lead.razao_social %}
+                    <div style="font-size:0.76rem; color:#64748B;">Fantasia: {{ lead.nome_fantasia }}</div>
+                  {% endif %}
+                  <div style="font-size:0.78rem; color:#334155; margin-top:4px;">
+                    <strong>CNPJ:</strong> {{ lead.cnpj_formatado or lead.cnpj }}
+                    {% if lead.uf %} · <strong>UF:</strong> {{ lead.uf }}{% endif %}
+                  </div>
+    {% if lead.cnae_principal_descricao %}
+                    <div style="font-size:0.74rem; color:#475569; margin-top:4px;">
+                      <strong>CNAE:</strong> {{ lead.cnae_principal_codigo }} — {{ lead.cnae_principal_descricao }}
+                    </div>
+                  {% endif %}
+                </td>
+
+                <td style="min-width: 250px;">
+                  <div style="font-weight:700; color:#1E293B;">
+                    {{ lead.constancia_rotulo }}
+                  </div>
+                  {% if lead.total_contratos > 0 %}
+                    <div style="font-size:0.76rem; color:#475569; margin-top:4px;">
+                      <strong>Volume:</strong> {{ moeda_brl(lead.valor_total) }}
+                      · <strong>Órgãos:</strong> {{ lead.orgaos_distintos }}
+                      {% if lead.ultima_data %} · <strong>Último:</strong> {{ lead.ultima_data }}{% endif %}
+                    </div>
+                    <details class="pr-detalhes">
+                      <summary>Ver {{ lead.contratos | length }} contrato(s) localizado(s) no PNCP</summary>
+                      <div class="pr-contratos-box">
+                        {% for c in lead.contratos %}
+                          <div class="pr-contrato-item">
+                            <div>
+                              <strong>{{ c.orgao }}</strong>
+                              {% if c.municipio or c.uf %} ({{ c.municipio }}{% if c.municipio and c.uf %}/{% endif %}{{ c.uf }}){% endif %}
+                            </div>
+                            <div style="color:#475569; margin:2px 0;">
+                              Data: {{ c.data_assinatura or c.data_publicacao or '—' }}
+                              · Valor: <strong>{{ moeda_brl(c.valor_global) }}</strong>
+                              · <a href="{{ c.link_pncp }}" target="_blank" rel="noopener" style="color:#0B2B22; font-weight:700;">Abrir no PNCP</a>
+                            </div>
+                            {% if c.objeto %}
+                              <div style="color:#64748B;">{{ c.objeto[:180] }}{% if c.objeto | length > 180 %}...{% endif %}</div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </details>
+                  {% else %}
+                    <div style="font-size:0.75rem; color:#64748B; margin-top:4px;">
+                      Nenhum contrato vinculado a este CNPJ na janela consultada.
+                    </div>
+                  {% endif %}
+
+                  {% if lead.avisos %}
+                    <div style="margin-top:6px; font-size:0.72rem; color:#B45309; background:#FFFBEB; padding:5px 8px; border-radius:4px; border:1px solid #FDE68A;">
+                      <i class="fa-solid fa-triangle-exclamation"></i> {{ lead.avisos | join(' | ') }}
+                    </div>
+                  {% endif %}
+                </td>
+
+                <td style="min-width: 200px;">
+                  <form method="POST" action="{{ url_for('prospeccao.atualizar_status_lead', lead_id=lead.id) }}" style="display:flex; flex-direction:column; gap:6px;">
+                    <select name="status_prospeccao" class="pr-select" style="padding:5px 8px; font-size:0.78rem;">
+                      {% for st in status_opcoes %}
+                        <option value="{{ st }}" {% if lead.status_prospeccao == st %}selected{% endif %}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                    <input
+                      type="text"
+                      name="observacoes"
+                      class="pr-input"
+                      style="padding:5px 8px; font-size:0.76rem;"
+                      placeholder="Nota rápida (ex.: falei com o sócio)"
+                      value="{{ lead.observacoes or '' }}"
+                    >
+                    <button type="submit" class="pr-btn pr-btn-sec pr-btn-xs">
+                      <i class="fa-solid fa-floppy-disk"></i> Salvar status
+                    </button>
+                  </form>
+                </td>
+
+                <td style="width: 165px;">
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    {% if lead.cliente_convertido_id %}
+                        <a href="{{ url_for('clientes.detalhes_cliente', cliente_id=lead.cliente_convertido_id) }}" target="_blank" rel="noopener" class="pr-btn pr-btn-ouro pr-btn-xs">
+                          <i class="fa-solid fa-user-check"></i> Ver Cliente
+                        </a>
+                      {% else %}
+                        <form method="POST" action="{{ url_for('prospeccao.converter_para_cliente', lead_id=lead.id) }}" target="_blank" rel="noopener">
+                          <button type="submit" class="pr-btn pr-btn-primary pr-btn-xs" style="width:100%;">
+                            <i class="fa-solid fa-user-plus"></i> Cadastrar Cliente
+                          </button>
+                        </form>
+                      {% endif %}
+
+                    <form method="POST" action="{{ url_for('prospeccao.reconsultar_lead', lead_id=lead.id) }}">
+                      <button type="submit" class="pr-btn pr-btn-sec pr-btn-xs" style="width:100%;">
+                        <i class="fa-solid fa-rotate"></i> Reconsultar PNCP
+                      </button>
+                    </form>
+
+	{% set cnpj_busca = lead.cnpj_formatado or lead.cnpj %}
+                    {% set query_google = '"' ~ cnpj_busca ~ '" ("pregão" OR "contrato" OR "ata de registro" OR "licitação")' %}
+                    <a href="https://www.google.com/search?q={{ query_google | urlencode }}"
+                       target="_blank"
+                       rel="noopener"
+                       class="pr-btn pr-btn-sec pr-btn-xs"
+                       style="width:100%;"
+                       title="Buscar contratos em estatais (ex.: CESAN), Diários Oficiais e portais fora do PNCP">
+                      <i class="fa-brands fa-google"></i> Auditar fora do PNCP
+                    </a>
+	
+                    <form method="POST" action="{{ url_for('prospeccao.excluir_lead', lead_id=lead.id) }}" onsubmit="return confirm('Remover este lead da fila de prospecção?');">
+                      <button type="submit" class="pr-btn pr-btn-danger pr-btn-xs" style="width:100%;">
+                        <i class="fa-solid fa-trash"></i> Remover
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('formAnalisarLeads');
+    var btn = document.getElementById('btnAnalisarLeads');
+    if (form && btn) {
+      form.addEventListener('submit', function () {
+        var textoOriginal = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Consultando PNCP...';
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.innerHTML = textoOriginal;
+        }, 1200);
+      });
+    }
+  })();
+</script>
+{% endblock %}
