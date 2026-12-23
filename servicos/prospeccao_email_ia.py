@@ -2,10 +2,11 @@
 """
 Motor de Triagem Rápida, Validação MX e Geração de E-mails Consultivos (Sniper B2B).
 
-Modo direto (sem leitura de site, sem cruzamento PNCP e sem menção a CNAE):
-- Evita lentidão na triagem em lote.
-- Evita erros de CNAE divergente.
-- Varia automaticamente entre 5 ângulos consultivos (AIDA leve) tanto na IA quanto no fallback.
+Modo direto (sem IA na redação de rascunhos, sem leitura de site, sem cruzamento PNCP e sem menção a CNAE):
+- Triagem em lote instantânea e sem consumo de tokens.
+- Evita erros de CNAE divergente ou menções indevidas a dados de mercado.
+- Varia automaticamente entre 5 ângulos consultivos (AIDA leve).
+- Mantém fila gratuita (Gemini -> Groq -> OpenRouter) apenas para classificar respostas IMAP.
 """
 
 import collections
@@ -86,9 +87,13 @@ TERMOS_CONTABILIDADE = (
 )
 
 MODELOS_GEMINI = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
 ]
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELO_PADRAO = "openai/gpt-oss-120b"
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_MODELO_PADRAO = "openrouter/free"
@@ -216,10 +221,11 @@ def _extrair_json_texto(texto):
 
 
 def chamar_ia_json(prompt_texto, system_instruction="", temperatura=0.65):
-    """Chama Gemini (com fallback entre modelos e OpenRouter) devolvendo dict JSON."""
+    """Chama Gemini -> Groq -> OpenRouter devolvendo dict JSON."""
     api_key = _obter_chave_config("GEMINI_API_KEY")
     ultimo_erro = None
 
+    # 1) Gemini
     if genai is not None and api_key and api_key != "COLE_SUA_CHAVE_AIZA_AQUI":
         client = genai.Client(api_key=api_key)
         cfg = types.GenerateContentConfig(
@@ -240,20 +246,55 @@ def chamar_ia_json(prompt_texto, system_instruction="", temperatura=0.65):
                 except Exception as exc:
                     ultimo_erro = exc
                     msg = str(exc).upper()
-                    if "404" in msg or "NOT_FOUND" in msg:
+                    if "404" in msg or "NOT_FOUND" in msg or "429" in msg or "RESOURCE_EXHAUSTED" in msg:
                         break
-                    if ("503" in msg or "429" in msg or "OVERLOADED" in msg) and tentativa == 0:
+                    if ("503" in msg or "OVERLOADED" in msg or "UNAVAILABLE" in msg) and tentativa == 0:
                         time.sleep(1.0)
                         continue
                     break
 
+    # 2) Groq (fallback gratuito e rápido)
+    groq_key = _obter_chave_config("GROQ_API_KEY")
+    groq_model = _obter_chave_config("GROQ_MODEL", GROQ_MODELO_PADRAO)
+    if groq_key:
+        try:
+            headers = {
+                "Authorization": f"Bearer {groq_key}",
+                "Content-Type": "application/json",
+            }
+            payload = {
+                "model": groq_model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            system_instruction
+                            or "Responda exclusivamente em JSON puro e válido, sem markdown."
+                        ),
+                    },
+                    {"role": "user", "content": prompt_texto},
+                ],
+                "temperature": temperatura,
+            }
+            resp = requests.post(GROQ_URL, headers=headers, json=payload, timeout=35)
+            if resp.status_code == 200:
+                dados = resp.json()
+                escolhas = dados.get("choices") or []
+                if escolhas:
+                    msg_content = (escolhas[0].get("message") or {}).get("content") or ""
+                    return _extrair_json_texto(msg_content)
+            ultimo_erro = RuntimeError(f"Groq HTTP {resp.status_code}")
+        except Exception as exc_groq:
+            ultimo_erro = exc_groq
+
+    # 3) OpenRouter (segundo fallback gratuito)
     or_key = _obter_chave_config("OPENROUTER_API_KEY")
     or_model = _obter_chave_config("OPENROUTER_MODEL", OPENROUTER_MODELO_PADRAO)
     if or_key and or_key != "COLE_SUA_CHAVE_OPENROUTER_AQUI":
         headers = {
             "Authorization": f"Bearer {or_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "http://127.0.0.1:5000",
+            "HTTP-Referer": "https://palmeiralicita.com.br",
             "X-Title": "Palmeira Licita CRM",
         }
         payload = {
@@ -495,7 +536,7 @@ def validar_dominio_mx(dominio):
 
 
 # =============================================================================
-# 4. GERADOR DE CADÊNCIA CONSULTIVA COM 5 VARIAÇÕES REAIS (SEM CNAE / SEM PNCP)
+# 4. GERADOR DE CADÊNCIA CONSULTIVA COM 5 VARIAÇÕES REAIS (SEM IA / SEM CNAE / SEM PNCP)
 # =============================================================================
 
 def _montar_cadencia_fallback(nome_socio, nome_empresa, municipio="", angulo_idx=0):
@@ -624,16 +665,21 @@ def gerar_cadencia_emails(
     nome_socio="",
     nome_remetente="Palmeira Licita",
     indice_lote=None,
+    usar_ia=False,
 ):
     """
-    Gera Assunto + 3 Toques em texto puro usando AIDA leve com variação real de ângulo.
-    NÃO menciona CNAE, NÃO menciona valores/números do PNCP e NÃO coloca assinatura duplicada.
+    Gera Assunto + 3 Toques em texto puro usando AIDA leve com variação real de 5 ângulos.
+    Por padrão (usar_ia=False), gera instantaneamente sem chamar IA, sem mencionar CNAE
+    e sem citar dados/valores de mercado.
     """
     nome_empresa = (empresa_dict.get("nome_fantasia") or empresa_dict.get("razao_social") or "sua empresa").strip()
     municipio = (empresa_dict.get("municipio") or "").strip().title()
     angulo_idx = _escolher_indice_angulo(empresa_dict, indice_lote=indice_lote)
-    angulo = ANGULOS_AIDA[angulo_idx]
 
+    if not usar_ia:
+        return _montar_cadencia_fallback(nome_socio, nome_empresa, municipio, angulo_idx=angulo_idx)
+
+    angulo = ANGULOS_AIDA[angulo_idx]
     prompt = f"""
 Escreva uma cadência de 3 e-mails B2B em português do Brasil para prospecção consultiva da {nome_remetente} (assessoria em licitações públicas).
 
@@ -915,7 +961,7 @@ def processar_lote_triagem(
     nome_remetente="Palmeira Licita",
 ):
     """
-    Triagem rápida (modo direto com variação de ângulos):
+    Triagem rápida (modo direto sem IA, com variação de 5 ângulos):
     1. Seleciona PMEs Ouro (barrando contabilidades)
     2. Valida DNS/MX do domínio
     3. Gera cadência de 3 toques consultivos com ângulo distinto por empresa
@@ -967,13 +1013,14 @@ def processar_lote_triagem(
             )
             continue
 
-        # 2. Geração rápida da cadência consultiva com ângulo distinto
+        # 2. Geração instantânea da cadência consultiva (sem IA) com ângulo distinto
         nome_socio = extrair_primeiro_nome_socio(emp.get("socios_qsa"))
         cadencia = gerar_cadencia_emails(
             empresa_dict=emp,
             nome_socio=nome_socio,
             nome_remetente=nome_remetente,
             indice_lote=idx_lote,
+            usar_ia=False,
         )
 
         # 3. Grava metadados e cria rascunho na fila de aprovação

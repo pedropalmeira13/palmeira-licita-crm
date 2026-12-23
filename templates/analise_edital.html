@@ -3,2223 +3,1232 @@
 {% block content %}
 
 <style>
-    /* =========================================================
-       ESTILOS DA PÁGINA
-       ========================================================= */
+  /* =========================================================
+     ESTILOS DA PÁGINA (TELA)
+     ========================================================= */
 
-    .analise-container {
-        padding: 20px;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
+  .analise-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
 
+  .analise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .analise-header h2 {
+    font-family: 'Cinzel', serif;
+    color: #0B2B22;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
+  .btn-pdf {
+    background: #0B2B22;
+    color: #C2A263;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+  }
+
+  .btn-pdf:hover {
+    opacity: 0.92;
+  }
+
+  .upload-panel {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .upload-panel h3 {
+    color: #0B2B22;
+    margin-bottom: 10px;
+  }
+
+  .upload-panel p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .upload-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .upload-controls input[type="file"] {
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    background: #f9f9f9;
+    width: 300px;
+  }
+
+  .btn-analisar {
+    background: #0B2B22;
+    color: #C2A263;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .resultado {
+    border-top: 4px solid #C2A263;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  .resultado-header {
+    background: #0B2B22;
+    padding: 20px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .resultado-header h3 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    color: #C2A263;
+  }
+
+  .resultado-body {
+    padding: 24px;
+  }
+
+  .secao {
+    margin-bottom: 24px;
+  }
+
+  .secao-titulo {
+    background: #0B2B22;
+    color: #C2A263;
+    padding: 10px 15px;
+    border-radius: 5px 5px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: 0.98rem;
+    letter-spacing: 0.3px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .campo {
+    background: #f8f9fa;
+    padding: 12px 14px;
+    border-radius: 5px;
+    border-left: 4px solid #0B2B22;
+  }
+
+  .campo strong {
+    color: #0B2B22;
+    font-size: 0.76rem;
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .campo span {
+    color: #333;
+    line-height: 1.45;
+    font-size: 0.88rem;
+  }
+
+  .lista-box {
+    background: #f8f9fa;
+    padding: 13px 15px;
+    border-radius: 5px;
+    border-left: 4px solid #C2A263;
+  }
+
+  .lista-box ul {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+  }
+
+  .lista-box li {
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .lista-vazia {
+    color: #777;
+    font-style: italic;
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .risco-box {
+    background: #fff5f5;
+    border: 1px solid #ffcaca;
+    border-left: 4px solid #e74c3c;
+    padding: 13px 15px;
+    border-radius: 5px;
+  }
+
+  .risco-box strong {
+    color: #c0392b;
+  }
+
+  .risco-box ul,
+  .atencao-box ul {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+  }
+
+  .risco-box li,
+  .atencao-box li {
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #333;
+  }
+
+  .atencao-box {
+    background: #fffbf0;
+    border: 1px solid #ffeeba;
+    border-left: 4px solid #f39c12;
+    padding: 13px 15px;
+    border-radius: 5px;
+  }
+
+  .atencao-box strong {
+    color: #b9770e;
+  }
+
+  .matriz-box {
+    background: #f4f7f5;
+    border: 1px solid #d9e3dc;
+    border-left: 5px solid #0B2B22;
+    padding: 16px;
+    border-radius: 5px;
+  }
+
+  .matriz-box h4 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: #0B2B22;
+  }
+
+  .badge-info {
+    display: inline-block;
+    background: #C2A263;
+    color: #0B2B22;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .document-header,
+  .print-footer {
+    display: none;
+  }
+
+  /* =========================================================
+     RESPONSIVIDADE (TELA)
+     ========================================================= */
+
+  @media screen and (max-width: 850px) {
     .analise-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 20px;
-        margin-bottom: 24px;
+      flex-direction: column;
     }
 
-    .analise-header h2 {
-        font-family: 'Cinzel', serif;
-        color: #0B2B22;
-        margin-top: 10px;
-        margin-bottom: 6px;
-    }
-
-    .btn-pdf {
-        background: #0B2B22;
-        color: #d4af37;
-        border: none;
-        padding: 11px 18px;
-        border-radius: 5px;
-        font-weight: bold;
-        cursor: pointer;
-        white-space: nowrap;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.12);
-    }
-
-    .btn-pdf:hover {
-        opacity: 0.92;
-    }
-
-    .upload-panel {
-        background: #fff;
-        border-radius: 8px;
-        padding: 30px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        border: 1px solid #e0e0e0;
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .upload-panel h3 {
-        color: #0B2B22;
-        margin-bottom: 10px;
-    }
-
-    .upload-panel p {
-        color: #666;
-        font-size: 0.9rem;
-        margin-bottom: 20px;
+    .grid-2,
+    .grid-3 {
+      grid-template-columns: 1fr;
     }
 
     .upload-controls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 15px;
+      flex-direction: column;
     }
 
     .upload-controls input[type="file"] {
-        padding: 10px;
-        border: 1px dashed #ccc;
-        border-radius: 4px;
-        background: #f9f9f9;
-        width: 300px;
-    }
-
-    .btn-analisar {
-        background: #0B2B22;
-        color: #d4af37;
-        border: none;
-        padding: 12px 25px;
-        border-radius: 4px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .resultado {
-        border-top: 4px solid #d4af37;
-        border-radius: 8px;
-        background: #fff;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        overflow: hidden;
+      width: 100%;
+      max-width: 350px;
     }
 
     .resultado-header {
-        background: #0B2B22;
-        padding: 20px;
-        color: #fff;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* =========================================================
+     IMPRESSÃO / PDF EXECUTIVO (A4 RETRATO COMPACTO)
+     ========================================================= */
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm 12mm 11mm;
     }
 
-    .resultado-header h3 {
-        margin: 0;
-        font-family: 'Cinzel', serif;
-        color: #d4af37;
+    html, body {
+      background: #fff !important;
+      color: #222 !important;
+      font-size: 8.5pt !important;
+      line-height: 1.35 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Oculta elementos de navegação e controles de tela */
+    .no-print,
+    nav,
+    header,
+    footer,
+    .sidebar,
+    .top-header,
+    .analise-header,
+    .upload-panel,
+    .btn-pdf {
+      display: none !important;
+    }
+
+    .main-content,
+    .analise-container {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+
+    /* Cabeçalho executivo da Palmeira Licita */
+    .document-header {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      background: #0B2B22 !important;
+      color: #fff !important;
+      padding: 12px 16px !important;
+      border-bottom: 3px solid #C2A263 !important;
+      border-radius: 5px 5px 0 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    .document-header .marca {
+      font-family: 'Cinzel', serif;
+      font-size: 14pt;
+      font-weight: bold;
+      color: #C2A263 !important;
+      letter-spacing: 0.8px;
+    }
+
+    .document-header .subtitulo {
+      font-size: 8pt;
+      color: #F8F6F0 !important;
+      margin-top: 2px;
+    }
+
+    .document-header .doc-cliente {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #F8F6F0 !important;
+    }
+
+    .document-header .doc-cliente strong {
+      display: block;
+      color: #C2A263 !important;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+    }
+
+    .resultado {
+      box-shadow: none !important;
+      border: 1px solid #d5dbd7 !important;
+      border-top: none !important;
+      border-radius: 0 0 5px 5px !important;
+      overflow: visible !important;
+    }
+
+    .resultado-header {
+      display: none !important;
     }
 
     .resultado-body {
-        padding: 24px;
+      padding: 12px 14px !important;
     }
 
     .secao {
-        margin-bottom: 24px;
-        page-break-inside: avoid;
+      margin-bottom: 12px !important;
+      page-break-inside: auto !important;
+      break-inside: auto !important;
     }
 
     .secao-titulo {
-        background: #0B2B22;
-        color: #d4af37;
-        padding: 11px 15px;
-        border-radius: 5px 5px 0 0;
-        font-family: 'Cinzel', serif;
-        font-size: 1rem;
+      background: #0B2B22 !important;
+      color: #C2A263 !important;
+      padding: 6px 10px !important;
+      font-size: 9pt !important;
+      border-radius: 3px !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
     }
 
+    /* Mantém grade compacta de 2 e 3 colunas no PDF */
     .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 7px !important;
+      margin-top: 7px !important;
     }
 
     .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 15px;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr 1fr !important;
+      gap: 7px !important;
+      margin-top: 7px !important;
     }
 
-    .campo {
-        background: #f8f9fa;
-        padding: 14px;
-        border-radius: 5px;
-        border-left: 4px solid #0B2B22;
-        page-break-inside: avoid;
+    .campo,
+    .lista-box,
+    .risco-box,
+    .atencao-box,
+    .matriz-box {
+      padding: 7px 9px !important;
+      border-radius: 3px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
     }
 
     .campo strong {
-        color: #0B2B22;
-        font-size: 0.78rem;
-        display: block;
-        margin-bottom: 5px;
-        text-transform: uppercase;
+      font-size: 6.8pt !important;
+      margin-bottom: 2px !important;
     }
 
-    .campo span {
-        color: #333;
-        line-height: 1.5;
-        font-size: 0.9rem;
+    .campo span,
+    .lista-box li,
+    .risco-box li,
+    .atencao-box li,
+    .matriz-box p {
+      font-size: 8pt !important;
+      line-height: 1.3 !important;
     }
 
-    .lista-box {
-        background: #f8f9fa;
-        padding: 15px;
-        border-radius: 5px;
-        border-left: 4px solid #d4af37;
-        page-break-inside: avoid;
+    .lista-box ul,
+    .risco-box ul,
+    .atencao-box ul {
+      margin: 4px 0 0 0 !important;
+      padding-left: 14px !important;
     }
 
-    .lista-box ul {
-        margin: 8px 0 0 0;
-        padding-left: 20px;
+    .lista-box li,
+    .risco-box li,
+    .atencao-box li {
+      margin-bottom: 2px !important;
     }
 
-    .lista-box li {
-        margin-bottom: 7px;
-        color: #333;
-        font-size: 0.9rem;
-        line-height: 1.45;
-    }
-
-    .lista-vazia {
-        color: #777;
-        font-style: italic;
-        font-size: 0.88rem;
-    }
-
-    .risco-box {
-        background: #fff5f5;
-        border: 1px solid #ffcaca;
-        border-left: 4px solid #e74c3c;
-        padding: 15px;
-        border-radius: 5px;
-        page-break-inside: avoid;
-    }
-
-    .risco-box strong {
-        color: #c0392b;
-    }
-
-    .atencao-box {
-        background: #fffbf0;
-        border: 1px solid #ffeeba;
-        border-left: 4px solid #f39c12;
-        padding: 15px;
-        border-radius: 5px;
-        page-break-inside: avoid;
-    }
-
-    .atencao-box strong {
-        color: #d68910;
-    }
-
-    .matriz-box {
-        background: #f4f7f5;
-        border: 1px solid #d9e3dc;
-        border-left: 5px solid #0B2B22;
-        padding: 18px;
-        border-radius: 5px;
-        page-break-inside: avoid;
-    }
-
-    .matriz-box h4 {
-        margin-top: 0;
-        color: #0B2B22;
-    }
-
-    .badge-info {
-        display: inline-block;
-        background: #e8eee9;
-        color: #0B2B22;
-        padding: 5px 9px;
-        border-radius: 15px;
-        font-size: 0.75rem;
-        font-weight: bold;
-    }
-
-    .document-header {
-        display: none;
-    }
-
-    /* =========================================================
-       RESPONSIVIDADE
-       ========================================================= */
-
-    @media (max-width: 850px) {
-        .analise-header {
-            flex-direction: column;
-        }
-
-        .grid-2,
-        .grid-3 {
-            grid-template-columns: 1fr;
-        }
-
-        .upload-controls {
-            flex-direction: column;
-        }
-
-        .upload-controls input[type="file"] {
-            width: 100%;
-            max-width: 350px;
-        }
-
-        .resultado-header {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-    }
-
-  /* =========================================================
-       IMPRESSÃO / PDF
-       ========================================================= */
-
-    @media print {
-
-        @page {
-            size: A4 landscape; /* Força o modo apresentação/paisagem */
-            margin: 10mm 15mm 15mm 15mm;
-        }
-
-        body {
-            background: #fff !important;
-            color: #222 !important;
-            font-size: 10pt;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-        }
-
-        /* AQUI ENTRA A MÁGICA PARA SUMIR COM O MENU */
-        .no-print,
-        nav,
-        header,
-        footer,
-        .sidebar, 
-        .top-header,
-        .upload-panel,
-        .analise-header > div:first-child a,
-        .btn-pdf {
-            display: none !important;
-        }
-
-        /* GARANTE QUE O RELATÓRIO OCUPE A TELA TODA SEM O MENU */
-        .main-content {
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
-        }
-
-        .document-header {
-            display: block;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #C2A263;
-        }
-
-        .document-header .marca {
-            font-family: 'Cinzel', serif;
-            font-size: 18pt;
-            font-weight: bold;
-            color: #0B2B22;
-        }
-
-        .document-header .subtitulo {
-            font-size: 8pt;
-            color: #666;
-            margin-top: 3px;
-        }
-
-        .analise-container {
-            padding: 0 !important;
-            max-width: none !important;
-            margin: 0 !important;
-        }
-
-        .resultado {
-            box-shadow: none !important;
-            border: 1px solid #ddd !important;
-            border-top: 4px solid #C2A263 !important;
-        }
-
-        .resultado-header {
-            background: #0B2B22 !important;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        .secao-titulo {
-            background: #0B2B22 !important;
-            color: #d4af37 !important;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        .campo,
-        .lista-box,
-        .risco-box,
-        .atencao-box,
-        .matriz-box {
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        .secao {
-            page-break-inside: avoid;
-        }
-
-        .campo {
-            page-break-inside: avoid;
-        }
-
-        ul {
-            page-break-inside: avoid;
-        }
-
-        .print-footer {
-            display: block !important;
-            margin-top: 25px;
-            padding-top: 8px;
-            border-top: 1px solid #ccc;
-            font-size: 7.5pt;
-            color: #777;
-            text-align: center;
-        }
+    .veredito-box {
+      padding: 10px 12px !important;
+      margin-bottom: 12px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
     }
 
     .print-footer {
-        display: none;
+      display: block !important;
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #C2A263;
+      font-size: 7.5pt;
+      color: #555;
+      text-align: center;
     }
+  }
 </style>
 
 
 <div class="analise-container">
 
-    <!-- =====================================================
-         CABEÇALHO
-         ===================================================== -->
+  <!-- =====================================================
+       CABEÇALHO (TELA)
+       ===================================================== -->
+  <div class="analise-header no-print">
+    <div>
+      <a
+        href="{{ url_for('clientes.detalhes_cliente', cliente_id=cliente.id) }}"
+        style="color: #666; text-decoration: none; font-size: 0.85rem;"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+        Voltar para Cliente
+      </a>
 
-    <div class="analise-header">
+      <h2>
+        <i class="fa-solid fa-robot" style="color: #C2A263;"></i>
+        Inteligência Artificial: Leitura de Edital
+      </h2>
 
-        <div>
-            <a
-                href="{{ url_for('clientes.detalhes_cliente', cliente_id=cliente.id) }}"
-                style="color: #666; text-decoration: none; font-size: 0.85rem;"
-                class="no-print"
-            >
-                <i class="fa-solid fa-arrow-left"></i>
-                Voltar para Cliente
-            </a>
-
-            <h2>
-                <i class="fa-solid fa-robot" style="color: #d4af37;"></i>
-                Inteligência Artificial: Leitura de Edital
-            </h2>
-
-            <p style="color: #555; margin: 0;">
-                Cliente:
-                <strong>{{ cliente.nome }}</strong>
-            </p>
-        </div>
-
-        {% if resultado_ia %}
-        <div class="no-print">
-            <button
-                type="button"
-                class="btn-pdf"
-                onclick="exportarPDF()"
-            >
-                <i class="fa-solid fa-file-pdf"></i>
-                Salvar relatório em PDF
-            </button>
-        </div>
-        {% endif %}
-
+      <p style="color: #555; margin: 0;">
+        Cliente:
+        <strong>{{ cliente.nome }}</strong>
+      </p>
     </div>
 
-
-    <!-- =====================================================
-         CABEÇALHO EXCLUSIVO DO DOCUMENTO IMPRESSO
-         ===================================================== -->
-
     {% if resultado_ia %}
-    <div class="document-header">
-
-        <div class="marca">
-            PALMEIRA LICITA
-        </div>
-
-        <div class="subtitulo">
-            Inteligência em Licitações • Relatório de Análise de Edital
-        </div>
-
-        <div class="subtitulo">
-            Cliente: {{ cliente.nome }}
-        </div>
-
+    <div>
+      <button type="button" class="btn-pdf" onclick="exportarPDF()">
+        <i class="fa-solid fa-file-pdf"></i>
+        Salvar relatório em PDF
+      </button>
     </div>
     {% endif %}
+  </div>
 
 
-    <!-- =====================================================
-         ÁREA DE UPLOAD
-         ===================================================== -->
+  <!-- =====================================================
+       ÁREA DE UPLOAD (TELA)
+       ===================================================== -->
+  <div class="upload-panel no-print">
+    <i class="fa-regular fa-file-pdf" style="font-size: 3rem; color: #e74c3c; margin-bottom: 15px;"></i>
+    <h3>Envie o Edital em PDF</h3>
+    <p>
+      A Inteligência Artificial fará a leitura do documento e estruturará
+      as exigências, riscos, qualificações e informações necessárias para a Matriz Go/No-Go.
+    </p>
 
-    <div class="upload-panel no-print">
+    <form method="POST" enctype="multipart/form-data" onsubmit="mostrarCarregamento()">
+      <div class="upload-controls">
+        <input type="file" name="arquivo_pdf" accept=".pdf" required>
+        <button type="submit" id="btn-analisar" class="btn-analisar">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Analisar com IA
+        </button>
+      </div>
+    </form>
 
-        <i
-            class="fa-regular fa-file-pdf"
-            style="font-size: 3rem; color: #e74c3c; margin-bottom: 15px;"
-        ></i>
-
-        <h3>
-            Envie o Edital em PDF
-        </h3>
-
-        <p>
-            O Gemini fará a leitura do documento e estruturará
-            as exigências, riscos, qualificações e informações
-            necessárias para a Matriz Go/No-Go.
-        </p>
-
-        <form
-            method="POST"
-            enctype="multipart/form-data"
-            onsubmit="mostrarCarregamento()"
-        >
-
-            <div class="upload-controls">
-
-                <input
-                    type="file"
-                    name="arquivo_pdf"
-                    accept=".pdf"
-                    required
-                >
-
-                <button
-                    type="submit"
-                    id="btn-analisar"
-                    class="btn-analisar"
-                >
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    Analisar com IA
-                </button>
-
-            </div>
-
-        </form>
+    <div id="loading-ia" style="display: none; margin-top: 20px;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #0B2B22;"></i>
+      <p style="margin-top: 10px; color: #0B2B22; font-weight: bold;">
+        A Inteligência Artificial está lendo o edital. Aguarde alguns segundos...
+      </p>
+    </div>
+  </div>
 
 
-        <div
-            id="loading-ia"
-            style="display: none; margin-top: 20px;"
-        >
+  <!-- =====================================================
+       RESULTADO
+       ===================================================== -->
+  {% if resultado_ia %}
 
-            <i
-                class="fa-solid fa-circle-notch fa-spin"
-                style="font-size: 2rem; color: #0B2B22;"
-            ></i>
+  <!-- CABEÇALHO EXCLUSIVO DO PDF IMPRESSO -->
+  <div class="document-header">
+    <div>
+      <div class="marca">PALMEIRA LICITA</div>
+      <div class="subtitulo">Inteligência Estratégica em Licitações • Relatório Técnico de Edital</div>
+    </div>
+    <div class="doc-cliente">
+      <strong>Cliente Analisado</strong>
+      {{ cliente.nome }}
+    </div>
+  </div>
 
-            <p
-                style="
-                    margin-top: 10px;
-                    color: #0B2B22;
-                    font-weight: bold;
-                "
-            >
-                A Inteligência Artificial está lendo o edital.
-                Aguarde alguns segundos...
-            </p>
+  <div class="resultado">
 
+    <!-- CABEÇALHO DO RESULTADO (TELA) -->
+    <div class="resultado-header">
+      <div>
+        <h3>Relatório de Análise do Edital</h3>
+        <div style="font-size: 0.8rem; color: #ddd; margin-top: 6px;">
+          Análise estruturada por Inteligência Artificial
         </div>
-
+      </div>
+      <span class="badge-info">EXTRAÇÃO TÉCNICA</span>
     </div>
 
+    <div class="resultado-body">
 
-    <!-- =====================================================
-         RESULTADO
-         ===================================================== -->
+      <!-- =================================================
+           RESUMO DA MATRIZ GO/NO-GO (NO TOPO DO RELATÓRIO)
+           ================================================= -->
+      {% if matriz_decisao %}
+      <div class="veredito-box" style="margin-bottom: 20px;">
+        {% if matriz_decisao.red %}
+        <div style="background: #fff5f5; border: 1px solid #ffcaca; border-left: 6px solid #e74c3c; padding: 14px 18px; border-radius: 6px;">
+          <h4 style="color: #c0392b; margin-top: 0; margin-bottom: 4px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-ban"></i> VEREDITO: NO-GO (Risco Severo)
+          </h4>
+          <p style="margin: 0; color: #333; font-size: 0.9rem;">
+            Foram detectadas <strong>{{ matriz_decisao.red|length }} restrições severas</strong> que inviabilizam a participação direta. Veja os detalhes na Seção 16 abaixo.
+          </p>
+        </div>
+        {% elif matriz_decisao.yellow %}
+        <div style="background: #fffbf0; border: 1px solid #ffeeba; border-left: 6px solid #f39c12; padding: 14px 18px; border-radius: 6px;">
+          <h4 style="color: #b9770e; margin-top: 0; margin-bottom: 4px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-triangle-exclamation"></i> VEREDITO: ATENÇÃO (Ir com Cuidado / Ajustar)
+          </h4>
+          <p style="margin: 0; color: #333; font-size: 0.9rem;">
+            O edital exige cautela. Existem <strong>{{ matriz_decisao.yellow|length }} pontos de atenção</strong> mapeados pelo motor. Veja os detalhes na Seção 16 abaixo.
+          </p>
+        </div>
+        {% elif matriz_decisao.green %}
+        <div style="background: #eef7f0; border: 1px solid #d4ebd9; border-left: 6px solid #27ae60; padding: 14px 18px; border-radius: 6px;">
+          <h4 style="color: #27ae60; margin-top: 0; margin-bottom: 4px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-check-circle"></i> VEREDITO: GO (Aderente)
+          </h4>
+          <p style="margin: 0; color: #333; font-size: 0.9rem;">
+            Os parâmetros estão alinhados com o perfil do cliente. Foram validadas <strong>{{ matriz_decisao.green|length }} condições favoráveis</strong>.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
 
-    {% if resultado_ia %}
 
-    <div class="resultado">
+      <!-- =================================================
+           01. IDENTIFICAÇÃO DA LICITAÇÃO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">01. Identificação da Licitação</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Órgão / Entidade</strong><span>{{ resultado_ia.identificacao.orgao_entidade }}</span></div>
+          <div class="campo"><strong>Unidade Compradora</strong><span>{{ resultado_ia.identificacao.unidade_compradora }}</span></div>
+          <div class="campo"><strong>Modalidade</strong><span>{{ resultado_ia.identificacao.modalidade }}</span></div>
+          <div class="campo"><strong>Nº da Licitação</strong><span>{{ resultado_ia.identificacao.numero_licitacao }}</span></div>
+          <div class="campo"><strong>Nº do Processo</strong><span>{{ resultado_ia.identificacao.numero_processo }}</span></div>
+          <div class="campo"><strong>Tipo de Contratação</strong><span>{{ resultado_ia.identificacao.tipo_contratacao }}</span></div>
+          <div class="campo"><strong>Modo de Disputa</strong><span>{{ resultado_ia.identificacao.modo_disputa }}</span></div>
+          <div class="campo"><strong>Registro de Preços</strong><span>{{ resultado_ia.identificacao.registro_preco }}</span></div>
+          <div class="campo"><strong>Amparo Legal</strong><span>{{ resultado_ia.identificacao.amparo_legal }}</span></div>
+          <div class="campo"><strong>Localidade</strong><span>{{ resultado_ia.identificacao.localidade }}</span></div>
+          <div class="campo"><strong>Data de Publicação</strong><span>{{ resultado_ia.identificacao.data_publicacao }}</span></div>
+          <div class="campo"><strong>Data da Sessão</strong><span>{{ resultado_ia.identificacao.data_sessao }}</span></div>
+        </div>
+      </div>
 
-        <!-- CABEÇALHO DO RESULTADO -->
 
-        <div class="resultado-header">
+      <!-- =================================================
+           02. OBJETO E CONTRATAÇÃO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">02. Objeto e Contratação</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+          <div class="campo"><strong>Ramo e Tipo de Contratação</strong><span>{{ resultado_ia.objeto.ramo_e_tipo }}</span></div>
+          <div class="campo"><strong>Resumo do Objeto</strong><span>{{ resultado_ia.objeto.resumo_objeto }}</span></div>
+          <div class="campo"><strong>Descrição Detalhada</strong><span>{{ resultado_ia.objeto.descricao_detalhada }}</span></div>
+          <div class="grid-3">
+            <div class="campo"><strong>Tipo de Fornecimento</strong><span>{{ resultado_ia.objeto.tipo_fornecimento }}</span></div>
+            <div class="campo"><strong>Serviço Continuado</strong><span>{{ resultado_ia.objeto.servico_continuado }}</span></div>
+            <div class="campo"><strong>Vigência Contratual</strong><span>{{ resultado_ia.objeto.vigencia_contratual }}</span></div>
+          </div>
+        </div>
+      </div>
 
-            <div>
 
-                <h3>
-                    Relatório de Análise do Edital
-                </h3>
+      <!-- =================================================
+           03. VALORES E QUANTIDADES
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">03. Valores e Quantidades</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Valor Estimado Global</strong><span>{{ resultado_ia.valores_e_quantidades.valor_estimado_global }}</span></div>
+          <div class="campo"><strong>Valor Máximo</strong><span>{{ resultado_ia.valores_e_quantidades.valor_maximo }}</span></div>
+          <div class="campo"><strong>Quantidade Total</strong><span>{{ resultado_ia.valores_e_quantidades.quantidade_total }}</span></div>
+          <div class="campo"><strong>Unidade de Medida</strong><span>{{ resultado_ia.valores_e_quantidades.unidades_medida }}</span></div>
+          <div class="campo"><strong>Valores Unitários</strong><span>{{ resultado_ia.valores_e_quantidades.valores_unitarios }}</span></div>
+          <div class="campo"><strong>Quantidades por Item</strong><span>{{ resultado_ia.valores_e_quantidades.quantidades_por_item }}</span></div>
+        </div>
+      </div>
 
-                <div
-                    style="
-                        font-size: 0.8rem;
-                        color: #ddd;
-                        margin-top: 6px;
-                    "
-                >
-                    Análise estruturada por Inteligência Artificial
-                </div>
 
+      <!-- =================================================
+           04. PRAZOS
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">04. Prazos</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Prazo de Entrega</strong><span>{{ resultado_ia.prazos.prazo_entrega }}</span></div>
+          <div class="campo"><strong>Prazo de Execução</strong><span>{{ resultado_ia.prazos.prazo_execucao }}</span></div>
+          <div class="campo"><strong>Início</strong><span>{{ resultado_ia.prazos.prazo_inicio }}</span></div>
+          <div class="campo"><strong>Vigência</strong><span>{{ resultado_ia.prazos.vigencia }}</span></div>
+          <div class="campo"><strong>Validade da Proposta</strong><span>{{ resultado_ia.prazos.prazo_validade_proposta }}</span></div>
+          <div class="campo"><strong>Outros Prazos</strong><span>{{ resultado_ia.prazos.outros_prazos_relevantes }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           05. LOCAL DE EXECUÇÃO E LOGÍSTICA
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">05. Local de Execução e Logística</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Município</strong><span>{{ resultado_ia.local_execucao.municipio }}</span></div>
+          <div class="campo"><strong>UF</strong><span>{{ resultado_ia.local_execucao.uf }}</span></div>
+          <div class="campo"><strong>Região</strong><span>{{ resultado_ia.local_execucao.regiao }}</span></div>
+          <div class="campo"><strong>Endereço</strong><span>{{ resultado_ia.local_execucao.endereco }}</span></div>
+          <div class="campo"><strong>Presença Local</strong><span>{{ resultado_ia.local_execucao.exige_presenca_local }}</span></div>
+          <div class="campo"><strong>Estabelecimento Local</strong><span>{{ resultado_ia.local_execucao.exige_estabelecimento_local }}</span></div>
+          <div class="campo"><strong>Distância / Raio</strong><span>{{ resultado_ia.local_execucao.distancia_ou_raio }}</span></div>
+          <div class="campo"><strong>Condições de Deslocamento</strong><span>{{ resultado_ia.local_execucao.condicoes_deslocamento }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           06. QUALIFICAÇÃO TÉCNICA
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">06. Qualificação Técnica</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+          <div class="campo">
+            <strong>Exige Qualificação Técnica?</strong>
+            <span>{{ resultado_ia.habilitacao_tecnica.exige_qualificacao_tecnica }}</span>
+          </div>
+
+          <div class="lista-box">
+            <strong style="color:#0B2B22;">Atestados Exigidos</strong>
+            {% if resultado_ia.habilitacao_tecnica.atestados_exigidos %}
+              {% if resultado_ia.habilitacao_tecnica.atestados_exigidos is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.habilitacao_tecnica.atestados_exigidos }}</p>
+              {% else %}
+                <ul>
+                  {% for item in resultado_ia.habilitacao_tecnica.atestados_exigidos %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% else %}
+              <div class="lista-vazia">Nenhum atestado específico localizado.</div>
+            {% endif %}
+          </div>
+
+          <div class="grid-2">
+            <div class="lista-box">
+              <strong style="color:#0B2B22;">Quantitativos Mínimos</strong>
+              {% if resultado_ia.habilitacao_tecnica.quantitativos_minimos %}
+                {% if resultado_ia.habilitacao_tecnica.quantitativos_minimos is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.habilitacao_tecnica.quantitativos_minimos }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.habilitacao_tecnica.quantitativos_minimos %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
             </div>
 
-            <span
-                class="badge-info"
-                style="
-                    background: #d4af37;
-                    color: #0B2B22;
-                "
-            >
-                EXTRAÇÃO TÉCNICA
-            </span>
+            <div class="lista-box">
+              <strong style="color:#0B2B22;">Percentuais Mínimos</strong>
+              {% if resultado_ia.habilitacao_tecnica.percentuais_minimos %}
+                {% if resultado_ia.habilitacao_tecnica.percentuais_minimos is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.habilitacao_tecnica.percentuais_minimos }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.habilitacao_tecnica.percentuais_minimos %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
+            </div>
+          </div>
 
+          <div class="grid-3">
+            <div class="campo"><strong>Registro Profissional</strong><span>{{ resultado_ia.habilitacao_tecnica.registro_profissional }}</span></div>
+            <div class="campo"><strong>Conselho Profissional</strong><span>{{ resultado_ia.habilitacao_tecnica.conselho_profissional }}</span></div>
+            <div class="campo"><strong>CAT / ART / RRT</strong><span>{{ resultado_ia.habilitacao_tecnica.cat_art_rrt }}</span></div>
+            <div class="campo"><strong>Responsável Técnico</strong><span>{{ resultado_ia.habilitacao_tecnica.responsavel_tecnico }}</span></div>
+            <div class="campo"><strong>Equipe Mínima</strong><span>{{ resultado_ia.habilitacao_tecnica.equipe_minima }}</span></div>
+          </div>
+
+          <div class="lista-box">
+            <strong style="color:#0B2B22;">Certificações e Licenças</strong>
+            {% if resultado_ia.habilitacao_tecnica.certificacoes or resultado_ia.habilitacao_tecnica.licencas %}
+              <ul>
+                {% if resultado_ia.habilitacao_tecnica.certificacoes is string %}
+                  <li>Certificações: {{ resultado_ia.habilitacao_tecnica.certificacoes }}</li>
+                {% else %}
+                  {% for item in resultado_ia.habilitacao_tecnica.certificacoes %}
+                    <li>Certificação: {{ item }}</li>
+                  {% endfor %}
+                {% endif %}
+
+                {% if resultado_ia.habilitacao_tecnica.licencas is string %}
+                  <li>Licenças: {{ resultado_ia.habilitacao_tecnica.licencas }}</li>
+                {% else %}
+                  {% for item in resultado_ia.habilitacao_tecnica.licencas %}
+                    <li>Licença: {{ item }}</li>
+                  {% endfor %}
+                {% endif %}
+              </ul>
+            {% else %}
+              <div class="lista-vazia">Nenhuma certificação ou licença específica localizada.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           07. QUALIFICAÇÃO ECONÔMICO-FINANCEIRA
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">07. Qualificação Econômico-Financeira</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Qualificação Econômica</strong><span>{{ resultado_ia.habilitacao_economico_financeira.exige_qualificacao_economica }}</span></div>
+          <div class="campo"><strong>Liquidez Corrente</strong><span>{{ resultado_ia.habilitacao_economico_financeira.liquidez_corrente }}</span></div>
+          <div class="campo"><strong>Liquidez Geral</strong><span>{{ resultado_ia.habilitacao_economico_financeira.liquidez_geral }}</span></div>
+          <div class="campo"><strong>Solvência Geral</strong><span>{{ resultado_ia.habilitacao_economico_financeira.solvencia_geral }}</span></div>
+          <div class="campo"><strong>Patrimônio Líquido</strong><span>{{ resultado_ia.habilitacao_economico_financeira.patrimonio_liquido }}</span></div>
+          <div class="campo"><strong>Capital Social</strong><span>{{ resultado_ia.habilitacao_economico_financeira.capital_social }}</span></div>
+          <div class="campo"><strong>Balanço Patrimonial</strong><span>{{ resultado_ia.habilitacao_economico_financeira.balanco_patrimonial }}</span></div>
+          <div class="campo"><strong>Balanço de Abertura</strong><span>{{ resultado_ia.habilitacao_economico_financeira.balanco_abertura }}</span></div>
+          <div class="campo"><strong>Garantia Contratual</strong><span>{{ resultado_ia.habilitacao_economico_financeira.garantia_contratual }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           08. HABILITAÇÃO FISCAL, SOCIAL E TRABALHISTA
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">08. Habilitação Fiscal, Social e Trabalhista</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Certidão Federal</strong><span>{{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_federal }}</span></div>
+          <div class="campo"><strong>Certidão Estadual</strong><span>{{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_estadual }}</span></div>
+          <div class="campo"><strong>Certidão Municipal</strong><span>{{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_municipal }}</span></div>
+          <div class="campo"><strong>FGTS</strong><span>{{ resultado_ia.habilitacao_fiscal_social_trabalhista.fgts }}</span></div>
+          <div class="campo"><strong>Certidão Trabalhista</strong><span>{{ resultado_ia.habilitacao_fiscal_social_trabalhista.trabalhista }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           09. COMPATIBILIDADE DA ATIVIDADE ECONÔMICA
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">09. Compatibilidade da Atividade Econômica</div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="campo">
+            <strong>Exigência de CNAE</strong>
+            <span>{{ resultado_ia.compatibilidade_atividade.exige_cnae or resultado_ia.compatibilidade_atividade.exigencia_cnae or 'Não localizado no edital' }}</span>
+          </div>
+          <div class="campo">
+            <strong>Exigência de Objeto Social</strong>
+            <span>{{ resultado_ia.compatibilidade_atividade.exige_objeto_social or resultado_ia.compatibilidade_atividade.exigencia_objeto_social or 'Não localizado no edital' }}</span>
+          </div>
+          <div class="campo">
+            <strong>Atividade Econômica Exigida</strong>
+            <span>{{ resultado_ia.compatibilidade_atividade.atividade_economica_exigida }}</span>
+          </div>
+          <div class="campo">
+            <strong>Compatibilidade Empresarial Mencionada</strong>
+            <span>{{ resultado_ia.compatibilidade_atividade.compatibilidade_empresarial_mencionada }}</span>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           10. OPERAÇÃO E CAPACIDADE
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">10. Operação e Capacidade</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Profissionais</strong><span>{{ resultado_ia.operacao_e_capacidade.quantidade_profissionais }}</span></div>
+          <div class="campo"><strong>Capacidade Mínima</strong><span>{{ resultado_ia.operacao_e_capacidade.capacidade_minima }}</span></div>
+          <div class="campo"><strong>Volume Operacional</strong><span>{{ resultado_ia.operacao_e_capacidade.volume_operacional }}</span></div>
+          <div class="campo"><strong>Frequência dos Serviços</strong><span>{{ resultado_ia.operacao_e_capacidade.frequencia_servicos }}</span></div>
+          <div class="campo"><strong>Jornada de Atendimento</strong><span>{{ resultado_ia.operacao_e_capacidade.jornada_atendimento }}</span></div>
+          <div class="campo"><strong>Plantão</strong><span>{{ resultado_ia.operacao_e_capacidade.plantao }}</span></div>
         </div>
 
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="lista-box">
+            <strong>Equipamentos Exigidos</strong>
+            {% if resultado_ia.operacao_e_capacidade.equipamentos_exigidos %}
+              {% if resultado_ia.operacao_e_capacidade.equipamentos_exigidos is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.operacao_e_capacidade.equipamentos_exigidos }}</p>
+              {% else %}
+                <ul>
+                  {% for item in resultado_ia.operacao_e_capacidade.equipamentos_exigidos %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% else %}
+              <div class="lista-vazia">Não localizado no edital.</div>
+            {% endif %}
+          </div>
 
-        <div class="resultado-body">
+          <div class="lista-box">
+            <strong>Veículos Exigidos</strong>
+            {% if resultado_ia.operacao_e_capacidade.veiculos_exigidos %}
+              {% if resultado_ia.operacao_e_capacidade.veiculos_exigidos is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.operacao_e_capacidade.veiculos_exigidos }}</p>
+              {% else %}
+                <ul>
+                  {% for item in resultado_ia.operacao_e_capacidade.veiculos_exigidos %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% else %}
+              <div class="lista-vazia">Não localizado no edital.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
 
-            <!-- =================================================
-                 RESUMO DA MATRIZ GO/NO-GO (NO TOPO DO RELATÓRIO)
-                 ================================================= -->
-            {% if matriz_decisao %}
-            <div style="margin-bottom: 25px;">
-                {% if matriz_decisao.red %}
-                    <div style="background: #fff5f5; border: 1px solid #ffcaca; border-left: 6px solid #e74c3c; padding: 20px; border-radius: 6px;">
-                        <h4 style="color: #c0392b; margin-top: 0; margin-bottom: 6px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-ban"></i> VEREDITO: NO-GO (Risco Severo)
-                        </h4>
-                        <p style="margin: 0; color: #333; font-size: 0.9rem;">
-                            Foram detectadas <strong>{{ matriz_decisao.red|length }} restrições severas</strong> que inviabilizam a participação direta. Veja os detalhes na Seção 16 abaixo.
-                        </p>
-                    </div>
-                {% elif matriz_decisao.yellow %}
-                    <div style="background: #fffbf0; border: 1px solid #ffeeba; border-left: 6px solid #f39c12; padding: 20px; border-radius: 6px;">
-                        <h4 style="color: #d68910; margin-top: 0; margin-bottom: 6px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-triangle-exclamation"></i> VEREDITO: ATENÇÃO (Ir com Cuidado / Ajustar)
-                        </h4>
-                        <p style="margin: 0; color: #333; font-size: 0.9rem;">
-                            O edital exige cautela. Existem <strong>{{ matriz_decisao.yellow|length }} pontos de atenção</strong> mapeados pelo motor. Veja os detalhes na Seção 16 abaixo.
-                        </p>
-                    </div>
-                {% elif matriz_decisao.green %}
-                    <div style="background: #eef7f0; border: 1px solid #d4ebd9; border-left: 6px solid #27ae60; padding: 20px; border-radius: 6px;">
-                        <h4 style="color: #27ae60; margin-top: 0; margin-bottom: 6px; font-family: 'Cinzel', serif; display: flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-check-circle"></i> VEREDITO: GO (Aderente)
-                        </h4>
-                        <p style="margin: 0; color: #333; font-size: 0.9rem;">
-                            Excelente! Os parâmetros estão alinhados com o perfil do cliente. Foram validadas <strong>{{ matriz_decisao.green|length }} condições favoráveis</strong>.
-                        </p>
-                    </div>
+
+      <!-- =================================================
+           11. AMOSTRAS, DEMONSTRAÇÕES E PROVA DE CONCEITO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">11. Amostras, Demonstrações e Prova de Conceito</div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="campo"><strong>Exige Amostra</strong><span>{{ resultado_ia.amostras_e_demonstracoes.exige_amostra }}</span></div>
+          <div class="campo"><strong>Momento da Apresentação</strong><span>{{ resultado_ia.amostras_e_demonstracoes.momento_apresentacao }}</span></div>
+          <div class="campo"><strong>Prazo</strong><span>{{ resultado_ia.amostras_e_demonstracoes.prazo }}</span></div>
+          <div class="campo"><strong>Prova de Conceito</strong><span>{{ resultado_ia.amostras_e_demonstracoes.prova_conceito }}</span></div>
+          <div class="campo"><strong>Demonstração</strong><span>{{ resultado_ia.amostras_e_demonstracoes.demonstracao }}</span></div>
+          <div class="campo"><strong>Consequência da Reprovação</strong><span>{{ resultado_ia.amostras_e_demonstracoes.consequencia_reprovacao }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           12. MARCAS E MODELOS
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">12. Marcas e Modelos</div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="campo"><strong>Exige Marca</strong><span>{{ resultado_ia.marcas_e_modelos.exige_marca }}</span></div>
+          <div class="campo"><strong>Marca de Referência</strong><span>{{ resultado_ia.marcas_e_modelos.marca_referencia }}</span></div>
+          <div class="campo"><strong>Aceita Similar</strong><span>{{ resultado_ia.marcas_e_modelos.aceita_similar }}</span></div>
+          <div class="campo"><strong>Critérios de Equivalência</strong><span>{{ resultado_ia.marcas_e_modelos.criterios_equivalencia }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           13. FATORES DE IMPACTO NA PRECIFICAÇÃO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">13. Fatores de Impacto na Precificação</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+          <div class="campo">
+            <strong>Impacto na Precificação</strong>
+            <span>{{ resultado_ia.precificacao.impacto_precificacao }}</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="lista-box">
+              <strong>Custos Obrigatórios</strong>
+              {% if resultado_ia.precificacao.custos_obrigatorios %}
+                {% if resultado_ia.precificacao.custos_obrigatorios is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.precificacao.custos_obrigatorios }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.precificacao.custos_obrigatorios %}<li>{{ item }}</li>{% endfor %}
+                  </ul>
                 {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
+            </div>
+
+            <div class="lista-box">
+              <strong>Custos Operacionais</strong>
+              {% if resultado_ia.precificacao.custos_operacionais %}
+                {% if resultado_ia.precificacao.custos_operacionais is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.precificacao.custos_operacionais }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.precificacao.custos_operacionais %}<li>{{ item }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
+            </div>
+
+            <div class="lista-box">
+              <strong>Custos Logísticos</strong>
+              {% if resultado_ia.precificacao.custos_logisticos %}
+                {% if resultado_ia.precificacao.custos_logisticos is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.precificacao.custos_logisticos }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.precificacao.custos_logisticos %}<li>{{ item }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
+            </div>
+
+            <div class="lista-box">
+              <strong>Custos de Mão de Obra</strong>
+              {% if resultado_ia.precificacao.custos_mao_obra %}
+                {% if resultado_ia.precificacao.custos_mao_obra is string %}
+                  <p style="font-size: 0.88rem; margin-top: 6px;">{{ resultado_ia.precificacao.custos_mao_obra }}</p>
+                {% else %}
+                  <ul>
+                    {% for item in resultado_ia.precificacao.custos_mao_obra %}<li>{{ item }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              {% else %}
+                <div class="lista-vazia">Não localizado no edital.</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="campo"><strong>Reajuste</strong><span>{{ resultado_ia.precificacao.reajuste }}</span></div>
+            <div class="campo"><strong>Repactuação</strong><span>{{ resultado_ia.precificacao.repactuacao }}</span></div>
+            <div class="campo"><strong>Índice de Reajuste</strong><span>{{ resultado_ia.precificacao.indice_reajuste }}</span></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           14. CONDIÇÕES DE PAGAMENTO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">14. Condições de Pagamento</div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="campo"><strong>Prazo de Pagamento</strong><span>{{ resultado_ia.pagamento.prazo_pagamento }}</span></div>
+          <div class="campo"><strong>Condições</strong><span>{{ resultado_ia.pagamento.condicoes_pagamento }}</span></div>
+          <div class="campo"><strong>Medição</strong><span>{{ resultado_ia.pagamento.medicao }}</span></div>
+          <div class="campo"><strong>Aceite</strong><span>{{ resultado_ia.pagamento.aceite }}</span></div>
+          <div class="campo"><strong>Retenções</strong><span>{{ resultado_ia.pagamento.retencoes }}</span></div>
+          <div class="campo"><strong>Documentação para Pagamento</strong><span>{{ resultado_ia.pagamento.documentacao_pagamento }}</span></div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           15. RISCOS E RESTRIÇÕES IDENTIFICADOS
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">15. Riscos e Restrições Identificados</div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="risco-box">
+            <strong><i class="fa-solid fa-triangle-exclamation"></i> Cláusulas Relevantes</strong>
+            {% if resultado_ia.riscos_e_restricoes.clausulas_relevantes %}
+              {% if resultado_ia.riscos_e_restricoes.clausulas_relevantes is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.riscos_e_restricoes.clausulas_relevantes }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.riscos_e_restricoes.clausulas_relevantes %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhuma localizada.</p>
+            {% endif %}
+          </div>
+
+          <div class="risco-box">
+            <strong><i class="fa-solid fa-filter-circle-dollar"></i> Possíveis Restrições</strong>
+            {% if resultado_ia.riscos_e_restricoes.possiveis_restricoes %}
+              {% if resultado_ia.riscos_e_restricoes.possiveis_restricoes is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.riscos_e_restricoes.possiveis_restricoes }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.riscos_e_restricoes.possiveis_restricoes %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhuma localizada.</p>
+            {% endif %}
+          </div>
+
+          <div class="risco-box">
+            <strong><i class="fa-solid fa-gears"></i> Riscos Operacionais</strong>
+            {% if resultado_ia.riscos_e_restricoes.riscos_operacionais %}
+              {% if resultado_ia.riscos_e_restricoes.riscos_operacionais is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.riscos_e_restricoes.riscos_operacionais }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.riscos_e_restricoes.riscos_operacionais %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhum localizado.</p>
+            {% endif %}
+          </div>
+
+          <div class="risco-box">
+            <strong><i class="fa-solid fa-coins"></i> Riscos Financeiros</strong>
+            {% if resultado_ia.riscos_e_restricoes.riscos_financeiros %}
+              {% if resultado_ia.riscos_e_restricoes.riscos_financeiros is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.riscos_e_restricoes.riscos_financeiros }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.riscos_e_restricoes.riscos_financeiros %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhum localizado.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           16. DECISÃO FINAL: MATRIZ GO/NO-GO
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">16. Decisão Final: Matriz Go/No-Go</div>
+        <div class="matriz-box" style="margin-top: 12px; border-left-color: #0B2B22;">
+          <h4><i class="fa-solid fa-server"></i> Motor de Cruzamento: Edital vs. Cliente</h4>
+          <p style="color:#555; font-size:0.86rem; margin-bottom: 8px;">
+            O sistema comparou as métricas reais do edital contra os limites operacionais e de saúde financeira cadastrados na ficha deste cliente.
+          </p>
+
+          {% if matriz_decisao %}
+            {% if matriz_decisao.red %}
+            <div class="risco-box" style="margin-top: 10px;">
+              <strong><i class="fa-solid fa-ban"></i> RED FLAGS (Risco Severo - NO-GO)</strong>
+              <ul>{% for flag in matriz_decisao.red %}<li>{{ flag }}</li>{% endfor %}</ul>
             </div>
             {% endif %}
 
-
-            <!-- =================================================
-                 1. IDENTIFICAÇÃO DA LICITAÇÃO
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    01. Identificação da Licitação
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Órgão / Entidade</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.orgao_entidade }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Unidade Compradora</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.unidade_compradora }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Modalidade</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.modalidade }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Nº da Licitação</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.numero_licitacao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Nº do Processo</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.numero_processo }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Tipo de Contratação</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.tipo_contratacao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Modo de Disputa</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.modo_disputa }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Registro de Preços</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.registro_preco }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Amparo Legal</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.amparo_legal }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Localidade</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.localidade }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Data de Publicação</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.data_publicacao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Data da Sessão</strong>
-                        <span>
-                            {{ resultado_ia.identificacao.data_sessao }}
-                        </span>
-                    </div>
-
-                </div>
-
+            {% if matriz_decisao.yellow %}
+            <div class="atencao-box" style="margin-top: 10px;">
+              <strong><i class="fa-solid fa-triangle-exclamation"></i> YELLOW FLAGS (Atenção / Avaliar Risco)</strong>
+              <ul>{% for flag in matriz_decisao.yellow %}<li>{{ flag }}</li>{% endfor %}</ul>
             </div>
+            {% endif %}
 
-
-            <!-- =================================================
-                 2. OBJETO
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    02. Objeto e Contratação
-                </div>
-
-                <div
-                    style="
-                        display: flex;
-                        flex-direction: column;
-                        gap: 15px;
-                        margin-top: 15px;
-                    "
-                >
-
-                    <div class="campo">
-
-                        <strong>
-                            Ramo e Tipo de Contratação
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.objeto.ramo_e_tipo }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="campo">
-
-                        <strong>
-                            Resumo do Objeto
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.objeto.resumo_objeto }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="campo">
-
-                        <strong>
-                            Descrição Detalhada
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.objeto.descricao_detalhada }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="grid-2">
-
-                        <div class="campo">
-
-                            <strong>
-                                Tipo de Fornecimento
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.objeto.tipo_fornecimento }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Serviço Continuado
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.objeto.servico_continuado }}
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="campo">
-
-                        <strong>
-                            Vigência Contratual
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.objeto.vigencia_contratual }}
-                        </span>
-
-                    </div>
-
-                </div>
-
+            {% if matriz_decisao.green %}
+            <div class="lista-box" style="margin-top: 10px; border-left-color: #27ae60; background: #eef7f0;">
+              <strong style="color: #27ae60;"><i class="fa-solid fa-check-circle"></i> GREEN FLAGS (Alinhado - GO)</strong>
+              <ul>{% for flag in matriz_decisao.green %}<li>{{ flag }}</li>{% endfor %}</ul>
             </div>
-
-
-            <!-- =================================================
-                 3. VALORES E QUANTIDADES
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    03. Valores e Quantidades
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-
-                        <strong>
-                            Valor Estimado Global
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.valor_estimado_global }}
-                        </span>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <strong>
-                            Valor Máximo
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.valor_maximo }}
-                        </span>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <strong>
-                            Quantidade Total
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.quantidade_total }}
-                        </span>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <strong>
-                            Unidade de Medida
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.unidades_medida }}
-                        </span>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <strong>
-                            Valores Unitários
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.valores_unitarios }}
-                        </span>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <strong>
-                            Quantidades por Item
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.valores_e_quantidades.quantidades_por_item }}
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 4. PRAZOS
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    04. Prazos
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Prazo de Entrega</strong>
-                        <span>
-                            {{ resultado_ia.prazos.prazo_entrega }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Prazo de Execução</strong>
-                        <span>
-                            {{ resultado_ia.prazos.prazo_execucao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Início</strong>
-                        <span>
-                            {{ resultado_ia.prazos.prazo_inicio }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Vigência</strong>
-                        <span>
-                            {{ resultado_ia.prazos.vigencia }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Validade da Proposta</strong>
-                        <span>
-                            {{ resultado_ia.prazos.prazo_validade_proposta }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Outros Prazos</strong>
-                        <span>
-                            {{ resultado_ia.prazos.outros_prazos_relevantes }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 5. LOCAL DE EXECUÇÃO
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    05. Local de Execução e Logística
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Município</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.municipio }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>UF</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.uf }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Região</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.regiao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Endereço</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.endereco }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Presença Local</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.exige_presenca_local }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Estabelecimento Local</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.exige_estabelecimento_local }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Distância / Raio</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.distancia_ou_raio }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Condições de Deslocamento</strong>
-                        <span>
-                            {{ resultado_ia.local_execucao.condicoes_deslocamento }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 6. HABILITAÇÃO TÉCNICA
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    06. Qualificação Técnica
-                </div>
-
-                <div
-                    style="
-                        display: flex;
-                        flex-direction: column;
-                        gap: 15px;
-                        margin-top: 15px;
-                    "
-                >
-
-                    <div class="campo">
-
-                        <strong>
-                            Exige Qualificação Técnica?
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.habilitacao_tecnica.exige_qualificacao_tecnica }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="lista-box">
-
-                        <strong style="color:#0B2B22;">
-                            Atestados Exigidos
-                        </strong>
-
-                        {% if resultado_ia.habilitacao_tecnica.atestados_exigidos %}
-                            {% if resultado_ia.habilitacao_tecnica.atestados_exigidos is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.habilitacao_tecnica.atestados_exigidos }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.habilitacao_tecnica.atestados_exigidos %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <div class="lista-vazia">Nenhum atestado específico localizado.</div>
-                        {% endif %}
-
-                    </div>
-
-
-                    <div class="grid-2">
-
-                        <div class="lista-box">
-
-                            <strong style="color:#0B2B22;">
-                                Quantitativos Mínimos
-                            </strong>
-
-                            {% if resultado_ia.habilitacao_tecnica.quantitativos_minimos %}
-                                {% if resultado_ia.habilitacao_tecnica.quantitativos_minimos is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.habilitacao_tecnica.quantitativos_minimos }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.habilitacao_tecnica.quantitativos_minimos %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-
-                        </div>
-
-
-                        <div class="lista-box">
-
-                            <strong style="color:#0B2B22;">
-                                Percentuais Mínimos
-                            </strong>
-
-                            {% if resultado_ia.habilitacao_tecnica.percentuais_minimos %}
-                                {% if resultado_ia.habilitacao_tecnica.percentuais_minimos is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.habilitacao_tecnica.percentuais_minimos }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.habilitacao_tecnica.percentuais_minimos %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="grid-2">
-
-                        <div class="campo">
-
-                            <strong>
-                                Registro Profissional
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.habilitacao_tecnica.registro_profissional }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Conselho Profissional
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.habilitacao_tecnica.conselho_profissional }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                CAT / ART / RRT
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.habilitacao_tecnica.cat_art_rrt }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Responsável Técnico
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.habilitacao_tecnica.responsavel_tecnico }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Equipe Mínima
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.habilitacao_tecnica.equipe_minima }}
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="lista-box">
-
-                        <strong style="color:#0B2B22;">
-                            Certificações e Licenças
-                        </strong>
-
-                        {% if resultado_ia.habilitacao_tecnica.certificacoes or resultado_ia.habilitacao_tecnica.licencas %}
-                            <ul>
-                                {% if resultado_ia.habilitacao_tecnica.certificacoes is string %}
-                                    <li>Certificações: {{ resultado_ia.habilitacao_tecnica.certificacoes }}</li>
-                                {% else %}
-                                    {% for item in resultado_ia.habilitacao_tecnica.certificacoes %}
-                                    <li>Certificação: {{ item }}</li>
-                                    {% endfor %}
-                                {% endif %}
-
-                                {% if resultado_ia.habilitacao_tecnica.licencas is string %}
-                                    <li>Licenças: {{ resultado_ia.habilitacao_tecnica.licencas }}</li>
-                                {% else %}
-                                    {% for item in resultado_ia.habilitacao_tecnica.licencas %}
-                                    <li>Licença: {{ item }}</li>
-                                    {% endfor %}
-                                {% endif %}
-                            </ul>
-                        {% else %}
-                            <div class="lista-vazia">Nenhuma certificação ou licença específica localizada.</div>
-                        {% endif %}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 7. ECONÔMICO-FINANCEIRA
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    07. Qualificação Econômico-Financeira
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Qualificação Econômica</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.exige_qualificacao_economica }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Liquidez Corrente</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.liquidez_corrente }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Liquidez Geral</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.liquidez_geral }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Solvência Geral</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.solvencia_geral }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Patrimônio Líquido</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.patrimonio_liquido }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Capital Social</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.capital_social }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Balanço Patrimonial</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.balanco_patrimonial }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Balanço de Abertura</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.balanco_abertura }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Garantia Contratual</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_economico_financeira.garantia_contratual }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 8. HABILITAÇÃO FISCAL
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    08. Habilitação Fiscal, Social e Trabalhista
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top: 15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Certidão Federal</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_federal }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Certidão Estadual</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_estadual }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Certidão Municipal</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_fiscal_social_trabalhista.certidao_municipal }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>FGTS</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_fiscal_social_trabalhista.fgts }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Certidão Trabalhista</strong>
-                        <span>
-                            {{ resultado_ia.habilitacao_fiscal_social_trabalhista.trabalhista }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 9. COMPATIBILIDADE DA ATIVIDADE
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    09. Compatibilidade da Atividade Econômica
-                </div>
-
-                <div
-                    style="
-                        display:flex;
-                        flex-direction:column;
-                        gap:15px;
-                        margin-top:15px;
-                    "
-                >
-
-                    <div class="matriz-box">
-
-                        <h4>
-                            <i class="fa-solid fa-scale-balanced"></i>
-                            Dado para futura Matriz CNAE
-                        </h4>
-
-                        <p
-                            style="
-                                color:#555;
-                                font-size:0.88rem;
-                                margin-bottom:0;
-                            "
-                        >
-                            Esta seção registra o que o edital exige.
-                            A compatibilidade com os CNAEs cadastrados
-                            no cliente será determinada posteriormente
-                            pelo motor objetivo da Palmeira Licita.
-                        </p>
-
-                    </div>
-
-
-                    <div class="grid-2">
-
-                        <div class="campo">
-
-                            <strong>
-                                Exigência de CNAE
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.compatibilidade_atividade.exigencia_cnae }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Exigência de Objeto Social
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.compatibilidade_atividade.exigencia_objeto_social }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Atividade Econômica Exigida
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.compatibilidade_atividade.atividade_economica_exigida }}
-                            </span>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <strong>
-                                Compatibilidade Empresarial Mencionada
-                            </strong>
-
-                            <span>
-                                {{ resultado_ia.compatibilidade_atividade.compatibilidade_empresarial_mencionada }}
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 10. OPERAÇÃO E CAPACIDADE
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    10. Operação e Capacidade
-                </div>
-
-                <div
-                    class="grid-3"
-                    style="margin-top:15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Profissionais</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.quantidade_profissionais }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Capacidade Mínima</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.capacidade_minima }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Volume Operacional</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.volume_operacional }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Frequência dos Serviços</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.frequencia_servicos }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Jornada de Atendimento</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.jornada_atendimento }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Plantão</strong>
-                        <span>
-                            {{ resultado_ia.operacao_e_capacidade.plantao }}
-                        </span>
-                    </div>
-
-                </div>
-
-
-                <div
-                    class="grid-2"
-                    style="margin-top:15px;"
-                >
-
-                    <div class="lista-box">
-
-                        <strong>
-                            Equipamentos Exigidos
-                        </strong>
-
-                        {% if resultado_ia.operacao_e_capacidade.equipamentos_exigidos %}
-                            {% if resultado_ia.operacao_e_capacidade.equipamentos_exigidos is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.operacao_e_capacidade.equipamentos_exigidos }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.operacao_e_capacidade.equipamentos_exigidos %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <div class="lista-vazia">Não localizado no edital.</div>
-                        {% endif %}
-
-                    </div>
-
-
-                    <div class="lista-box">
-
-                        <strong>
-                            Veículos Exigidos
-                        </strong>
-
-                        {% if resultado_ia.operacao_e_capacidade.veiculos_exigidos %}
-                            {% if resultado_ia.operacao_e_capacidade.veiculos_exigidos is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.operacao_e_capacidade.veiculos_exigidos }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.operacao_e_capacidade.veiculos_exigidos %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <div class="lista-vazia">Não localizado no edital.</div>
-                        {% endif %}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 11. AMOSTRAS
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    11. Amostras, Demonstrações e Prova de Conceito
-                </div>
-
-                <div
-                    class="grid-2"
-                    style="margin-top:15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Exige Amostra</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.exige_amostra }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Momento da Apresentação</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.momento_apresentacao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Prazo</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.prazo }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Prova de Conceito</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.prova_conceito }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Demonstração</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.demonstracao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Consequência da Reprovação</strong>
-                        <span>
-                            {{ resultado_ia.amostras_e_demonstracoes.consequencia_reprovacao }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 12. MARCAS E MODELOS
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    12. Marcas e Modelos
-                </div>
-
-                <div
-                    class="grid-2"
-                    style="margin-top:15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Exige Marca</strong>
-                        <span>
-                            {{ resultado_ia.marcas_e_modelos.exige_marca }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Marca de Referência</strong>
-                        <span>
-                            {{ resultado_ia.marcas_e_modelos.marca_referencia }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Aceita Similar</strong>
-                        <span>
-                            {{ resultado_ia.marcas_e_modelos.aceita_similar }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Critérios de Equivalência</strong>
-                        <span>
-                            {{ resultado_ia.marcas_e_modelos.criterios_equivalencia }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 13. PRECIFICAÇÃO
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    13. Fatores de Impacto na Precificação
-                </div>
-
-                <div
-                    style="
-                        display:flex;
-                        flex-direction:column;
-                        gap:15px;
-                        margin-top:15px;
-                    "
-                >
-
-                    <div class="campo">
-
-                        <strong>
-                            Impacto na Precificação
-                        </strong>
-
-                        <span>
-                            {{ resultado_ia.precificacao.impacto_precificacao }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="grid-2">
-
-                        <div class="lista-box">
-                            <strong>Custos Obrigatórios</strong>
-                            {% if resultado_ia.precificacao.custos_obrigatorios %}
-                                {% if resultado_ia.precificacao.custos_obrigatorios is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.precificacao.custos_obrigatorios }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.precificacao.custos_obrigatorios %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-                        </div>
-
-
-                        <div class="lista-box">
-                            <strong>Custos Operacionais</strong>
-                            {% if resultado_ia.precificacao.custos_operacionais %}
-                                {% if resultado_ia.precificacao.custos_operacionais is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.precificacao.custos_operacionais }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.precificacao.custos_operacionais %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-                        </div>
-
-
-                        <div class="lista-box">
-                            <strong>Custos Logísticos</strong>
-                            {% if resultado_ia.precificacao.custos_logisticos %}
-                                {% if resultado_ia.precificacao.custos_logisticos is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.precificacao.custos_logisticos }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.precificacao.custos_logisticos %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-                        </div>
-
-
-                        <div class="lista-box">
-                            <strong>Custos de Mão de Obra</strong>
-                            {% if resultado_ia.precificacao.custos_mao_obra %}
-                                {% if resultado_ia.precificacao.custos_mao_obra is string %}
-                                    <p style="font-size: 0.9rem; margin-top: 8px;">{{ resultado_ia.precificacao.custos_mao_obra }}</p>
-                                {% else %}
-                                    <ul>
-                                        {% for item in resultado_ia.precificacao.custos_mao_obra %}
-                                        <li>{{ item }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            {% else %}
-                                <div class="lista-vazia">Não localizado no edital.</div>
-                            {% endif %}
-                        </div>
-
-                    </div>
-
-
-                    <div class="grid-3">
-
-                        <div class="campo">
-                            <strong>Reajuste</strong>
-                            <span>
-                                {{ resultado_ia.precificacao.reajuste }}
-                            </span>
-                        </div>
-
-                        <div class="campo">
-                            <strong>Repactuação</strong>
-                            <span>
-                                {{ resultado_ia.precificacao.repactuacao }}
-                            </span>
-                        </div>
-
-                        <div class="campo">
-                            <strong>Índice de Reajuste</strong>
-                            <span>
-                                {{ resultado_ia.precificacao.indice_reajuste }}
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 14. PAGAMENTO
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    14. Condições de Pagamento
-                </div>
-
-                <div
-                    class="grid-2"
-                    style="margin-top:15px;"
-                >
-
-                    <div class="campo">
-                        <strong>Prazo de Pagamento</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.prazo_pagamento }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Condições</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.condicoes_pagamento }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Medição</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.medicao }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Aceite</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.aceite }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Retenções</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.retencoes }}
-                        </span>
-                    </div>
-
-                    <div class="campo">
-                        <strong>Documentação para Pagamento</strong>
-                        <span>
-                            {{ resultado_ia.pagamento.documentacao_pagamento }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 15. RISCOS
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    15. Riscos e Restrições Identificados
-                </div>
-
-                <div class="grid-2" style="margin-top:15px;">
-
-                    <div class="risco-box">
-                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Cláusulas Relevantes</strong>
-                        {% if resultado_ia.riscos_e_restricoes.clausulas_relevantes %}
-                            {% if resultado_ia.riscos_e_restricoes.clausulas_relevantes is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333;">{{ resultado_ia.riscos_e_restricoes.clausulas_relevantes }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.riscos_e_restricoes.clausulas_relevantes %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhuma localizada.</p>
-                        {% endif %}
-                    </div>
-
-                    <div class="risco-box">
-                        <strong><i class="fa-solid fa-filter-circle-dollar"></i> Possíveis Restrições</strong>
-                        {% if resultado_ia.riscos_e_restricoes.possiveis_restricoes %}
-                            {% if resultado_ia.riscos_e_restricoes.possiveis_restricoes is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333;">{{ resultado_ia.riscos_e_restricoes.possiveis_restricoes }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.riscos_e_restricoes.possiveis_restricoes %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhuma localizada.</p>
-                        {% endif %}
-                    </div>
-
-                    <div class="risco-box">
-                        <strong><i class="fa-solid fa-gears"></i> Riscos Operacionais</strong>
-                        {% if resultado_ia.riscos_e_restricoes.riscos_operacionais %}
-                            {% if resultado_ia.riscos_e_restricoes.riscos_operacionais is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333;">{{ resultado_ia.riscos_e_restricoes.riscos_operacionais }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.riscos_e_restricoes.riscos_operacionais %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhum localizado.</p>
-                        {% endif %}
-                    </div>
-
-                    <div class="risco-box">
-                        <strong><i class="fa-solid fa-coins"></i> Riscos Financeiros</strong>
-                        {% if resultado_ia.riscos_e_restricoes.riscos_financeiros %}
-                            {% if resultado_ia.riscos_e_restricoes.riscos_financeiros is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333;">{{ resultado_ia.riscos_e_restricoes.riscos_financeiros }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.riscos_e_restricoes.riscos_financeiros %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhum localizado.</p>
-                        {% endif %}
-                    </div>
-
-                </div>
-
-            </div>
-
-
-             <!-- =================================================
-                 16. DECISÃO: MATRIZ GO/NO-GO
-                 ================================================= -->
-            <div class="secao">
-                <div class="secao-titulo">
-                    16. Decisão Final: Matriz Go/No-Go
-                </div>
-
-                <div class="matriz-box" style="margin-top:15px; border-left-color: #0B2B22;">
-                    <h4>
-                        <i class="fa-solid fa-server"></i>
-                        Motor de Cruzamento: Edital vs. Cliente
-                    </h4>
-
-                    <p style="color:#555; font-size:0.88rem;">
-                        O sistema comparou as métricas reais do edital contra os limites operacionais e de saúde financeira cadastrados na ficha deste cliente.
-                    </p>
-
-                    {% if matriz_decisao %}
-                        
-                        {% if matriz_decisao.red %}
-                        <div class="risco-box" style="margin-top: 15px;">
-                            <strong><i class="fa-solid fa-ban"></i> RED FLAGS (Risco Severo - NO-GO)</strong>
-                            <ul style="margin-top: 8px;">
-                                {% for flag in matriz_decisao.red %}
-                                <li>{{ flag }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-
-                        {% if matriz_decisao.yellow %}
-                        <div class="atencao-box" style="margin-top: 15px;">
-                            <strong><i class="fa-solid fa-triangle-exclamation"></i> YELLOW FLAGS (Atenção / Avaliar Risco)</strong>
-                            <ul style="margin-top: 8px;">
-                                {% for flag in matriz_decisao.yellow %}
-                                <li>{{ flag }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-
-                        {% if matriz_decisao.green %}
-                        <div class="lista-box" style="margin-top: 15px; border-left-color: #27ae60; background: #eef7f0;">
-                            <strong style="color: #27ae60;"><i class="fa-solid fa-check-circle"></i> GREEN FLAGS (Alinhado - GO)</strong>
-                            <ul style="margin-top: 8px;">
-                                {% for flag in matriz_decisao.green %}
-                                <li>{{ flag }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-
-                        {% if not matriz_decisao.red and not matriz_decisao.yellow and not matriz_decisao.green %}
-                        <p>O edital não apresentava métricas estruturadas absolutas (ou não localizadas) suficientes para gerar um veredito algorítmico confiável.</p>
-                        {% endif %}
-
-                    {% else %}
-                        <p>A matriz de decisão não pôde ser calculada devido a uma falha na extração dos dados base.</p>
-                    {% endif %}
-                </div>
-            </div>
-
-
-            <!-- =================================================
-                 17. OBSERVAÇÕES E LIMITAÇÕES
-                 ================================================= -->
-
-            <div class="secao">
-
-                <div class="secao-titulo">
-                    17. Observações da Análise
-                </div>
-
-                <div class="grid-2" style="margin-top:15px;">
-
-                    <div class="atencao-box">
-                        <strong>Informações não localizadas</strong>
-
-                        {% if resultado_ia.observacoes.informacoes_nao_localizadas %}
-                            {% if resultado_ia.observacoes.informacoes_nao_localizadas is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333; line-height: 1.45;">{{ resultado_ia.observacoes.informacoes_nao_localizadas }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.observacoes.informacoes_nao_localizadas %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhuma informação foi marcada como não localizada.</p>
-                        {% endif %}
-                    </div>
-
-
-                    <div class="atencao-box">
-                        <strong>Limitações da análise</strong>
-
-                        {% if resultado_ia.observacoes.limitacoes_da_analise %}
-                            {% if resultado_ia.observacoes.limitacoes_da_analise is string %}
-                                <p style="font-size: 0.9rem; margin-top: 8px; color: #333; line-height: 1.45;">{{ resultado_ia.observacoes.limitacoes_da_analise }}</p>
-                            {% else %}
-                                <ul>
-                                    {% for item in resultado_ia.observacoes.limitacoes_da_analise %}
-                                    <li>{{ item }}</li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        {% else %}
-                            <p class="lista-vazia">Nenhuma limitação registrada.</p>
-                        {% endif %}
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 AVISO SOBRE O MOTOR
-                 ================================================= -->
-
-            <div
-                class="matriz-box"
-                style="
-                    margin-top:25px;
-                    border-left-color:#C2A263;
-                    background:#F8F6F0;
-                "
-            >
-
-                <h4 style="color:#0B2B22;">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    Importante
-                </h4>
-
-                <p
-                    style="
-                        color:#555;
-                        font-size:0.85rem;
-                        line-height:1.5;
-                        margin-bottom:0;
-                    "
-                >
-                    Este relatório representa a extração e organização
-                    das informações encontradas no edital pela Inteligência
-                    Artificial. A análise de compatibilidade da empresa,
-                    incluindo CNAE, habilitação, capacidade financeira,
-                    capacidade operacional, localização e demais parâmetros,
-                    será realizada separadamente pelo Motor de Decisão
-                    da Palmeira Licita.
-                </p>
-
-            </div>
-
-
-            <!-- =================================================
-                 RODAPÉ DO PDF
-                 ================================================= -->
-
-            <div class="print-footer">
-
-                PALMEIRA LICITA • Inteligência em Licitações<br>
-
-                Relatório de análise de edital gerado em
-                {{ now().strftime('%d/%m/%Y %H:%M') if now is defined else '' }}
-
-            </div>
-
+            {% endif %}
+
+            {% if not matriz_decisao.red and not matriz_decisao.yellow and not matriz_decisao.green %}
+            <p>O edital não apresentava métricas estruturadas absolutas suficientes para gerar um veredito algorítmico confiável.</p>
+            {% endif %}
+          {% else %}
+            <p>A matriz de decisão não pôde ser calculada devido a uma falha na extração dos dados base.</p>
+          {% endif %}
         </div>
+      </div>
+
+
+      <!-- =================================================
+           17. OBSERVAÇÕES DA ANÁLISE
+           ================================================= -->
+      <div class="secao">
+        <div class="secao-titulo">17. Observações da Análise</div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="atencao-box">
+            <strong>Informações não localizadas</strong>
+            {% if resultado_ia.observacoes.informacoes_nao_localizadas %}
+              {% if resultado_ia.observacoes.informacoes_nao_localizadas is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.observacoes.informacoes_nao_localizadas }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.observacoes.informacoes_nao_localizadas %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhuma informação foi marcada como não localizada.</p>
+            {% endif %}
+          </div>
+
+          <div class="atencao-box">
+            <strong>Limitações da análise</strong>
+            {% if resultado_ia.observacoes.limitacoes_da_analise %}
+              {% if resultado_ia.observacoes.limitacoes_da_analise is string %}
+                <p style="font-size: 0.88rem; margin-top: 6px; color: #333;">{{ resultado_ia.observacoes.limitacoes_da_analise }}</p>
+              {% else %}
+                <ul>{% for item in resultado_ia.observacoes.limitacoes_da_analise %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% endif %}
+            {% else %}
+              <p class="lista-vazia">Nenhuma limitação registrada.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================
+           NOTA INSTITUCIONAL
+           ================================================= -->
+      <div class="matriz-box" style="margin-top: 14px; border-left-color: #C2A263; background: #F8F6F0;">
+        <h4 style="color: #0B2B22;"><i class="fa-solid fa-shield-halved"></i> Importante</h4>
+        <p style="color: #555; font-size: 0.84rem; line-height: 1.45; margin-bottom: 0;">
+          Este relatório representa a extração e organização das informações encontradas no edital pela Inteligência Artificial,
+          cruzadas com os parâmetros financeiros e operacionais cadastrados para o cliente. A decisão final de participação
+          deve sempre considerar a conferência do Termo de Referência e anexos integrais do certame.
+        </p>
+      </div>
+
+
+      <!-- =================================================
+           RODAPÉ DO PDF
+           ================================================= -->
+      <div class="print-footer">
+        PALMEIRA LICITA • Inteligência Estratégica em Licitações<br>
+        Relatório de análise de edital gerado em <span id="data-geracao-pdf"></span>
+      </div>
 
     </div>
-
-    {% endif %}
+  </div>
+  {% endif %}
 
 </div>
 
 
 <script>
-
-/* =========================================================
-   CARREGAMENTO DA IA
-   ========================================================= */
-
 function mostrarCarregamento() {
-
-    const botao = document.getElementById('btn-analisar');
-    const carregamento = document.getElementById('loading-ia');
-
-    if (botao) {
-        botao.style.display = 'none';
-    }
-
-    if (carregamento) {
-        carregamento.style.display = 'block';
-    }
+  const botao = document.getElementById('btn-analisar');
+  const carregamento = document.getElementById('loading-ia');
+  if (botao) botao.style.display = 'none';
+  if (carregamento) carregamento.style.display = 'block';
 }
-
-
-/* =========================================================
-   EXPORTAÇÃO INICIAL PARA PDF
-   ========================================================= */
 
 function exportarPDF() {
-    window.print();
+  const spanData = document.getElementById('data-geracao-pdf');
+  if (spanData) {
+    const agora = new Date();
+    spanData.textContent = agora.toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+  window.print();
 }
-
 </script>
 
 {% endblock %}

@@ -8,3 +8,4 @@ google-auth-oauthlib>=1.2.0
 google-auth-httplib2>=0.2.0
 google-genai>=0.5.0
 openpyxl>=3.1.2
+pypdf>=5.0.0

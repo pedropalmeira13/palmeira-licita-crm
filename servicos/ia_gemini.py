@@ -8,11 +8,15 @@ from google import genai
 from google.genai import types
 
 
-# Fila de modelos: tenta o principal e, em caso de sobrecarga (503/429), faz fallback automático
+# Fila de modelos Gemini ativos na conta (Free Tier)
 MODELOS_GEMINI = [
     "gemini-3.8-flash",
-    "gemini-2.5-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
 ]
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELO_PADRAO = "openai/gpt-oss-120b"
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_MODELO_PADRAO = "openrouter/free"
@@ -26,8 +30,22 @@ PASTA_CATALOGO_OFICIAL = os.path.join(_BASE_PROJETO, "instance", "catalogo_ofici
 def _obter_api_key():
     api_key = current_app.config.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key or api_key == "COLE_SUA_CHAVE_AIZA_AQUI":
-        raise ValueError("Chave da API do Gemini não configurada em config.py.")
+        raise ValueError("Chave da API do Gemini não configurada.")
     return api_key
+
+
+def _obter_groq_config():
+    api_key = (
+        current_app.config.get("GROQ_API_KEY")
+        or os.environ.get("GROQ_API_KEY")
+        or ""
+    ).strip()
+    modelo = (
+        current_app.config.get("GROQ_MODEL")
+        or os.environ.get("GROQ_MODEL")
+        or GROQ_MODELO_PADRAO
+    ).strip()
+    return api_key, modelo
 
 
 def _obter_openrouter_config():
@@ -71,8 +89,46 @@ def _extrair_json_texto(texto):
     raise ValueError("Não foi possível interpretar JSON válido na resposta da IA.")
 
 
-def _gerar_json_via_openrouter(prompt_texto):
-    """Fallback para OpenRouter quando o Gemini estoura cota (429) ou fica indisponível."""
+def _gerar_json_via_groq(prompt_texto, timeout=55):
+    """Fallback rápido e gratuito via Groq."""
+    api_key, modelo = _obter_groq_config()
+    if not api_key:
+        raise RuntimeError("Chave GROQ_API_KEY não configurada.")
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": modelo,
+        "messages": [
+            {
+                "role": "system",
+                "content": "Você responde exclusivamente em JSON puro e válido, sem markdown nem comentários extras.",
+            },
+            {
+                "role": "user",
+                "content": prompt_texto,
+            },
+        ],
+        "temperature": 0.1,
+    }
+
+    resp = requests.post(GROQ_URL, headers=headers, json=payload, timeout=timeout)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Groq HTTP {resp.status_code}: {resp.text[:300]}")
+
+    dados = resp.json()
+    escolhas = dados.get("choices") or []
+    if not escolhas:
+        raise RuntimeError("Groq retornou lista de escolhas vazia.")
+
+    mensagem = (escolhas[0].get("message") or {}).get("content") or ""
+    return _extrair_json_texto(mensagem)
+
+
+def _gerar_json_via_openrouter(prompt_texto, timeout=55):
+    """Segundo fallback gratuito via OpenRouter."""
     api_key, modelo = _obter_openrouter_config()
     if not api_key or api_key == "COLE_SUA_CHAVE_OPENROUTER_AQUI":
         raise RuntimeError("Chave OPENROUTER_API_KEY não configurada.")
@@ -80,7 +136,7 @@ def _gerar_json_via_openrouter(prompt_texto):
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "[http://127.0.0.1:5000](http://127.0.0.1:5000)",
+        "HTTP-Referer": "[https://palmeiralicita.com.br](https://palmeiralicita.com.br)",
         "X-Title": "Palmeira Licita CRM",
     }
     payload = {
@@ -98,7 +154,7 @@ def _gerar_json_via_openrouter(prompt_texto):
         "temperature": 0.1,
     }
 
-    resp = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=45)
+    resp = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=timeout)
     if resp.status_code != 200:
         raise RuntimeError(f"OpenRouter HTTP {resp.status_code}: {resp.text[:300]}")
 
@@ -120,8 +176,9 @@ def _gerar_json_via_openrouter(prompt_texto):
 
 def _gerar_conteudo_com_fallback(client, contents, config):
     """
-    Chama o Gemini com retentativa automática em caso de sobrecarga (503/429)
-    e troca de modelo caso o principal esteja indisponível.
+    Chama o Gemini percorrendo MODELOS_GEMINI.
+    Se der 404 ou cota diária (RESOURCE_EXHAUSTED / 429), pula imediatamente
+    para o próximo modelo sem desperdiçar tempo.
     """
     ultimo_erro = None
     for modelo in MODELOS_GEMINI:
@@ -135,13 +192,88 @@ def _gerar_conteudo_com_fallback(client, contents, config):
             except Exception as exc:
                 ultimo_erro = exc
                 msg = str(exc).upper()
-                if "404" in msg or "NOT_FOUND" in msg:
-                    break  # modelo indisponível para a chave -> tenta o próximo
-                if ("503" in msg or "429" in msg or "OVERLOADED" in msg or "UNAVAILABLE" in msg) and tentativa == 0:
+                if "404" in msg or "NOT_FOUND" in msg or "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                    break
+                if ("503" in msg or "OVERLOADED" in msg or "UNAVAILABLE" in msg) and tentativa == 0:
                     time.sleep(1)
                     continue
                 break
     raise ultimo_erro
+
+
+def _aguardar_arquivo_gemini(client, arquivo_gemini, max_segundos=20):
+    """Aguarda o PDF sair do estado PROCESSING no Gemini (geralmente 2-4s)."""
+    inicio = time.time()
+    atual = arquivo_gemini
+    while time.time() - inicio < max_segundos:
+        estado = getattr(atual, "state", None)
+        nome_estado = getattr(estado, "name", str(estado or "")).upper()
+        if "ACTIVE" in nome_estado or not nome_estado:
+            return atual
+        if "FAILED" in nome_estado:
+            raise RuntimeError("Falha no processamento do arquivo PDF no servidor Gemini.")
+        time.sleep(1.5)
+        try:
+            atual = client.files.get(name=atual.name)
+        except Exception:
+            break
+    return atual
+
+
+def _extrair_texto_pdf_local(caminho_pdf_local, max_chars=75000):
+    """
+    Extrai texto de um PDF localmente (se pypdf/PyPDF2/fitz/pdfplumber estiver instalado)
+    para permitir fallback via Groq/OpenRouter caso todas as cotas do Gemini estejam esgotadas.
+    """
+    partes = []
+
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(caminho_pdf_local)
+        for p in reader.pages:
+            txt = (p.extract_text() or "").strip()
+            if txt:
+                partes.append(txt)
+    except Exception:
+        pass
+
+    if not partes:
+        try:
+            import PyPDF2
+            reader = PyPDF2.PdfReader(caminho_pdf_local)
+            for p in reader.pages:
+                txt = (p.extract_text() or "").strip()
+                if txt:
+                    partes.append(txt)
+        except Exception:
+            pass
+
+    if not partes:
+        try:
+            import fitz  # PyMuPDF
+            with fitz.open(caminho_pdf_local) as doc:
+                for page in doc:
+                    txt = (page.get_text() or "").strip()
+                    if txt:
+                        partes.append(txt)
+        except Exception:
+            pass
+
+    if not partes:
+        try:
+            import pdfplumber
+            with pdfplumber.open(caminho_pdf_local) as pdf:
+                for page in pdf.pages:
+                    txt = (page.extract_text() or "").strip()
+                    if txt:
+                        partes.append(txt)
+        except Exception:
+            pass
+
+    texto_completo = "\n\n".join(partes).strip()
+    if len(texto_completo) > max_chars:
+        texto_completo = texto_completo[:max_chars] + "\n\n[Texto truncado por limite de tamanho do fallback]"
+    return texto_completo
 
 
 def _limpar_termo(texto):
@@ -305,7 +437,6 @@ def _resumo_catalogo_para_prompt(cnaes_lista, indice, max_itens=18):
 
     from servicos.mercado import catalogo
 
-    texto_base = ""
     if isinstance(cnaes_lista, str):
         texto_base = cnaes_lista
     else:
@@ -451,7 +582,7 @@ def gerar_segmentos_e_termos_ia(cnaes_lista):
     Lê os CNAEs selecionados do cliente, consulta o catálogo oficial CATMAT/CATSERV
     como referência de apoio, separa em segmentos granulares e puros
     (exclusivamente Material OU exclusivamente Serviço) e gera termos curtos e atômicos.
-    Usa Gemini como principal e OpenRouter como fallback automático.
+    Fila gratuita: Gemini -> Groq -> OpenRouter.
     """
     if isinstance(cnaes_lista, str):
         texto_cnaes = cnaes_lista
@@ -524,7 +655,7 @@ REGRAS OBRIGATÓRIAS (SIGA RIGOROSAMENTE):
 """
 
     dados_ia = None
-    erro_gemini = None
+    erros = []
 
     try:
         api_key = _obter_api_key()
@@ -539,15 +670,20 @@ REGRAS OBRIGATÓRIAS (SIGA RIGOROSAMENTE):
         )
         dados_ia = _extrair_json_texto(response.text)
     except Exception as exc_gem:
-        erro_gemini = exc_gem
+        erros.append(f"Gemini: {exc_gem}")
+
+    if dados_ia is None:
+        try:
+            dados_ia = _gerar_json_via_groq(prompt)
+        except Exception as exc_groq:
+            erros.append(f"Groq: {exc_groq}")
 
     if dados_ia is None:
         try:
             dados_ia = _gerar_json_via_openrouter(prompt)
         except Exception as exc_or:
-            raise RuntimeError(
-                f"Falha no Gemini ({erro_gemini}) e no fallback OpenRouter ({exc_or})"
-            ) from exc_or
+            erros.append(f"OpenRouter: {exc_or}")
+            raise RuntimeError("Falha em todos os provedores de IA: " + " | ".join(erros)) from exc_or
 
     segmentos_brutos = dados_ia.get("segmentos") or []
 
@@ -594,10 +730,6 @@ def gerar_termos_busca_ia(texto_base):
 # LÓGICA 1: LER E ANALISAR EDITAL (GO/NO-GO)
 # =================================================================
 def analisar_edital_pdf(caminho_pdf_local, perfil_cliente_texto=""):
-    api_key = _obter_api_key()
-    client = genai.Client(api_key=api_key)
-    arquivo_gemini = None
-
     perfil_texto = ""
     if perfil_cliente_texto:
         perfil_texto = f"""
@@ -641,9 +773,16 @@ ESTRUTURA JSON:
 }}
 """
 
+    erros = []
+    client = None
+    arquivo_gemini = None
+
+    # 1) Tentativa principal: Gemini (leitura nativa do PDF)
     try:
+        api_key = _obter_api_key()
+        client = genai.Client(api_key=api_key)
         arquivo_gemini = client.files.upload(file=caminho_pdf_local)
-        time.sleep(15)
+        arquivo_gemini = _aguardar_arquivo_gemini(client, arquivo_gemini)
 
         config = types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -657,33 +796,53 @@ ESTRUTURA JSON:
             config=config,
         )
 
-        texto_resposta = response.text.strip()
-        return json.loads(texto_resposta)
-
-    except Exception as e:
-        return {
-            "identificacao": {"orgao_entidade": "Erro ao ler edital", "unidade_compradora": "-", "numero_licitacao": "-", "numero_processo": "-", "modalidade": "-", "tipo_contratacao": "-", "modo_disputa": "-", "registro_preco": "-", "amparo_legal": "-", "localidade": "-", "data_publicacao": "-", "data_sessao": "-"},
-            "objeto": {"ramo_e_tipo": "-", "resumo_objeto": f"Falha técnica: {str(e)}", "descricao_detalhada": "-", "tipo_fornecimento": "-", "servico_continuado": "-", "vigencia_contratual": "-"},
-            "valores_e_quantidades": {"valor_estimado_global": "-", "valor_maximo": "-", "quantidade_total": "-", "unidades_medida": "-", "valores_unitarios": "-", "quantidades_por_item": "-"},
-            "prazos": {"prazo_entrega": "-", "prazo_execucao": "-", "prazo_inicio": "-", "vigencia": "-", "prazo_validade_proposta": "-", "outros_prazos_relevantes": "-"},
-            "local_execucao": {"municipio": "-", "uf": "-", "endereco": "-", "regiao": "-", "exige_presenca_local": "-", "exige_estabelecimento_local": "-", "distancia_ou_raio": "-", "condicoes_deslocamento": "-"},
-            "habilitacao_tecnica": {"exige_qualificacao_tecnica": "-", "atestados_exigidos": [], "quantitativos_minimos": [], "percentuais_minimos": [], "objetos_dos_atestados": [], "unidades_medida": [], "registro_profissional": "-", "conselho_profissional": "-", "cat_art_rrt": "-", "certificacoes": [], "licencas": [], "responsavel_tecnico": "-", "equipe_minima": "-", "outras_exigencias": []},
-            "habilitacao_economico_financeira": {"exige_qualificacao_economica": "-", "balanco_patrimonial": "-", "balanco_abertura": "-", "liquidez_corrente": "-", "liquidez_geral": "-", "solvencia_geral": "-", "patrimonio_liquido": "-", "capital_social": "-", "capital_circulante": "-", "garantia_proposta": "-", "garantia_contratual": "-", "percentual_garantia": "-", "outras_exigencias": []},
-            "habilitacao_fiscal_social_trabalhista": {"certidao_federal": "-", "certidao_estadual": "-", "certidao_municipal": "-", "fgts": "-", "trabalhista": "-", "outras_certidoes": [], "outras_exigencias": []},
-            "compatibilidade_atividade": {"exige_cnae": "-", "exige_objeto_social": "-", "atividade_economica_exigida": "-", "compatibilidade_empresarial_mencionada": "-", "outras_restricoes_atividade": []},
-            "operacao_e_capacidade": {"quantidade_profissionais": "-", "equipamentos_exigidos": [], "veiculos_exigidos": [], "estrutura_fisica": "-", "capacidade_minima": "-", "volume_operacional": "-", "frequencia_servicos": "-", "jornada_atendimento": "-", "plantao": "-", "outros_requisitos_operacionais": []},
-            "amostras_e_demonstracoes": {"exige_amostra": "-", "momento_apresentacao": "-", "prazo": "-", "criterios_aprovacao": "-", "prova_conceito": "-", "demonstracao": "-", "consequencia_reprovacao": "-"},
-            "marcas_e_modelos": {"exige_marca": "-", "marca_referencia": "-", "aceita_similar": "-", "criterios_equivalencia": "-", "justificativa_marca": "-"},
-            "precificacao": {"impacto_precificacao": "-", "custos_obrigatorios": [], "custos_operacionais": [], "custos_logisticos": [], "custos_equipamentos": [], "custos_mao_obra": [], "tributos_mencionados": [], "reajuste": "-", "repactuacao": "-", "indice_reajuste": "-", "outros_fatores": []},
-            "pagamento": {"prazo_pagamento": "-", "condicoes_pagamento": "-", "medicao": "-", "aceite": "-", "retencoes": "-", "documentacao_pagamento": "-", "outras_condicoes": []},
-            "riscos_e_restricoes": {"clausulas_relevantes": ["Erro ao processar arquivo."], "possiveis_restricoes": [], "riscos_operacionais": [], "riscos_financeiros": [], "riscos_documentais": [], "riscos_contratuais": [], "pontos_atencao": []},
-            "dados_para_matriz_gonogo": {"requisitos_eliminatorios_identificados": [], "requisitos_quantificaveis": [], "requisitos_documentais": [], "requisitos_tecnicos": [], "requisitos_economicos": [], "requisitos_operacionais": [], "requisitos_geograficos": [], "requisitos_cnae": [], "informacoes_necessarias_para_decisao": []},
-            "observacoes": {"informacoes_nao_localizadas": [], "documentos_analisados": [], "limitacoes_da_analise": [f"Erro técnico: {str(e)}"]},
-        }
-
+        return _extrair_json_texto(response.text)
+    except Exception as exc_gem:
+        erros.append(f"Gemini: {exc_gem}")
     finally:
-        if arquivo_gemini:
+        if client and arquivo_gemini:
             try:
                 client.files.delete(name=arquivo_gemini.name)
             except Exception:
                 pass
+
+    # 2) Fallback via texto extraído do PDF -> Groq -> OpenRouter
+    texto_pdf = _extrair_texto_pdf_local(caminho_pdf_local)
+    if texto_pdf:
+        prompt_com_texto = (
+            f"{prompt}\n\n"
+            f"TEXTO EXTRAÍDO DO EDITAL:\n"
+            f"\"\"\"\n{texto_pdf}\n\"\"\""
+        )
+        try:
+            return _gerar_json_via_groq(prompt_com_texto, timeout=60)
+        except Exception as exc_groq:
+            erros.append(f"Groq: {exc_groq}")
+
+        try:
+            return _gerar_json_via_openrouter(prompt_com_texto, timeout=60)
+        except Exception as exc_or:
+            erros.append(f"OpenRouter: {exc_or}")
+    else:
+        erros.append("Fallback textual indisponível (instale pypdf no requirements.txt para extrair texto do PDF fora do Gemini).")
+
+    erro_final = " | ".join(erros)
+    return {
+        "identificacao": {"orgao_entidade": "Erro ao ler edital", "unidade_compradora": "-", "numero_licitacao": "-", "numero_processo": "-", "modalidade": "-", "tipo_contratacao": "-", "modo_disputa": "-", "registro_preco": "-", "amparo_legal": "-", "localidade": "-", "data_publicacao": "-", "data_sessao": "-"},
+        "objeto": {"ramo_e_tipo": "-", "resumo_objeto": f"Falha técnica: {erro_final}", "descricao_detalhada": "-", "tipo_fornecimento": "-", "servico_continuado": "-", "vigencia_contratual": "-"},
+        "valores_e_quantidades": {"valor_estimado_global": "-", "valor_maximo": "-", "quantidade_total": "-", "unidades_medida": "-", "valores_unitarios": "-", "quantidades_por_item": "-"},
+        "prazos": {"prazo_entrega": "-", "prazo_execucao": "-", "prazo_inicio": "-", "vigencia": "-", "prazo_validade_proposta": "-", "outros_prazos_relevantes": "-"},
+        "local_execucao": {"municipio": "-", "uf": "-", "endereco": "-", "regiao": "-", "exige_presenca_local": "-", "exige_estabelecimento_local": "-", "distancia_ou_raio": "-", "condicoes_deslocamento": "-"},
+        "habilitacao_tecnica": {"exige_qualificacao_tecnica": "-", "atestados_exigidos": [], "quantitativos_minimos": [], "percentuais_minimos": [], "objetos_dos_atestados": [], "unidades_medida": [], "registro_profissional": "-", "conselho_profissional": "-", "cat_art_rrt": "-", "certificacoes": [], "licencas": [], "responsavel_tecnico": "-", "equipe_minima": "-", "outras_exigencias": []},
+        "habilitacao_economico_financeira": {"exige_qualificacao_economica": "-", "balanco_patrimonial": "-", "balanco_abertura": "-", "liquidez_corrente": "-", "liquidez_geral": "-", "solvencia_geral": "-", "patrimonio_liquido": "-", "capital_social": "-", "capital_circulante": "-", "garantia_proposta": "-", "garantia_contratual": "-", "percentual_garantia": "-", "outras_exigencias": []},
+        "habilitacao_fiscal_social_trabalhista": {"certidao_federal": "-", "certidao_estadual": "-", "certidao_municipal": "-", "fgts": "-", "trabalhista": "-", "outras_certidoes": [], "outras_exigencias": []},
+        "compatibilidade_atividade": {"exige_cnae": "-", "exige_objeto_social": "-", "atividade_economica_exigida": "-", "compatibilidade_empresarial_mencionada": "-", "outras_restricoes_atividade": []},
+        "operacao_e_capacidade": {"quantidade_profissionais": "-", "equipamentos_exigidos": [], "veiculos_exigidos": [], "estrutura_fisica": "-", "capacidade_minima": "-", "volume_operacional": "-", "frequencia_servicos": "-", "jornada_atendimento": "-", "plantao": "-", "outros_requisitos_operacionais": []},
+        "amostras_e_demonstracoes": {"exige_amostra": "-", "momento_apresentacao": "-", "prazo": "-", "criterios_aprovacao": "-", "prova_conceito": "-", "demonstracao": "-", "consequencia_reprovacao": "-"},
+        "marcas_e_modelos": {"exige_marca": "-", "marca_referencia": "-", "aceita_similar": "-", "criterios_equivalencia": "-", "justificativa_marca": "-"},
+        "precificacao": {"impacto_precificacao": "-", "custos_obrigatorios": [], "custos_operacionais": [], "custos_logisticos": [], "custos_equipamentos": [], "custos_mao_obra": [], "tributos_mencionados": [], "reajuste": "-", "repactuacao": "-", "indice_reajuste": "-", "outros_fatores": []},
+        "pagamento": {"prazo_pagamento": "-", "condicoes_pagamento": "-", "medicao": "-", "aceite": "-", "retencoes": "-", "documentacao_pagamento": "-", "outras_condicoes": []},
+        "riscos_e_restricoes": {"clausulas_relevantes": ["Erro ao processar arquivo."], "possiveis_restricoes": [], "riscos_operacionais": [], "riscos_financeiros": [], "riscos_documentais": [], "riscos_contratuais": [], "pontos_atencao": []},
+        "dados_para_matriz_gonogo": {"requisitos_eliminatorios_identificados": [], "requisitos_quantificaveis": [], "requisitos_documentais": [], "requisitos_tecnicos": [], "requisitos_economicos": [], "requisitos_operacionais": [], "requisitos_geograficos": [], "requisitos_cnae": [], "informacoes_necessarias_para_decisao": []},
+        "observacoes": {"informacoes_nao_localizadas": [], "documentos_analisados": [], "limitacoes_da_analise": [f"Erro técnico: {erro_final}"]},
+    }

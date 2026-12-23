@@ -20,6 +20,10 @@ class Config:
     # CHAVE DA INTELIGÊNCIA ARTIFICIAL (GEMINI)
     GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 
-    # CHAVE DO OPENROUTER (FALLBACK PARA GERAÇÃO DE SEGMENTOS / PALAVRAS-CHAVE)
+    # CHAVE DA GROQ (FALLBACK GRATUITO E RÁPIDO)
+    GROQ_API_KEY = os.environ.get('GROQ_API_KEY', '')
+    GROQ_MODEL = os.environ.get('GROQ_MODEL', 'openai/gpt-oss-120b')
+
+    # CHAVE DO OPENROUTER (SEGUNDO FALLBACK GRATUITO)
     OPENROUTER_API_KEY = os.environ.get('OPENROUTER_API_KEY', '')
     OPENROUTER_MODEL = os.environ.get('OPENROUTER_MODEL', 'openrouter/free')
